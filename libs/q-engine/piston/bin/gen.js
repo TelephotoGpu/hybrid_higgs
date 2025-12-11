@@ -18,8 +18,8 @@ const constants = require('../lib/constants');
 //console.log(constants);
 
 const props = {
-    iAddrWidth: 16,
-    oAddrWidth: 11+constants.divlog2,
+    iAddrWidth: constants.dmaAddrBits,
+    oAddrWidth: constants.rowBits,
     inputs: 4,
     outputs: 32,
     dataWidth: 32,
@@ -30,15 +30,17 @@ const props = {
         oumux: [8, 9, 13, 14, 15],
         selin: 4,
         selou: 4,
-        perin: 5-constants.divlog2,
-        perou: 5-constants.divlog2,
-        baddr: 11+constants.divlog2,
-	saddr: 16,
+        perin: constants.permBits,
+        perou: constants.permBits,
+        baddr: constants.rowBits,
+        saddr: constants.vregBits,
         k15: 32
     },
     
-    slices: 32/constants.div,
-    log2slices: Math.log2(32/constants.div),
+    slices: constants.slices,
+    log2slices: constants.log2slices,
+    vmemDepth: constants.vmemDepth,
+    vregBits: constants.vregBits,
 
     funnel: {
         minWidth: 4, // 4x18-bit outputs

@@ -159,6 +159,7 @@ test_dma_slicer \
 test_vmem_0 \
 test_vmem_2 \
 test_vmem_3 \
+test_vmem_deep \
 test_vmem_opt_order \
 test_vmalloc \
 test_vmalloc_compile \

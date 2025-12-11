@@ -60,7 +60,7 @@ number_active_schedules = 2;
 vmem_schedules[0] = (VmemSchedule) {
 { MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0 },
 { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-{ (0 << 12) | (GARBAGE_ROW), (0x6 << 12) | (DST_ROW + 2), (0 << 12) | (GARBAGE_ROW), (0xd << 12) | (DST_ROW + 1), (0 << 12) | (GARBAGE_ROW), (0xc << 12) | (DST_ROW + 1), (0 << 12) | (GARBAGE_ROW), (0xb << 12) | (DST_ROW + 1), (0 << 12) | (GARBAGE_ROW), (0xa << 12) | (DST_ROW + 1), (0 << 12) | (GARBAGE_ROW), (0x9 << 12) | (DST_ROW + 1), (0 << 12) | (GARBAGE_ROW), (0x8 << 12) | (DST_ROW + 1), (0 << 12) | (GARBAGE_ROW), (0x7 << 12) | (DST_ROW + 1) },
+{ (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x6 << VREG_PERM_SHIFT) | (DST_ROW + 2), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0xd << VREG_PERM_SHIFT) | (DST_ROW + 1), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0xc << VREG_PERM_SHIFT) | (DST_ROW + 1), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0xb << VREG_PERM_SHIFT) | (DST_ROW + 1), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0xa << VREG_PERM_SHIFT) | (DST_ROW + 1), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x9 << VREG_PERM_SHIFT) | (DST_ROW + 1), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x8 << VREG_PERM_SHIFT) | (DST_ROW + 1), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x7 << VREG_PERM_SHIFT) | (DST_ROW + 1) },
 { 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40 }
 };
 // Forward for chunk(1): [35, 37, 39, 41, 43, 45, 47, 49]
@@ -68,6 +68,6 @@ vmem_schedules[0] = (VmemSchedule) {
 vmem_schedules[1] = (VmemSchedule) {
 { MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0, MOVER_SRC_ROW+0 },
 { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-{ (0 << 12) | (GARBAGE_ROW), (0xe << 12) | (DST_ROW + 3), (0 << 12) | (GARBAGE_ROW), (0x5 << 12) | (DST_ROW + 2), (0 << 12) | (GARBAGE_ROW), (0x4 << 12) | (DST_ROW + 2), (0 << 12) | (GARBAGE_ROW), (0x3 << 12) | (DST_ROW + 2), (0 << 12) | (GARBAGE_ROW), (0x2 << 12) | (DST_ROW + 2), (0 << 12) | (GARBAGE_ROW), (0x1 << 12) | (DST_ROW + 2), (0 << 12) | (GARBAGE_ROW), (0x0 << 12) | (DST_ROW + 2), (0 << 12) | (GARBAGE_ROW), (0xf << 12) | (DST_ROW + 2) },
+{ (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0xe << VREG_PERM_SHIFT) | (DST_ROW + 3), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x5 << VREG_PERM_SHIFT) | (DST_ROW + 2), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x4 << VREG_PERM_SHIFT) | (DST_ROW + 2), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x3 << VREG_PERM_SHIFT) | (DST_ROW + 2), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x2 << VREG_PERM_SHIFT) | (DST_ROW + 2), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x1 << VREG_PERM_SHIFT) | (DST_ROW + 2), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0x0 << VREG_PERM_SHIFT) | (DST_ROW + 2), (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), (0xf << VREG_PERM_SHIFT) | (DST_ROW + 2) },
 { 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40 }
 };

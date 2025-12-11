@@ -29,7 +29,7 @@
 
 module eth_top #(
                  parameter VERILATE = 1'b0,
-                 parameter VMEM_DEPTH = 8, // WARNING THIS IS NOT USED, actually is 4096.  see higgs issue #109
+                 parameter VMEM_DEPTH = 8, // WARNING THIS IS NOT USED, actually is 65536.  see higgs issue #109
                  parameter UDP_RINGBUS_PACKET_SIZE_WORDS = 1,  // must match UDP_RINGBUS_PAYLOAD_BYTES / 4
                  parameter UDP_CS30_PACKET_SIZE_WORDS = 367,
                  parameter SCALAR_MEM_0 = "scalar0.mif",
@@ -824,7 +824,7 @@ module eth_top #(
 `ifndef VERILATE_DEF
               .VMEM_DEPTH (VMEM_DEPTH),
 `else
-              .VMEM_DEPTH (4096),
+              .VMEM_DEPTH (65536), // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
 `endif
               .SCALAR_MEM_0 (SCALAR_MEM_0),
               .SCALAR_MEM_1 (SCALAR_MEM_1),

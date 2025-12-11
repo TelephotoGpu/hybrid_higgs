@@ -1,6 +1,7 @@
 'use strict';
 
 const range = require('lodash.range');
+const constants = require('./constants');
 
 module.exports = {
     funnel: {
@@ -122,7 +123,7 @@ module.exports = {
 	parameters: range(32).reduce((res, index) => {
 	    res['VMEM' + index] = pindex => 'vmem' + index + '.mif';
             return res;
-	}, {VMEM_SIZE: () => 4096}),
+	}, {VMEM_SIZE: () => constants.vmemDepth}),
 	    
 	ctrl2data: p => [
 	    ['idma_valid',  'idma_valid'  + p.id,  4],

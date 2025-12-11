@@ -102,9 +102,9 @@ void xbb_multiple_unit_test(void)
   VNOP_SK15(V0);
   asm("nop");
   int c1 = a+b;
-  int d1 = c1 & 0x00000fff;
-  int e1 = ((a&0x0000f000)+(b&0x0000f000));
-  int answer1 = (e1&0x0000f000)+d1;
+  int d1 = c1 & VREG_BADDR_MASK;
+  int e1 = ((a&(VREG_PERM_MASK<<VREG_PERM_SHIFT))+(b&(VREG_PERM_MASK<<VREG_PERM_SHIFT)));
+  int answer1 = (e1&(VREG_PERM_MASK<<VREG_PERM_SHIFT))+d1;
   STALL(10);
   if(vector_memory[0]==answer1)
   {
@@ -126,9 +126,9 @@ void xbb_multiple_unit_test(void)
   MVXV_KNOP(V0,0);
   VNOP_SK15(V0);
   int c2 = a-b;
-  int d2 = c2 & 0x00000fff;
-  int e2 = ((a&0x0000f000)-(b&0x0000f000));
-  int answer2 = (e2&0x0000f000)+d2;
+  int d2 = c2 & VREG_BADDR_MASK;
+  int e2 = ((a&(VREG_PERM_MASK<<VREG_PERM_SHIFT))-(b&(VREG_PERM_MASK<<VREG_PERM_SHIFT)));
+  int answer2 = (e2&(VREG_PERM_MASK<<VREG_PERM_SHIFT))+d2;
   STALL(10);
   if(vector_memory[0]==answer2)
   {
@@ -295,7 +295,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, (0<<12));
+    MVXV_KNOP(V2, (0<< VREG_PERM_SHIFT));
     MV_KNOP(V0, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -311,7 +311,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, ((0)<<12)+1);
+    MVXV_KNOP(V2, ((0)<< VREG_PERM_SHIFT)+1);
     MV_KNOP(V1, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -342,7 +342,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, (0<<12));
+    MVXV_KNOP(V2, (0<< VREG_PERM_SHIFT));
     MV_KNOP(V0, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -356,7 +356,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, (0<<12));
+    MVXV_KNOP(V2, (0<< VREG_PERM_SHIFT));
     MV_KNOP(V1, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -382,7 +382,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, (0<<12)+i);
+    MVXV_KNOP(V2, (0<< VREG_PERM_SHIFT)+i);
     MV_KNOP(V0, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -397,7 +397,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, (0<<12));
+    MVXV_KNOP(V2, (0<< VREG_PERM_SHIFT));
     MV_KNOP(V1, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -436,7 +436,7 @@ void xbb_multiple_unit_test(void)
   // aaaa[0]=4;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, 0<<12);
+    MVXV_KNOP(V2, 0<< VREG_PERM_SHIFT);
     MV_KNOP(V0, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -471,7 +471,7 @@ void xbb_multiple_unit_test(void)
   rs1=0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, 0<<12);
+    MVXV_KNOP(V2, 0<< VREG_PERM_SHIFT);
     MV_KNOP(V0, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -502,7 +502,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, (0<<12)+0);
+    MVXV_KNOP(V2, (0<< VREG_PERM_SHIFT)+0);
     MV_KNOP(V0, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -511,7 +511,7 @@ void xbb_multiple_unit_test(void)
   // rs1 = 0xfffffffe;
   // for(int i=0;i<16;i++)
   // {
-  //   MVXV_KNOP(V2, (i<<12)+5);
+  //   MVXV_KNOP(V2, (i<< VREG_PERM_SHIFT)+5);
   //   MV_KNOP(V0, V2, rs1);
   //   rs1=(rs1<<1)+1;
   // }
@@ -520,7 +520,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, (0<<12)+1);
+    MVXV_KNOP(V2, (0<< VREG_PERM_SHIFT)+1);
     MV_KNOP(V0, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -530,7 +530,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, (0<<12)+5);
+    MVXV_KNOP(V2, (0<< VREG_PERM_SHIFT)+5);
     MV_KNOP(V0, V2, rs1);
     rs1=(rs1<<1)+1;
   }
@@ -540,7 +540,7 @@ void xbb_multiple_unit_test(void)
   rs1 = 0xfffffffe;
   for(int i=0;i<16;i++)
   {
-    MVXV_KNOP(V2, (0<<12)+6);
+    MVXV_KNOP(V2, (0<< VREG_PERM_SHIFT)+6);
     MV_KNOP(V0, V2, rs1);
     rs1=(rs1<<1)+1;
   }

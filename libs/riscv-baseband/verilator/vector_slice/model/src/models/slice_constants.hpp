@@ -1,14 +1,17 @@
 #ifndef __SLICE_CONSTANTS_HPP__
 #define __SLICE_CONSTANTS_HPP__
 
-#define VLEN (16)
+// geometry comes from the generated platform header (piston/lib/constants.js)
+#include "platform_generated.h"
+
+#define VLEN (PLATFORM_VREG_BITS)
 #define KLEN (32)
 #define NREGS (8)
 #define MVL (32)
-#define NSLICES (32)
+#define NSLICES (PLATFORM_NSLICES)
 
 // how many addresses of a 32-bit memory is there
-#define MEM_SIZE (2048)
+#define MEM_SIZE (PLATFORM_VMEM_DEPTH)
 
 // how many vex-riscv registers are there?
 #define VEX_REGS (32)
@@ -56,10 +59,10 @@
 
 // bank address
 #define MEMORY_ADDR_SHIFT (0)
-#define MEMORY_ADDR_MASK  (0x7FF)
+#define MEMORY_ADDR_MASK  ((1u << PLATFORM_BADDR_BITS) - 1u)
 
-#define MEMORY_PERMUTATION_SHIFT (11)
-#define MEMORY_PERMUTATION_MASK  (0x1F)
+#define MEMORY_PERMUTATION_SHIFT (PLATFORM_VREG_PERM_SHIFT)
+#define MEMORY_PERMUTATION_MASK  ((1u << PLATFORM_PERM_BITS) - 1u)
 
 
 //#define MEMORY_G_SHIFT ()

@@ -76,7 +76,7 @@ void xbb_conj_multi_add(
     MVXV_KNOP(V2, output_conj_multi_location);
     MVXV_KNOP(V3, output_conj_multi_location+4);
     MVXV_KNOP(V4, 1);
-    MVXV_KNOP(V5, 1-(1<<12)); 
+    MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT)); 
 
     for(unsigned index_row=0; index_row<row_num_cfo;index_row++)
     {
@@ -365,7 +365,7 @@ void xbb_onetone_calculation(unsigned int cfg_onetone_calculation_location, unsi
    MVXV_KNOP(V2, input_onetone_calculation_location);
    MVXV_KNOP(V3, output_onetone_calculation_location);
    MVXV_KNOP(V4, 1);
-   MVXV_KNOP(V5, 1-(1<<12));
+   MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT));
    
    int latency_0 = 4;
    
@@ -392,7 +392,7 @@ void xbb_onetone_calculation(unsigned int cfg_onetone_calculation_location, unsi
    MVXV_KNOP(V2, output_onetone_calculation_location);
    MVXV_KNOP(V3, output_onetone_calculation_location);
    MVXV_KNOP(V8, 4);
-   MVXV_KNOP(V5, 1-(1<<12));
+   MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT));
    
    MVXV_KNOP(V7, bank_address_onetone_calculation_location);
    VNOP_LK15(V7);
@@ -423,7 +423,7 @@ void xbb_onetone_calculation(unsigned int cfg_onetone_calculation_location, unsi
    MVXV_KNOP(V2, output_onetone_calculation_location);
    MVXV_KNOP(V3, output_onetone_calculation_location);
    MVXV_KNOP(V8, 4);
-   MVXV_KNOP(V5, 1-(1<<12));
+   MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT));
 
    ADD_KNOP(V2, V2, V7, 0);
    
@@ -442,7 +442,7 @@ void xbb_onetone_calculation(unsigned int cfg_onetone_calculation_location, unsi
    MVXV_KNOP(V2, output_onetone_calculation_location);
    MVXV_KNOP(V3, output_onetone_calculation_location);
    MVXV_KNOP(V8, 4);
-   MVXV_KNOP(V5, 1-(1<<12));
+   MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT));
 
    ADD_KNOP(V2, V2, V7, 0);
 

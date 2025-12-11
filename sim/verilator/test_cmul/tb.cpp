@@ -31,7 +31,7 @@
 
 #include "Vtb_higgs_top_tb_higgs_top.h"
 #include "Vtb_higgs_top__Syms.h"
-#define NSLICES (16)
+#include "platform.h"
 
 
 using namespace std;

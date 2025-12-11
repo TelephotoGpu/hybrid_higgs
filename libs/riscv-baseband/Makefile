@@ -160,7 +160,11 @@ torture:
 bootloader:
 	make -f Makefile.bootloader.mk
 
-genriscv:
+genplatform:
+	node ../q-engine/piston/bin/gen_platform.js
+
+genriscv: genplatform
+	cp scala/PlatformGenerated.scala VexRiscv/src/main/scala/vexriscv/demo/
 	cp scala/DemapperCsrPlugin.scala VexRiscv/src/main/scala/vexriscv/plugin/
 	cp scala/DEngineCsrPlugin.scala VexRiscv/src/main/scala/vexriscv/plugin/
 	cp scala/CsrPlugin.scala VexRiscv/src/main/scala/vexriscv/plugin/
@@ -188,5 +192,7 @@ genriscv:
 	rm -f hdl/generated/VexRiscv.v
 	sed -i 's| \?/\* \?verilator public \?\*/ \?||g' hdl/generated/XbbRiscv.v
 	sed -i -E 's|^// Date .*|// Date      : generated|' hdl/generated/XbbRiscv.v
+	# SpinalHDL randomizes some register boot values on every run; pin them so regeneration is reproducible
+	sed -i -E 's|(CsrPlugin_mcycle = ).*;|\164'"'"'b1111100111010100000110110010010100001010110011100010110100000110;|; s|(CsrPlugin_minstret = ).*;|\164'"'"'b1110110010010010010001010011100111010110001011000001110001010001;|; s|(inputArea_target = ).*;|\10;|; s|(jtag_tap_fsm_state = ).*;|\1`JtagState_binary_sequancial_IR_CAPTURE;|' hdl/generated/XbbRiscv.v
 	#sed -i 's|wire \[31:0\] writeBack_PC;|wire \[31:0\] writeBack_PC;\n  define CUSTOM_VERILATOR_PUBLIC_32(sig) function[31:0] get_`sig``; /verilator public/   begin   get_``sig`` = sig;   end endfunction  \n   ifdef VERILATE_DEF \n    CUSTOM_VERILATOR_PUBLIC_32(writeBack_PC)  \n `endif \n  |g'   hdl/generated/XbbRiscv.v
 	cat hdl/generated/XbbRiscv.v | sed 's/\(ram \[.*\);/\1 \/\* synthesis syn_ramstyle = "registers" \*\/;/' > hdl/generated/XbbRiscvNoEBR.v

@@ -33,7 +33,7 @@ std::vector<uint32_t> ringbus_udp_packet(uint8_t ttl, uint32_t data);
 
 #include "vector_helpers.hpp"
 
-#define NSLICES (16)
+#include "platform.h"
 
 
 
@@ -336,7 +336,7 @@ std::vector<uint32_t> file_dump_T(T * node, std::string filename) {
     std::ofstream outFile(filename);
 
     if (outFile.is_open()){
-        for(unsigned int i = 0; i < 4096; i++){
+        for(unsigned int i = 0; i < VMEM_DEPTH; i++){
             for(unsigned int j = 0; j < NSLICES; j++){
                 outFile << HEX32_STRING(vmem_T<T>(node, i*NSLICES | j)) << " ";
             }

@@ -1,13 +1,13 @@
 module dpram_reference #(
-    parameter int DEPTH = 4096
+    parameter int DEPTH = 65536 // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
 ) (
     input  wire        clk,
-    input  wire [11:0] addr_0,
+    input  wire [15:0] addr_0, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input  wire [31:0] din_0,
     input  wire        we_0,
     input  wire        re_0,
     output reg  [31:0] dout_0,
-    input  wire [11:0] addr_1,
+    input  wire [15:0] addr_1, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input  wire [31:0] din_1,
     input  wire        we_1,
     output reg  [31:0] dout_1
@@ -33,17 +33,17 @@ module dpram_reference #(
 endmodule
 
 module xpm_dpram_fuzz_tb;
-    localparam int DEPTH = 4096;
+    localparam int DEPTH = 65536; // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
     localparam int FUZZ_CYCLES = 20_000;
 
     logic clk = 1'b0;
-    logic [11:0] addr_0 = '0;
+    logic [15:0] addr_0 = '0; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     logic [31:0] din_0 = '0;
     logic we_0 = 1'b0;
     logic re_0 = 1'b0;
     logic [31:0] xpm_dout_0;
     logic [31:0] reference_dout_0;
-    logic [11:0] addr_1 = '0;
+    logic [15:0] addr_1 = '0; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     logic [31:0] din_1 = '0;
     logic we_1 = 1'b0;
     logic [31:0] xpm_dout_1;

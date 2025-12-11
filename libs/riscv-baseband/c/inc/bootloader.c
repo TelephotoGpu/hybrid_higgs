@@ -39,13 +39,14 @@
 #include "bootloader.h"
 #include "csr_control.h"
 #include "apb_bus.h"
+#include "platform.h"
 
 // This function modifies the write location of a pointer
 // this allows us to have a "seam" in the memory, meaning that
 // at a specific input address, the output address jumps up to vmem
 BOOTLOADER_SECTION void bootload_address_seam(volatile unsigned int** addr) {
     if((unsigned int) *addr == BOOTLOADER_ADDRESS_START) {
-        *addr = (volatile unsigned int*) 0x40000;
+        *addr = (volatile unsigned int*) VMEM_START_ADDRESS;
     }
 }
 
@@ -80,7 +81,7 @@ BOOTLOADER_SECTION_ENTRY_FUNCTION void no_exit_bootload(
     // this loop takes 2ms of real time. so bootloader MUST wait
     // after sending first ringbus cmd (the one with the size)
     // unroll this loop x16
-    for(unsigned int i = 0; i < 0x10000; i+=16) {
+    for(unsigned int i = 0; i < (BOOT_WIPE_BYTES/4); i+=16) {
         vector_memory[i +  0] = 0;
         vector_memory[i +  1] = 0;
         vector_memory[i +  2] = 0;

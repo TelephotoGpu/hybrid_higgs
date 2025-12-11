@@ -27,7 +27,7 @@ std::vector<uint32_t> ringbus_udp_packet(uint8_t ttl, uint32_t data);
 
 #include "vector_helpers.hpp"
 
-#define NSLICES (16)
+#include "platform.h"
 
 
 

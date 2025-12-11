@@ -2,7 +2,7 @@
 
 > **Current implementation note:** this document contains general and
 > historical XBB16/XBB32 material. The active 16-slice Piston implementation,
-> including its 12-bit bank address plus 4-bit permutation descriptor, is
+> including its 16-bit bank address plus 4-bit permutation descriptor, is
 > documented in [q-engine-programming.md](q-engine-programming.md). Follow the
 > active RTL when this older theory document disagrees with generated headers
 > or current firmware.

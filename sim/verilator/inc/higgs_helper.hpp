@@ -52,7 +52,7 @@ uint32_t _feedback_hash(const feedback_frame_t *v);
 
 #include "vector_helpers.hpp"
 
-#define NSLICES (16)
+#include "platform.h"
 #ifndef RESET
 #define RESET MIB_MASTER_RESET
 #endif
@@ -331,7 +331,7 @@ template <class T>
 std::vector<uint32_t> readVmemUnode(T * node, const unsigned start_dma, const unsigned length) {
     const unsigned end = start_dma+length;
 
-    constexpr unsigned maximum = (4096*NSLICES);
+    constexpr unsigned maximum = (VMEM_DEPTH*NSLICES);
 
     if( start_dma > maximum ) {
         cout << "invalid arguments for read_vmem()\n";
@@ -2519,7 +2519,7 @@ void file_dump_T(T * node, const std::string filename) {
     std::ofstream outFile(filename);
 
     if (outFile.is_open()){
-        for(unsigned int i = 0; i < 4096; i++){
+        for(unsigned int i = 0; i < VMEM_DEPTH; i++){
             for(unsigned int j = 0; j < NSLICES; j++){
                 outFile << HEX32_STRING(vmem_T<T>(node, i*NSLICES | j)) << " ";
             }

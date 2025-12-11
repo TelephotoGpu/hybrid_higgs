@@ -17,33 +17,33 @@ module memory_slice_dual_top #(
     input wire clk,
     input wire reset_n,
 
-    input wire [11:0] t0_addr,
+    input wire [15:0] t0_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input wire [31:0] t0_data,
     input wire t0_we,
     input wire t0_valid,
     input wire i0_ready,
 
-    input wire [11:0] t1_addr,
+    input wire [15:0] t1_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input wire [31:0] t1_data,
     input wire t1_we,
     input wire t1_valid,
     input wire i1_ready,
 
     output wire ref_t0_ready,
-    output wire [11:0] ref_i0_addr,
+    output wire [15:0] ref_i0_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     output wire [31:0] ref_i0_data,
     output wire ref_i0_valid,
     output wire ref_t1_ready,
-    output wire [11:0] ref_i1_addr,
+    output wire [15:0] ref_i1_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     output wire [31:0] ref_i1_data,
     output wire ref_i1_valid,
 
     output wire xil_t0_ready,
-    output wire [11:0] xil_i0_addr,
+    output wire [15:0] xil_i0_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     output wire [31:0] xil_i0_data,
     output wire xil_i0_valid,
     output wire xil_t1_ready,
-    output wire [11:0] xil_i1_addr,
+    output wire [15:0] xil_i1_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     output wire [31:0] xil_i1_data,
     output wire xil_i1_valid
 );

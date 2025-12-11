@@ -639,8 +639,9 @@ shared platform XSIM flow:
   and the exact stream `[0xdeadbeef, 0x00000000, 0x00000001]`.
 - **`test_vmem_opt_order`**: ETH firmware verifies 16-word
   `VMEM_SECTION` alignment. Both drivers now check the complete stream
-  `[0xdeadbeef, 0x00040400, 0x00040400, 0x0000000f]`, rather than only its
-  first and last words.
+  `[0xdeadbeef, PLATFORM_VMEM_BASE + 0x400, PLATFORM_VMEM_BASE + 0x400,
+  0x0000000f]` (`PLATFORM_VMEM_BASE` from the generated platform header), rather
+  than only its first and last words.
 
 For each directory, a clean
 `PATH=/opt/amd/2025.2/Vivado/bin:$PATH make xsim_compare` passes with

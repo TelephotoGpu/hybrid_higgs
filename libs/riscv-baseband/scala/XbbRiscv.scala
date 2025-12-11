@@ -464,7 +464,7 @@ case class XbbRiscv(config : XbbRiscvConfig) extends Component{
           simpleBusConfig = simpleBusConfig,
           specification = List[(SimpleBus,SizeMapping)](
             io.scalarMemBus -> (0x00000000l, onChipRamSize),
-            io.vmemBus -> (0x0040000l, 1 MB),
+            io.vmemBus -> (PlatformGenerated.vmemBase, PlatformGenerated.vmemBytes),
             ram.io.bus -> (0x80000000l, onChipRamSize),
             apbBridge.io.simpleBus -> (0xF0000000l, 1 MB)
           ),
@@ -476,7 +476,7 @@ case class XbbRiscv(config : XbbRiscvConfig) extends Component{
           simpleBusConfig = simpleBusConfig,
           specification = List[(SimpleBus,SizeMapping)](
             io.scalarMemBus -> (0x00000000l, onChipRamSize),
-            io.vmemBus -> (0x0040000l, 1 MB),
+            io.vmemBus -> (PlatformGenerated.vmemBase, PlatformGenerated.vmemBytes),
             apbBridge.io.simpleBus -> (0xF0000000l, 1 MB)
           ),
           pipelineMaster = pipelineMainBus

@@ -14,15 +14,15 @@ const k15w = {width: 32 * 32/constants.div, capacity: 1};
 const rkw = {width: 32 * 32/constants.div, capacity: 0};
 const rkw15 = {width: 32 * 32/constants.div, capacity: 1.5};
 const rkw17 = {width: 32 * 32/constants.div, capacity: 1.7};
-const idmaw = { width: 1 + (16+32), capacity: 1.5};
+const idmaw = { width: 1 + (constants.dmaAddrBits+32), capacity: 1.5};
 const odmaw = { width: 32, capacity: 1.7};
 const odmaweb1 = { width: 32, capacity: 1};
 const kctrlw = {width: 4, capacity: 1.5};
-const actrlw = {width: 32/constants.div * (11+constants.divlog2), capacity: 1};
-const pctrlw = {width: 32/constants.div * (5-constants.divlog2), cpacity: 1};
-const kactrlw = {width: 4+32/constants.div*(11+constants.divlog2), capacity: 1};
-const kpctrlw = {width: 4+32/constants.div*(5-constants.divlog2), capacity: 1};
-const kakpctrlw = {width: 4+4+32/constants.div*(11+5), capacity: 1.5};
+const actrlw = {width: 32/constants.div * constants.rowBits, capacity: 1};
+const pctrlw = {width: 32/constants.div * constants.permBits, cpacity: 1};
+const kactrlw = {width: 4+32/constants.div*constants.rowBits, capacity: 1};
+const kpctrlw = {width: 4+32/constants.div*constants.permBits, capacity: 1};
+const kakpctrlw = {width: 4+4+32/constants.div*constants.vregBits, capacity: 1.5};
 console.log(kakpctrlw,pctrlw,kactrlw)
 const iperm_iw = {width: 32*32/constants.div , capacity:  1};
 const operm_ow = {width: 32*32/constants.div , capacity: 1.5};
@@ -33,19 +33,19 @@ const cmd_s1w={width: 64, capacity: 1.5};
 const cmd_s2w={width: 64, capacity: 1.5};
 const cmd_s3w={width: 64, capacity: 1.5};
 const k_imuxw = {width: 4, capacity: 2};
-const kp_ipermw = {width: 4+32/constants.div*(5-constants.divlog2), capacity: 3};
-const ka_vmemw = {width: 4+32/constants.div*(11+constants.divlog2), capacity: 4};
-const kp_opermw = {width: 4+32/constants.div*(5-constants.divlog2), capacity: 3};
+const kp_ipermw = {width: 4+32/constants.div*constants.permBits, capacity: 3};
+const ka_vmemw = {width: 4+32/constants.div*constants.rowBits, capacity: 4};
+const kp_opermw = {width: 4+32/constants.div*constants.permBits, capacity: 3};
 const k_omuxw = {width: 4, capacity: 4};
 const k13w = {width: 32*32/constants.div, capacity: 4};
 /*const k_imuxw = {width: 4, capacity: 1};
-const kp_ipermw = {width: 4+32/constants.div*(5-constants.divlog2), capacity: 1};
-const ka_vmemw = {width: 4+32/constants.div*(11+constants.divlog2), capacity: 1};
-const kp_opermw = {width: 4+32/constants.div*(5-constants.divlog2), capacity: 1};
+const kp_ipermw = {width: 4+32/constants.div*constants.permBits, capacity: 1};
+const ka_vmemw = {width: 4+32/constants.div*constants.rowBits, capacity: 1};
+const kp_opermw = {width: 4+32/constants.div*constants.permBits, capacity: 1};
 const k_omuxw = {width: 4, capacity: 1};
 */
 
-console.log(4+32/constants.div*(11+constants.divlog2))
+console.log(4+32/constants.div*constants.rowBits)
 module.exports = function (g) {
     return () => {
         const cmd = g('instr');

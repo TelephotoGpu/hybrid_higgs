@@ -83,7 +83,7 @@ SRCS += $(wildcard $(INC_FOLDER)/*.c) \
 
 # add any .h files or other files that should trigger rebuilds but are not directly
 # passed to gcc
-SENSATIVE_SRCS = $(wildcard $(INC_FOLDER)/*.h) $(wildcard src/*.h) $(LDSCRIPT) $(wildcard $(IP_LIBRARY_REPO)/../datapath/symbol.h)
+SENSATIVE_SRCS = $(wildcard $(INC_FOLDER)/*.h) $(wildcard src/*.h) $(LDSCRIPT) $(INC_FOLDER)/platform.ld $(wildcard $(IP_LIBRARY_REPO)/../datapath/symbol.h)
 
 # bjm 20180608
 # adding -flto to both compile and link flags
@@ -97,7 +97,7 @@ SENSATIVE_SRCS = $(wildcard $(INC_FOLDER)/*.h) $(wildcard src/*.h) $(LDSCRIPT) $
 CFLAGS += -static -g -I$(INC_FOLDER) -I$(IP_LIBRARY_REPO)/../datapath -Winline
 # -Wl,--gc-sections allows entire functions to be optimized out
 # removing  -Wl,-flto    for now
-LDFLAGS += -e_start -T $(LDSCRIPT) -nostartfiles  -Wl,-Map,$(OBJDIR)/$(PROJ_NAME).map -Wl,--print-memory-usage -Wl,--gc-sections
+LDFLAGS += -e_start -L$(INC_FOLDER) -T $(LDSCRIPT) -nostartfiles  -Wl,-Map,$(OBJDIR)/$(PROJ_NAME).map -Wl,--print-memory-usage -Wl,--gc-sections
 OBJDIR = build/build/build/build/build/build/build/build/build
 OBJDIR2 = build
 OBJS := $(SRCS)

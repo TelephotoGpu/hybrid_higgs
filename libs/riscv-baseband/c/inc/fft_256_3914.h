@@ -34,10 +34,10 @@ VMEM_SECTION unsigned int fft256_bank_address_0[16] = {
   0x2, 0x6, 0xa, 0xe, 0x3, 0x7, 0xb, 0xf
 };
 VMEM_SECTION unsigned int fft256_permutation_address_1[16] = {
-  0x0000, 0x3000, 0x6000, 0x9000,
-  0xd000, 0x0000, 0x3000, 0x6000,
-  0xa000, 0xd000, 0x0000, 0x3000,
-  0x7000, 0xa000, 0xd000, 0x0000
+  VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x6), VREG_PERM(0x9),
+  VREG_PERM(0xd), VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x6),
+  VREG_PERM(0xa), VREG_PERM(0xd), VREG_PERM(0x0), VREG_PERM(0x3),
+  VREG_PERM(0x7), VREG_PERM(0xa), VREG_PERM(0xd), VREG_PERM(0x0)
 };
 VMEM_SECTION unsigned int fft256_bank_address_2[16] = {
   0x0, 0x1, 0x2, 0x3, 0x0, 0x1, 0x2, 0x3,
@@ -158,8 +158,8 @@ static void fft256_loworder_to_skew(unsigned int start_row,
   MVXV_KNOP(V0, start_row);
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, 1 - (row_stride << 12));
-  MVXV_KNOP(V5, 1 - ((row_stride + 1) << 12));
+  MVXV_KNOP(V3, 1 - (row_stride << VREG_PERM_SHIFT));
+  MVXV_KNOP(V5, 1 - ((row_stride + 1) << VREG_PERM_SHIFT));
 
   for(unsigned int row = 0; row < latency; row++) {
     ADD_LK13(V0, V0, V1, 0);
@@ -189,8 +189,8 @@ static void fft256_skew_to_loworder(unsigned int start_row,
   MVXV_KNOP(V0, start_row);
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, 1 + (row_stride << 12));
-  MVXV_KNOP(V5, 1 + ((row_stride + 1) << 12));
+  MVXV_KNOP(V3, 1 + (row_stride << VREG_PERM_SHIFT));
+  MVXV_KNOP(V5, 1 + ((row_stride + 1) << VREG_PERM_SHIFT));
 
   for(unsigned int row = 0; row < latency; row++) {
     ADD_LK13(V0, V0, V1, 0);
@@ -217,8 +217,8 @@ static void fft256_loworder_to_skew_16_stride4(unsigned int start_row)
   MVXV_KNOP(V0, start_row);
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, 1 - (4 << 12));
-  MVXV_KNOP(V5, 1 - (5 << 12));
+  MVXV_KNOP(V3, 1 - (4 << VREG_PERM_SHIFT));
+  MVXV_KNOP(V5, 1 - (5 << VREG_PERM_SHIFT));
 
   ADD_LK13(V0, V0, V1, 0);
   ADD_LK13(V0, V0, V1, 0);
@@ -261,8 +261,8 @@ static void fft256_skew_to_loworder_16_stride4(unsigned int start_row)
   MVXV_KNOP(V0, start_row);
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, 1 + (4 << 12));
-  MVXV_KNOP(V5, 1 + (5 << 12));
+  MVXV_KNOP(V3, 1 + (4 << VREG_PERM_SHIFT));
+  MVXV_KNOP(V5, 1 + (5 << VREG_PERM_SHIFT));
 
   ADD_LK13(V0, V0, V1, 0);
   ADD_LK13(V0, V0, V1, 0);
@@ -305,8 +305,8 @@ static void fft256_loworder_groups_to_skew(unsigned int start_row)
   MVXV_KNOP(V0, start_row);
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, 1 - (1 << 12));
-  MVXV_KNOP(V5, 1 + (3 << 12));
+  MVXV_KNOP(V3, 1 - (1 << VREG_PERM_SHIFT));
+  MVXV_KNOP(V5, 1 + (3 << VREG_PERM_SHIFT));
 
   for(unsigned int row = 0; row < 4; row++) {
     ADD_LK13(V0, V0, V1, 0);
@@ -352,33 +352,33 @@ static void fft256_stage2_skew_to_stage3_skew(unsigned int start_row)
   ADD_LK13(V0, V0, V1, 0);
 
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 1 + (13 << 12), V2);
+  MVXV_SK13(V2, start_row + 1 + (13 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 2 + (10 << 12), V2);
+  MVXV_SK13(V2, start_row + 2 + (10 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 3 + (7 << 12), V2);
+  MVXV_SK13(V2, start_row + 3 + (7 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 4 + (15 << 12), V2);
+  MVXV_SK13(V2, start_row + 4 + (15 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 5 + (12 << 12), V2);
+  MVXV_SK13(V2, start_row + 5 + (12 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 6 + (9 << 12), V2);
+  MVXV_SK13(V2, start_row + 6 + (9 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 7 + (6 << 12), V2);
+  MVXV_SK13(V2, start_row + 7 + (6 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 8 + (14 << 12), V2);
+  MVXV_SK13(V2, start_row + 8 + (14 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 9 + (11 << 12), V2);
+  MVXV_SK13(V2, start_row + 9 + (11 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 10 + (8 << 12), V2);
+  MVXV_SK13(V2, start_row + 10 + (8 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 11 + (5 << 12), V2);
+  MVXV_SK13(V2, start_row + 11 + (5 << VREG_PERM_SHIFT), V2);
   ADD_LK13(V0, V0, V1, 0);
-  MVXV_SK13(V2, start_row + 12 + (13 << 12), V2);
+  MVXV_SK13(V2, start_row + 12 + (13 << VREG_PERM_SHIFT), V2);
 
-  MVXV_SK13(V2, start_row + 13 + (10 << 12), V2);
-  MVXV_SK13(V2, start_row + 14 + (7 << 12), V2);
-  MVXV_SK13(V2, start_row + 15 + (4 << 12), V2);
+  MVXV_SK13(V2, start_row + 13 + (10 << VREG_PERM_SHIFT), V2);
+  MVXV_SK13(V2, start_row + 14 + (7 << VREG_PERM_SHIFT), V2);
+  MVXV_SK13(V2, start_row + 15 + (4 << VREG_PERM_SHIFT), V2);
   VNOP_SK13(V2);
 }
 
@@ -393,7 +393,7 @@ static void fft256_stage_0(unsigned int input_row,
   MVXV_KNOP(V6, input_row);
   ADD_KNOP(V0, V0, V6, 0);
   MVXV_KNOP(V4, 0);
-  MVXV_KNOP(V5, 4 << 12);
+  MVXV_KNOP(V5, 4 << VREG_PERM_SHIFT);
   MVXV_KNOP(V3, twiddle_row);
 
   for(unsigned int row = 0; row < 4; row++) {
@@ -404,7 +404,7 @@ static void fft256_stage_0(unsigned int input_row,
     ROL_KNOP(V0, V0, 0);
     if((row & 3) == 3) {
       ROL_KNOP(V0, V0, 0);
-      MVXV_KNOP(V4, ((row + 1) >> 2) << 12);
+      MVXV_KNOP(V4, ((row + 1) >> 2) << VREG_PERM_SHIFT);
     } else {
       ADD_KNOP(V4, V4, V5, 0);
     }
@@ -419,7 +419,7 @@ static void fft256_stage_0(unsigned int input_row,
     ROL_KNOP(V0, V0, 0);
     if((row & 3) == 3) {
       ROL_KNOP(V0, V0, 0);
-      MVXV_KNOP(V4, ((row + 1) >> 2) << 12);
+      MVXV_KNOP(V4, ((row + 1) >> 2) << VREG_PERM_SHIFT);
     } else {
       ADD_KNOP(V4, V4, V5, 0);
     }
@@ -473,7 +473,7 @@ static void fft256_stage_2(unsigned int input_row,
   VNOP_LK15(V6);
   MVK15V_KNOP(V0, 0);
   MV_KNOP(V7, V0, 0);
-  MVXV_KNOP(V5, 1 << 12);
+  MVXV_KNOP(V5, 1 << VREG_PERM_SHIFT);
   MVXV_KNOP(V8, input_row);
   MVXV_KNOP(V9, 1);
   MVXV_KNOP(V10, twiddle_row);
@@ -529,8 +529,8 @@ static void fft256_stage_3_preloaded_common(unsigned int input_row,
     SUB_KNOP(V12, V12, V5, 0); \
   } \
   if(((row) & 3) == 3 && (row) != 15) { \
-    MVXV_KNOP(V11, input_row + ((((row) + 1) >> 2) << 12)); \
-    MVXV_KNOP(V12, output_row + ((16 - (((row) + 1) >> 2)) << 12)); \
+    MVXV_KNOP(V11, input_row + ((((row) + 1) >> 2) << VREG_PERM_SHIFT)); \
+    MVXV_KNOP(V12, output_row + ((16 - (((row) + 1) >> 2)) << VREG_PERM_SHIFT)); \
   } \
 } while(0)
 
@@ -589,7 +589,7 @@ static void fft256_stage_3_preloaded(unsigned int input_row,
                                      unsigned int output_row,
                                      unsigned int twiddle_row)
 {
-  MVXV_KNOP(V5, 4 << 12);
+  MVXV_KNOP(V5, 4 << VREG_PERM_SHIFT);
   MVXV_KNOP(V8, 1);
   fft256_stage_3_preloaded_common(input_row, output_row, twiddle_row);
 }

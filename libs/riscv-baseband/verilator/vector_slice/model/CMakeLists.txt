@@ -77,6 +77,7 @@ target_link_libraries(model_container_static model_base_static)
 
 include_directories(
     ${PROJECT_SOURCE_DIR}/src/models
+    ${PROJECT_SOURCE_DIR}/../../../c/inc
     /usr/local/include/
 )
 

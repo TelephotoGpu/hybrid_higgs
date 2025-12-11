@@ -7,14 +7,14 @@ module tb_vmem_dat_6_5;
 
     logic clk = 0;
     logic reset_n = 0;
-    logic [48:0] t_idma [0:3];
+    logic [52:0] t_idma [0:3]; // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
     logic [3:0] idma_valid = 0;
     wire [3:0] idma_ready;
     wire [31:0] i_odma [0:3];
     wire [3:0] odma_valid;
     logic [3:0] odma_ready = 0;
     logic [511:0] t_ivs_dat = 0;
-    logic [195:0] t_ka_dat = 0;
+    logic [259:0] t_ka_dat = 0; // @@PLATFORM_MAGIC(KA_BUS_BITS)@@
     logic tvs_valid = 0;
     wire tvs_ready;
     wire [511:0] i_ovs_dat;
@@ -67,8 +67,8 @@ module tb_vmem_dat_6_5;
         return x;
     endfunction
 
-    function automatic logic [15:0] write_addr(input int owner, input int index);
-        logic [11:0] row;
+    function automatic logic [19:0] write_addr(input int owner, input int index); // @@PLATFORM_MAGIC(DMA_ADDR_BITS)@@
+        logic [15:0] row; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
         logic [3:0] bank;
         row = owner * WRITES_PER_DMA + index;
         bank = (index * 5 + owner * 3) & 15;
@@ -79,7 +79,7 @@ module tb_vmem_dat_6_5;
         return 32'hc000_0000 | (owner << 16) | index;
     endfunction
 
-    function automatic logic [15:0] read_addr(input int dma, input int index);
+    function automatic logic [19:0] read_addr(input int dma, input int index); // @@PLATFORM_MAGIC(DMA_ADDR_BITS)@@
         int owner;
         int write_slot;
         owner = (index * 3 + dma) & 3;
@@ -118,10 +118,10 @@ module tb_vmem_dat_6_5;
         begin
             @(negedge clk);
             for (int slice = 0; slice < 16; slice++) begin
-                t_ka_dat[slice*12 +: 12] = 12'h300 + slice;
+                t_ka_dat[slice*16 +: 16] = 16'h300 + slice;
                 t_ivs_dat[slice*32 +: 32] = 32'hd000_0000 | slice;
             end
-            t_ka_dat[195:192] = 4'h0;
+            t_ka_dat[259:256] = 4'h0; // @@PLATFORM_MAGIC(KA_BUS_BITS)@@
             tvs_valid = 1'b1;
             do @(posedge clk); while (!tvs_ready);
             @(negedge clk);
@@ -129,7 +129,7 @@ module tb_vmem_dat_6_5;
 
             repeat (20) @(posedge clk);
             @(negedge clk);
-            t_ka_dat[195:192] = 4'h8;
+            t_ka_dat[259:256] = 4'h8; // @@PLATFORM_MAGIC(KA_BUS_BITS)@@
             tvs_valid = 1'b1;
             do @(posedge clk); while (!tvs_ready);
             @(negedge clk);

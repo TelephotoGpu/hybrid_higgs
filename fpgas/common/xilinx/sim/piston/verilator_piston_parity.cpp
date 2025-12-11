@@ -31,9 +31,9 @@ static uint32_t next_lfsr() {
   return x;
 }
 
-static uint16_t write_addr(int owner, int index) {
-  const uint16_t row = owner * kWritesPerDma + index;
-  const uint16_t bank = (index * 5 + owner * 3) & 15;
+static uint32_t write_addr(int owner, int index) {
+  const uint32_t row = owner * kWritesPerDma + index;
+  const uint32_t bank = (index * 5 + owner * 3) & 15;
   return (row << 4) | bank;
 }
 
@@ -41,7 +41,7 @@ static uint32_t write_data(int owner, int index) {
   return 0xe0000000u | (owner << 16) | index;
 }
 
-static uint16_t read_addr(int dma, int index) {
+static uint32_t read_addr(int dma, int index) {
   const int owner = (index * 3 + dma) & 3;
   const int write_slot = (index * 7 + dma * 11) % kWritesPerDma;
   return write_addr(owner, write_slot);
@@ -53,8 +53,8 @@ static uint32_t read_data(int dma, int index) {
   return write_data(owner, write_slot);
 }
 
-static uint64_t pack_request(bool write, uint16_t addr, uint32_t data) {
-  return (static_cast<uint64_t>(write) << 48)
+static uint64_t pack_request(bool write, uint32_t addr, uint32_t data) {
+  return (static_cast<uint64_t>(write) << 52) // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
        | (static_cast<uint64_t>(addr) << 32) | data;
 }
 

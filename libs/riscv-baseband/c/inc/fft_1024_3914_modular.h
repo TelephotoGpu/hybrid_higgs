@@ -147,17 +147,17 @@ VMEM_SECTION unsigned int tw400[1024] = {0x00004000, 0x00004000, 0x00004000, 0x0
 VMEM_SECTION unsigned int bank_address_0[16] = {0x0, 0x10, 0x20, 0x30, 0x4, 0x14, 0x24, 0x34, 0x8, 0x18, 0x28, 0x38, 0xc, 0x1c, 0x2c, 0x3c};
 
 // VMEM_SECTION unsigned int bank_address_1[16] = {0};
-VMEM_SECTION unsigned int permutation_address_1[16] = {0x00000000, 0x00003000, 0x00006000, 0x00009000, 0x0000d000, 0x00000000, 0x00003000, 0x00006000, 0x0000a000, 0x0000d000, 0x00000000, 0x00003000, 0x00007000, 0x0000a000, 0x0000d000, 0x00000000};
+VMEM_SECTION unsigned int permutation_address_1[16] = {VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x6), VREG_PERM(0x9), VREG_PERM(0xd), VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x6), VREG_PERM(0xa), VREG_PERM(0xd), VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x7), VREG_PERM(0xa), VREG_PERM(0xd), VREG_PERM(0x0)};
 
 VMEM_SECTION unsigned int bank_address_2[16] = {0x0, 0x1, 0x2, 0x3, 0x0, 0x1, 0x2, 0x3, 0x0, 0x1, 0x2, 0x3, 0x0, 0x1, 0x2, 0x3};
 
 VMEM_SECTION unsigned int bank_address_3[16] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf};                                           
 
 
-VMEM_SECTION unsigned int permutation_address_3_LK9[16] =  {0x0000, 0x3000, 0x6000, 0x9000, 0xd000, 0x0000, 0x3000, 0x6000, 0xa000, 0xd000, 0x0000, 0x3000, 0x7000, 0xa000, 0xd000, 0x0000};
+VMEM_SECTION unsigned int permutation_address_3_LK9[16] =  {VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x6), VREG_PERM(0x9), VREG_PERM(0xd), VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x6), VREG_PERM(0xa), VREG_PERM(0xd), VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x7), VREG_PERM(0xa), VREG_PERM(0xd), VREG_PERM(0x0)};
  
 
-VMEM_SECTION unsigned int permutation_address_3_SK1[16] = {0x0000, 0x3000, 0x6000, 0x9000, 0xd000, 0x0000, 0x3000, 0x6000, 0xa000, 0xd000, 0x0000, 0x3000, 0x7000, 0xa000, 0xd000, 0x0000};
+VMEM_SECTION unsigned int permutation_address_3_SK1[16] = {VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x6), VREG_PERM(0x9), VREG_PERM(0xd), VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x6), VREG_PERM(0xa), VREG_PERM(0xd), VREG_PERM(0x0), VREG_PERM(0x3), VREG_PERM(0x7), VREG_PERM(0xa), VREG_PERM(0xd), VREG_PERM(0x0)};
                                                       
 VMEM_SECTION unsigned int bank_address_4[16] = {0x0, 0x10, 0x20, 0x30, 0x4, 0x14, 0x24, 0x34, 0x8, 0x18, 0x28, 0x38, 0xc, 0x1c, 0x2c, 0x3c};
 
@@ -541,8 +541,8 @@ void __attribute__((always_inline)) loworder2skewoneplus_1024(int start_row, int
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (1-(1<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (1-(1<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   
 
@@ -614,8 +614,8 @@ void __attribute__((always_inline)) skewoneplus2loworder_1024(int start_row, int
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (+1+(1<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (+1+(1<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   // for(unsigned int index_block=0; index_block<block; index_block++)
   // {
@@ -684,7 +684,7 @@ void __attribute__((always_inline)) reordering_1024_loworder2skewoneplus(int sou
 {
 
   MVXV_KNOP(V4, 0);
-  MVXV_KNOP(V5, 1<<12);
+  MVXV_KNOP(V5, 1<< VREG_PERM_SHIFT);
   MVXV_KNOP(V2, 0);
  
   MVXV_KNOP(V6, bank_address_location_0);
@@ -718,8 +718,8 @@ void __attribute__((always_inline)) reordering_1024_loworder2skewoneplus(int sou
   //   {
   //     ROL_KNOP(V6, V6, 0);
 
-  //     MVXV_KNOP(V4, ((index+1)>>4)<<12);
-  //     MVXV_KNOP(V2, (16-((index+1)>>4))<<12);
+  //     MVXV_KNOP(V4, ((index+1)>>4)<< VREG_PERM_SHIFT);
+  //     MVXV_KNOP(V2, (16-((index+1)>>4))<< VREG_PERM_SHIFT);
 
   //   }
   //   else
@@ -734,7 +734,7 @@ void __attribute__((always_inline)) reordering_1024_loworder2skewoneplus(int sou
   MVXV_KNOP(V8, 1);
   MVXV_KNOP(V9, destination_address);
   ADD_KNOP(V13, V9, V2, 0);
-  MVXV_KNOP(V14, 1-(1<<12));
+  MVXV_KNOP(V14, 1-(1<< VREG_PERM_SHIFT));
 
   ADD_KNOP(V6, V6, V3, 0);
   ADD_KNOP(V0, V0, V3, 0);
@@ -965,11 +965,11 @@ void fft1024_0(int data_location_0, int twddle_location_0)
 {
   //stage 0 --- 4
   MVXV_KNOP(V0, (data_location_0));
-  MVXV_KNOP(V1, 1+(1<<12));
+  MVXV_KNOP(V1, 1+(1<< VREG_PERM_SHIFT));
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (1<<12));
-  MVXV_KNOP(V4, 0-(1<<12));
-  MVXV_KNOP(V5, 1-(1<<12));
+  MVXV_KNOP(V3, (1<< VREG_PERM_SHIFT));
+  MVXV_KNOP(V4, 0-(1<< VREG_PERM_SHIFT));
+  MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT));
   MVXV_KNOP(V7, twddle_location_0);
 
   
@@ -1046,7 +1046,7 @@ void __attribute__((always_inline)) fft1024_1(int data_location_0, int twddle_lo
   VNOP_LK15(V6);
   MVK15V_KNOP(V5, 0);
   MV_KNOP(V3, V5, 0);
-  MVXV_KNOP(V4, 1<<12);
+  MVXV_KNOP(V4, 1<< VREG_PERM_SHIFT);
 
   MVXV_KNOP(V0,twddle_location_1);
 
@@ -1084,9 +1084,9 @@ void __attribute__((always_inline)) fft1024_1(int data_location_0, int twddle_lo
 
   const int latency_1 = 4; 
   ADD_KNOP(V1, V8, V5, 0);
-  MVXV_KNOP(V11, 1+(1<<12));
+  MVXV_KNOP(V11, 1+(1<< VREG_PERM_SHIFT));
   ADD_KNOP(V2, V9, V3, 0);
-  MVXV_KNOP(V10, 1-(1<<12));
+  MVXV_KNOP(V10, 1-(1<< VREG_PERM_SHIFT));
 
 
   for(int index=0;index<latency_1;index++)
@@ -1159,7 +1159,7 @@ void __attribute__((always_inline)) fft1024_2(int data_location_0, int twddle_lo
   MV_KNOP(V7, V0, 0);
   
   MVXV_KNOP(V4, 0);
-  MVXV_KNOP(V5, 1<<12);
+  MVXV_KNOP(V5, 1<< VREG_PERM_SHIFT);
   MVXV_KNOP(V6, 0);
   
   // for(int index_stage2=0; index_stage2<16; index_stage2++)
@@ -1347,7 +1347,7 @@ void __attribute__((always_inline)) fft1024_3(int data_location_0, int twddle_lo
   MVK15V_KNOP(V6,0);
   MV_KNOP(V7, V6, 0);
 
-  MVXV_KNOP(V5, (1<<12));
+  MVXV_KNOP(V5, (1<< VREG_PERM_SHIFT));
 
   // for(int index_stage3=0; index_stage3<4; index_stage3++)
 
@@ -1498,7 +1498,7 @@ void __attribute__((always_inline)) fft1024_4(int data_location_0, int twddle_lo
   MVXV_KNOP(V4, 0);
   MVXV_KNOP(V6, 0);
 
-  MVXV_KNOP(V5, 1<<12);
+  MVXV_KNOP(V5, 1<< VREG_PERM_SHIFT);
 
   MVXV_KNOP(V9, twddle_location_4);
   MVXV_KNOP(V8, 1);

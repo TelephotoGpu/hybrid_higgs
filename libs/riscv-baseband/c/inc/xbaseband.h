@@ -4,19 +4,19 @@
 #define __XBASEBAND_H__
 
 #include "sig_utils.h"
+#include "platform.h"
 
 
 
 
 
-#define VLEN (16)
+#define VLEN (VREG_BITS)
 #define KLEN (32)
 #define NREGS (16)
 #define MVL (32)
-#define NSLICES (16)
 
 // how many addresses of a 32-bit memory is there
-#define MEM_SIZE (2048)
+#define MEM_SIZE (VMEM_DEPTH)
 
 // how many vex-riscv registers are there?
 #define VEX_REGS (32)
@@ -67,10 +67,10 @@
 
 // bank address
 #define MEMORY_ADDR_SHIFT (0)
-#define MEMORY_ADDR_MASK  (0x7FF)
+#define MEMORY_ADDR_MASK  (VREG_BADDR_MASK)
 
-#define MEMORY_PERMUTATION_SHIFT (11)
-#define MEMORY_PERMUTATION_MASK  (0x1F)
+#define MEMORY_PERMUTATION_SHIFT (VREG_PERM_SHIFT)
+#define MEMORY_PERMUTATION_MASK  (VREG_PERM_MASK)
 
 
 #define V0 0

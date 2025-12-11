@@ -23,7 +23,7 @@ using namespace std;
 
 typedef Vq_engine_vmem_dat_6_5 node_t;
 void hexdump(node_t * node, string msg, unsigned int start, unsigned int len);
-#define NSLICES (16)
+#include "platform.h"
 #define HEX32_STRING(n) setfill('0') << setw(8) << std::hex << (n) << std::dec
 
 #include "verilator_pass_fail.h"

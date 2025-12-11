@@ -113,7 +113,7 @@ $(GEN)/scalar0.mif: riscv_prog/src/main.c
 	$(RISCV_GCC) -march=rv32i -mabi=ilp32 -c -I$(RISCV_C_INC) \
 		-D__ASSEMBLY__=1 -o $(GEN)/riscv_prog_crt.o $(RISCV_C_INC)/crt_standard.S
 	$(RISCV_GCC) -march=rv32i -mabi=ilp32 -nostdlib -nostartfiles -e_start \
-		-T $(RISCV_C_INC)/ld_standard \
+		-L$(RISCV_C_INC) -T $(RISCV_C_INC)/ld_standard \
 		-o $(GEN)/riscv_prog.elf $(GEN)/riscv_prog_crt.o $(GEN)/riscv_prog_main.o
 	$(RISCV_OBJCOPY) -O ihex $(GEN)/riscv_prog.elf $(GEN)/riscv_prog.hex
 	python3 $(HEX2MIF) -i $(GEN)/riscv_prog.hex \

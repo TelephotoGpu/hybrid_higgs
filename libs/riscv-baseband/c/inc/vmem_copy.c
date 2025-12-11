@@ -121,8 +121,8 @@ output      0|1234|5678|9   |
         MVXV_KNOP(V4, 0x1); // for increment
 
         // using store permutation we shift by N to the left
-        const uint16_t s_perm = (output_skew << 12) & 0xf000;
-        // const uint16_t l_perm = (output_skew << 12) & 0xf000;
+        const uint32_t s_perm = (output_skew << VREG_PERM_SHIFT) & (VREG_PERM_MASK << VREG_PERM_SHIFT);
+        // const uint16_t l_perm = (output_skew << VREG_PERM_SHIFT) & (VREG_PERM_MASK << VREG_PERM_SHIFT);
 
         MVXV_KNOP(V8, s_perm);
 
@@ -261,7 +261,7 @@ V14    some ones (for subtracting bank by 1 for the negative hanging over)
     const uint16_t delta_skew  = (16 - (output_dma % 16) + (input_dma % 16)) % 16;
 
     // using store permutation we shift by N to the left
-    const uint16_t s_perm = (delta_skew << 12) & 0xf000;
+    const uint32_t s_perm = (delta_skew << VREG_PERM_SHIFT) & (VREG_PERM_MASK << VREG_PERM_SHIFT);
 
     MVXV_KNOP(V8, s_perm);
 

@@ -80,3 +80,7 @@ HIGGS_TEST_DIR=.
 include $(HIGGS_ROOT)/scripts/make_include/tb_common.mk
 
 include $(HIGGS_ROOT)/scripts/make_include/xsim_common.mk
+
+# vmem base for the expected pointer values (tb.cpp, tb_higgs_top_xsim.sv)
+VER_INCLUDE_DIRS += -I$(RISCV_BASEBAND_REPO)/c/inc
+ADDCFLAGS += -CFLAGS -I$(RISCV_BASEBAND_REPO)/c/inc

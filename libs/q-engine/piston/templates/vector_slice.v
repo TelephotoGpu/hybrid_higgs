@@ -19,7 +19,7 @@ module vector_slice #(
                       parameter AWIDTH     = 11,
                       parameter OPWIDTH    = 64,  // Maximum vector length
                       parameter XREGWIDTH  = 32,  //current width of a Vector register in bits
-                      parameter VLEN       = 16,  //current width of a Vector register in bits
+                      parameter VLEN       = <%= vregBits %>,  //current width of a Vector register in bits
                       parameter NREGS      = 16   // number of vector registers
                       )
    (
@@ -293,12 +293,12 @@ module vector_slice #(
    always @(posedge clk) begin
       case (s_funct)
         ADD: begin
-           t_alu_data[15:12] <= src1_value[15:12] + src2_value[15:12];
-           t_alu_data[11:0 ] <= src1_value[11:0] + src2_value[11:0];
+           t_alu_data[VLEN-1:<%= law.baddr %>] <= src1_value[VLEN-1:<%= law.baddr %>] + src2_value[VLEN-1:<%= law.baddr %>];
+           t_alu_data[<%= law.baddr-1 %>:0 ] <= src1_value[<%= law.baddr-1 %>:0] + src2_value[<%= law.baddr-1 %>:0];
         end
         SUB: begin
-           t_alu_data[15:12] <= src1_value[15:12] - src2_value[15:12];
-           t_alu_data[11:0 ] <= src1_value[11:0] - src2_value[11:0];
+           t_alu_data[VLEN-1:<%= law.baddr %>] <= src1_value[VLEN-1:<%= law.baddr %>] - src2_value[VLEN-1:<%= law.baddr %>];
+           t_alu_data[<%= law.baddr-1 %>:0 ] <= src1_value[<%= law.baddr-1 %>:0] - src2_value[<%= law.baddr-1 %>:0];
         end
         AND: t_alu_data <= src1_value &  src2_value;
         OR : t_alu_data <= src1_value |  src2_value;

@@ -10,12 +10,12 @@ This test makes sure that VMEM_SECTION will always align to a 16 word boundary.
 
 # XSIM parity
 
-Both simulator-local checks require the exact ring-bus sequence:
+Both simulator-local checks require the exact ring-bus sequence (`PLATFORM_VMEM_BASE` comes from `platform_generated.h` / `.svh`):
 
 ```text
 0xdeadbeef
-0x00040400
-0x00040400
+PLATFORM_VMEM_BASE + 0x400
+PLATFORM_VMEM_BASE + 0x400
 0x0000000f
 ```
 

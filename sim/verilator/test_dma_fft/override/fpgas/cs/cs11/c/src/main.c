@@ -105,40 +105,40 @@ VMEM_SECTION unsigned int mover_output[FFT_SIZE*OUTPUT_FRAME_COUNT] = {};
 void setup_mover(void) {
   garbage_row = VMEM_ROW_ADDRESS(vmalloc_single(&mgr));
 
-  sch1[0] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x3 << 12) | (DST_ROW+9), 128};    //vector column 0
-  sch1[1] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << 12) | (GARBAGE_ROW), 0};  //vector column 1    
-  sch1[2] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x2 << 12) | (DST_ROW+54), 128};   //vector column 2  
-  sch1[3] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x4 << 12) | (DST_ROW+56), 128};   //vector column 3  
-  sch1[4] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << 12) | (GARBAGE_ROW), 0};  //vector column 4
-  sch1[5] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0xd << 12) | (DST_ROW+8), 128};    //vector column 5
-  sch1[6] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << 12) | (GARBAGE_ROW), 0};  //vector column 6 
-  sch1[7] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << 12) | (GARBAGE_ROW), 0};  //vector column 7 
-  sch1[8] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0xe << 12) | (DST_ROW+55), 128};   //vector column 8 
-  sch1[9] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << 12) | (GARBAGE_ROW), 0};  //vector column 9 
-  sch1[10] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x7 << 12) | (DST_ROW+7), 128};    //vector column 10 
-  sch1[11] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << 12) | (GARBAGE_ROW), 0};  //vector column 11
-  sch1[12] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << 12) | (GARBAGE_ROW), 0};  //vector column 12 
-  sch1[13] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x8 << 12) | (DST_ROW+54), 128};   //vector column 13
-  sch1[14] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << 12) | (GARBAGE_ROW), 0};  //vector column 14
-  sch1[15] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x1 << 12) | (DST_ROW+6), 128};
+  sch1[0] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x3 << VREG_PERM_SHIFT) | (DST_ROW+9), 128};    //vector column 0
+  sch1[1] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 1    
+  sch1[2] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x2 << VREG_PERM_SHIFT) | (DST_ROW+54), 128};   //vector column 2  
+  sch1[3] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x4 << VREG_PERM_SHIFT) | (DST_ROW+56), 128};   //vector column 3  
+  sch1[4] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 4
+  sch1[5] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0xd << VREG_PERM_SHIFT) | (DST_ROW+8), 128};    //vector column 5
+  sch1[6] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 6 
+  sch1[7] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 7 
+  sch1[8] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0xe << VREG_PERM_SHIFT) | (DST_ROW+55), 128};   //vector column 8 
+  sch1[9] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 9 
+  sch1[10] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x7 << VREG_PERM_SHIFT) | (DST_ROW+7), 128};    //vector column 10 
+  sch1[11] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 11
+  sch1[12] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 12 
+  sch1[13] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x8 << VREG_PERM_SHIFT) | (DST_ROW+54), 128};   //vector column 13
+  sch1[14] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 14
+  sch1[15] =    (Schedule) {MOVER_SRC_ROW, 0x1, (0x1 << VREG_PERM_SHIFT) | (DST_ROW+6), 128};
 
 
-  sch2[0] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((11) << 12) | (64+DST_ROW+9), 128};    //vector column 0
-  sch2[1] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << 12) | (GARBAGE_ROW), 0};  //vector column 1    
-  sch2[2] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((10) << 12) | (64+DST_ROW+54), 128};   //vector column 2  
-  sch2[3] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((12) << 12) | (64+DST_ROW+56), 128};   //vector column 3  
-  sch2[4] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << 12) | (GARBAGE_ROW), 0};  //vector column 4
-  sch2[5] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((5) << 12) | (64+DST_ROW+8), 128};    //vector column 5
-  sch2[6] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << 12) | (GARBAGE_ROW), 0};  //vector column 6 
-  sch2[7] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << 12) | (GARBAGE_ROW), 0};  //vector column 7 
-  sch2[8] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((6) << 12) | (64+DST_ROW+55), 128};   //vector column 8 
-  sch2[9] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << 12) | (GARBAGE_ROW), 0};  //vector column 9 
-  sch2[10] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((15) << 12) | (64+DST_ROW+7), 128};    //vector column 10 
-  sch2[11] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << 12) | (GARBAGE_ROW), 0};  //vector column 11
-  sch2[12] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << 12) | (GARBAGE_ROW), 0};  //vector column 12 
-  sch2[13] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << 12) | (64+DST_ROW+54), 128};   //vector column 13
-  sch2[14] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << 12) | (GARBAGE_ROW), 0};  //vector column 14
-  sch2[15] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((9) << 12) | (64+DST_ROW+6), 128};
+  sch2[0] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((11) << VREG_PERM_SHIFT) | (64+DST_ROW+9), 128};    //vector column 0
+  sch2[1] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 1    
+  sch2[2] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((10) << VREG_PERM_SHIFT) | (64+DST_ROW+54), 128};   //vector column 2  
+  sch2[3] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((12) << VREG_PERM_SHIFT) | (64+DST_ROW+56), 128};   //vector column 3  
+  sch2[4] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 4
+  sch2[5] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((5) << VREG_PERM_SHIFT) | (64+DST_ROW+8), 128};    //vector column 5
+  sch2[6] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 6 
+  sch2[7] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 7 
+  sch2[8] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((6) << VREG_PERM_SHIFT) | (64+DST_ROW+55), 128};   //vector column 8 
+  sch2[9] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 9 
+  sch2[10] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((15) << VREG_PERM_SHIFT) | (64+DST_ROW+7), 128};    //vector column 10 
+  sch2[11] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 11
+  sch2[12] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 12 
+  sch2[13] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << VREG_PERM_SHIFT) | (64+DST_ROW+54), 128};   //vector column 13
+  sch2[14] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ROW), 0};  //vector column 14
+  sch2[15] =    (Schedule) {MOVER_SRC_ROW, 0x1, ((9) << VREG_PERM_SHIFT) | (64+DST_ROW+6), 128};
 }
 
 unsigned int dma_in_dma_ptr;

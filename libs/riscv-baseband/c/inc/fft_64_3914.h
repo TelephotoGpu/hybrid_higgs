@@ -74,7 +74,7 @@ static void fft64_set_address(unsigned int *addresses,
                               unsigned int source_lane)
 {
   addresses[transaction * 16 + destination_lane] |=
-      ((source_lane - destination_lane) & 15) << 12;
+      ((source_lane - destination_lane) & 15) << VREG_PERM_SHIFT;
   addresses[transaction * 16 + source_lane] |= source_row;
 }
 
@@ -139,15 +139,15 @@ static void fft64_prepare_layout_addresses(unsigned int input_row,
       const unsigned int base_row = lane & 3;
       const unsigned int shifted_row = (base_row - transaction) & 3;
       fft64_address_masks[(transaction - 1) * 16 + lane] =
-          ((shifted_row - base_row) & 0xfff)
-          | (transaction << 12);
+          ((shifted_row - base_row) & VREG_BADDR_MASK)
+          | (transaction << VREG_PERM_SHIFT);
     }
   }
   for(unsigned int lane = 0; lane < 16; lane++) {
     /* All three inverse stage-0 address deltas share this high-field fixup. */
     const unsigned int correction =
         lane == 0 ? 15 : (lane < 4 ? 11 : 12);
-    fft64_inverse_address_correction[lane] = correction << 12;
+    fft64_inverse_address_correction[lane] = correction << VREG_PERM_SHIFT;
   }
 
   for(unsigned int row = 0; row < 4; row++) {
@@ -249,9 +249,9 @@ static fft64_t get_fft64_negated_plan(unsigned int input_row,
 static void fft64_initial_skew(unsigned int input_row)
 {
   MVXV_KNOP(V0, input_row);
-  MVXV_KNOP(V1, input_row + 1 + (15 << 12));
-  MVXV_KNOP(V2, input_row + 2 + (14 << 12));
-  MVXV_KNOP(V3, input_row + 3 + (13 << 12));
+  MVXV_KNOP(V1, input_row + 1 + (15 << VREG_PERM_SHIFT));
+  MVXV_KNOP(V2, input_row + 2 + (14 << VREG_PERM_SHIFT));
+  MVXV_KNOP(V3, input_row + 3 + (13 << VREG_PERM_SHIFT));
 
   VNOP_LK13(V0);
   VNOP_LK13(V1);
@@ -328,9 +328,9 @@ static void fft64_stage_4(unsigned int address_row,
 
   if(skew_output) {
     MVXV_KNOP(V1, output_row);
-    MVXV_KNOP(V5, output_row + 1 + (15 << 12));
-    MVXV_KNOP(V6, output_row + 2 + (14 << 12));
-    MVXV_KNOP(V11, output_row + 3 + (13 << 12));
+    MVXV_KNOP(V5, output_row + 1 + (15 << VREG_PERM_SHIFT));
+    MVXV_KNOP(V6, output_row + 2 + (14 << VREG_PERM_SHIFT));
+    MVXV_KNOP(V11, output_row + 3 + (13 << VREG_PERM_SHIFT));
   }
 
   MVXV_KNOP(V0, twiddle_row);

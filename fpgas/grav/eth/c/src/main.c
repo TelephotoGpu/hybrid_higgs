@@ -23,7 +23,7 @@
 void setup_mapmov(void);
 
 // this is a magic number, and should be compiled in by the tool, per riscv
-#define HACKED_VMEM_DEPTH_WORDS (4096*16)
+#define HACKED_VMEM_DEPTH_WORDS (4096*16) // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
 
 // must be power of 2
 #define DMA_IN_COUNT (32)

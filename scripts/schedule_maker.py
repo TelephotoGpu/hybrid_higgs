@@ -80,11 +80,11 @@ def print_forward(dic1, input_stride, output_stride, prefix):
 
         if (value):
             print (prefix + "[" + str(index) + sp + \
-                "] = (Schedule) {MOVER_SRC_ROW+%d, %d, (0x%x << 12) | (DST_ROW + %d), 0x%x}; //Column %d" \
+                "] = (Schedule) {MOVER_SRC_ROW+%d, %d, (0x%x << VREG_PERM_SHIFT) | (DST_ROW + %d), 0x%x}; //Column %d" \
                 % (input_starting_off[index], input_stride,value['perm'],value['row'],output_stride,value['col']))
         else:
             print (prefix + "[" + str(index) + sp + \
-                "] = (Schedule) {MOVER_SRC_ROW+%d, %d, (0 << 12) | (GARBAGE_ROW  ), 0x0};  //Column %d" \
+                "] = (Schedule) {MOVER_SRC_ROW+%d, %d, (0 << VREG_PERM_SHIFT) | (GARBAGE_ROW  ), 0x0};  //Column %d" \
                 % (input_starting_off[index], input_stride, index))
 
 def print_reverse(dic1, input_stride, output_stride, prefix):
@@ -117,7 +117,7 @@ def print_reverse(dic1, input_stride, output_stride, prefix):
         
         value2 = dic2.get(index,None)
         if value2:
-            sys.stdout.write("(0x%x << 12) | (DST_ROW_REV + %d), 0x%x};\n" % (value2, input_starting_off[index],input_stride))
+            sys.stdout.write("(0x%x << VREG_PERM_SHIFT) | (DST_ROW_REV + %d), 0x%x};\n" % (value2, input_starting_off[index],input_stride))
         else:
             sys.stdout.write("(GARBAGE_ROW), 0x0}\n")
 
@@ -145,9 +145,9 @@ def print_forward_vmem(dic1, input_stride, output_stride, prefix=''):
         value = dic1.get(index,None)
         c = ',' if index < 15 else ''
         if value:
-            print "(0x%x << 12) | (DST_ROW + %d)%s" % (value['perm'],value['row'],c),
+            print "(0x%x << VREG_PERM_SHIFT) | (DST_ROW + %d)%s" % (value['perm'],value['row'],c),
         else:
-            print "(0 << 12) | (GARBAGE_ROW)%s" % (c),
+            print "(0 << VREG_PERM_SHIFT) | (GARBAGE_ROW)%s" % (c),
 
     print "},"
 
@@ -192,7 +192,7 @@ def print_reverse_vmem(dic1, input_stride, output_stride, prefix='', dst_postfix
         value2 = dic2.get(index,None)
         c = ',' if index < 15 else ''
         if value2:
-            print "(0x%x << 12) | (DST_ROW_REV%s + %d)%s" \
+            print "(0x%x << VREG_PERM_SHIFT) | (DST_ROW_REV%s + %d)%s" \
                 % (value2, dst_postfix, input_starting_off[index], c),
         else:
             print "(GARBAGE_ROW)%s" % c,

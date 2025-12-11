@@ -29,7 +29,7 @@
 #define CP_LENGTH 256
 
 VMEM_SECTION unsigned int bank_address_1[16] = {0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3};
-VMEM_SECTION unsigned int permutation_address_4[16] = {0x0, 0x3000, 0x6000, 0x9000, 0xd000, 0xd000, 0xd000, 0xe000, 0xe000, 0xe000, 0xf000, 0xf000, 0xf000, 0x0, 0x0, 0x0};
+VMEM_SECTION unsigned int permutation_address_4[16] = {0x0, VREG_PERM(0x3), VREG_PERM(0x6), VREG_PERM(0x9), VREG_PERM(0xd), VREG_PERM(0xd), VREG_PERM(0xd), VREG_PERM(0xe), VREG_PERM(0xe), VREG_PERM(0xe), VREG_PERM(0xf), VREG_PERM(0xf), VREG_PERM(0xf), 0x0, 0x0, 0x0};
 
 VMEM_SECTION unsigned int all_one[16] = {0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1};
 
@@ -76,7 +76,7 @@ void get_pwr(){
     MVXV_KNOP(V2, ofdm_data_loc + 1);
     MVXV_KNOP(V3, output_loc_0);
     MVXV_KNOP(V4, 1);
-    MVXV_KNOP(V5, 1-(1<<12));
+    MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT));
     MVXV_KNOP(V6, 2);
 
     int latency_0 = 4;
@@ -110,7 +110,7 @@ void get_pwr(){
     MVXV_KNOP(V2, output_loc_1);
     MVXV_KNOP(V3, output_loc_0 + 4);
     MVXV_KNOP(V8, 8);
-    MVXV_KNOP(V5, 1-(1<<12));
+    MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT));
     
     MVXV_KNOP(V7, bank_addr_loc);
     VNOP_LK15(V7);

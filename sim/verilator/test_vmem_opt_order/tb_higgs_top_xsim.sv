@@ -1,3 +1,5 @@
+`include "platform_generated.svh"
+
 module tb_higgs_top_xsim;
 
   localparam int RESET_CYCLES = 40;
@@ -101,8 +103,8 @@ module tb_higgs_top_xsim;
       $display("FAIL: ring-bus item count %0d != 4", ring_items.size());
       fail = 1;
     end else if (ring_items[0] !== 32'hdeadbeef ||
-                 ring_items[1] !== 32'h00040400 ||
-                 ring_items[2] !== 32'h00040400 ||
+                 ring_items[1] !== (`PLATFORM_VMEM_BASE + 32'h400) ||
+                 ring_items[2] !== (`PLATFORM_VMEM_BASE + 32'h400) ||
                  ring_items[3] !== 32'h0000000f) begin
       $display("FAIL: VMEM alignment sequence mismatch");
       fail = 1;

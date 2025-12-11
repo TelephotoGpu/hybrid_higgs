@@ -121,7 +121,7 @@ int main (void)
     auto check = i - 1;
 
     if(i == 0){
-      check = 31;
+      check = NSLICES - 1;
     }
 
     assert( parent->slices[i]->vregs[2] == check && "ROL got wrong number");
@@ -140,7 +140,7 @@ int main (void)
   {
     auto check = i - 1;
     if(i == 0){
-      check = 31;
+      check = NSLICES - 1;
     }
     assert( parent->slices[i]->vregs[4] == check && "ROR got wrong number");
   }

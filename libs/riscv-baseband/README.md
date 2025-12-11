@@ -115,7 +115,8 @@ Logical regions are mapped to the same (smaller) physical memory.
 ##### XBB16
 
 Total physical memory:
-`16 banks x 4096 depth x 32 bit = 256 KiB`
+`16 banks x 65536 depth x 32 bit = 4 MiB`
+(depth, field widths and the permutation shift come from `platform.h`, generated from `piston/lib/constants.js`)
 
 When used as address, vector register has the following format:
 ![vreg-format](assets/vreg-format16.svg)
@@ -123,7 +124,8 @@ When used as address, vector register has the following format:
 ##### XBB32
 
 Total physical memory:
-`XBB32 = `32 banks x 2048 depth x 32 bit = 256 KiB`
+`32 banks x 2048 depth x 32 bit = 256 KiB`
+(historical; the diagram below has not been regenerated for the platform.h parameters)
 
 When used as address, vector register has the following format:
 ![vreg-format](assets/vreg-format32.svg)

@@ -7,7 +7,7 @@ module tb_piston_parity;
 
     logic clk = 0;
     logic reset_n = 0;
-    logic [48:0] in_data [0:3];
+    logic [52:0] in_data [0:3]; // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
     logic [3:0] in_valid = 0;
     wire [3:0] in_ready;
     wire [31:0] out_data [0:3];
@@ -52,8 +52,8 @@ module tb_piston_parity;
         return x;
     endfunction
 
-    function automatic logic [15:0] write_addr(input int owner, input int index);
-        logic [11:0] row;
+    function automatic logic [19:0] write_addr(input int owner, input int index); // @@PLATFORM_MAGIC(DMA_ADDR_BITS)@@
+        logic [15:0] row; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
         logic [3:0] bank;
         row = owner * WRITES_PER_DMA + index;
         bank = (index * 5 + owner * 3) & 15;
@@ -64,7 +64,7 @@ module tb_piston_parity;
         return 32'he000_0000 | (owner << 16) | index;
     endfunction
 
-    function automatic logic [15:0] read_addr(input int dma, input int index);
+    function automatic logic [19:0] read_addr(input int dma, input int index); // @@PLATFORM_MAGIC(DMA_ADDR_BITS)@@
         int owner;
         int write_slot;
         owner = (index * 3 + dma) & 3;

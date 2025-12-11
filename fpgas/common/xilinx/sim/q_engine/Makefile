@@ -93,7 +93,7 @@ $(BUILD)/firmware/scalar0.mif: riscv_prog/src/main.c
 	$(RISCV_GCC) -march=rv32i -mabi=ilp32 -c -I$(RISCV_INC) \
 		-D__ASSEMBLY__=1 -o $(BUILD)/firmware/crt.o $(RISCV_INC)/crt_standard.S
 	$(RISCV_GCC) -march=rv32i -mabi=ilp32 -nostdlib -nostartfiles -e_start \
-		-T $(RISCV_INC)/ld_standard -o $(BUILD)/firmware/main.elf \
+		-L$(RISCV_INC) -T $(RISCV_INC)/ld_standard -o $(BUILD)/firmware/main.elf \
 		$(BUILD)/firmware/crt.o $(BUILD)/firmware/main.o
 	$(RISCV_OBJCOPY) -O ihex $(BUILD)/firmware/main.elf $(BUILD)/firmware/main.hex
 	python3 $(HEX2MIF) -i $(BUILD)/firmware/main.hex \

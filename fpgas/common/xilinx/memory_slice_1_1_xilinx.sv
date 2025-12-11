@@ -2,37 +2,37 @@
 
 module memory_slice_1_1 #(
     parameter MEMINIT = "vmem0.mif",
-    parameter DEPTH = 4096,
-    parameter W = 12,
-    parameter WMO = 11,
+    parameter DEPTH = 65536, // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
+    parameter W = 16, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
+    parameter WMO = 15, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     parameter EAB1 = 2
 ) (
     input wire clk,
     input wire reset_n,
-    input wire [11:0] t0_addr,
+    input wire [15:0] t0_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input wire [31:0] t0_data,
     input wire t0_we,
     input wire t0_valid,
     output wire t0_ready,
-    output reg [11:0] i0_addr,
+    output reg [15:0] i0_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     output wire [31:0] i0_data,
     output reg i0_valid,
     input wire i0_ready,
-    input wire [EAB1+11:0] t1_addr,
+    input wire [EAB1+15:0] t1_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input wire [31:0] t1_data,
     input wire t1_we,
     input wire t1_valid,
     output wire t1_ready,
-    output reg [EAB1+11:0] i1_addr,
+    output reg [EAB1+15:0] i1_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     output wire [31:0] i1_data,
     output reg i1_valid,
     input wire i1_ready
 );
-    reg [11:0] t0_addr_reg;
+    reg [15:0] t0_addr_reg; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     reg [31:0] t0_data_reg;
     reg t0_we_reg;
     reg t0_valid_reg;
-    reg [EAB1+11:0] t1_addr_reg;
+    reg [EAB1+15:0] t1_addr_reg; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     reg [31:0] t1_data_reg;
     reg t1_we_reg;
     reg t1_valid_reg;

@@ -133,18 +133,18 @@ class Testbench {
                    top_.xil_i1_data, top_.ref_i1_valid, top_.xil_i1_valid);
 
         trace_ << cycle_ << ',' << valid0 << ',' << we0 << ',' << std::hex
-               << std::setw(3) << std::setfill('0')
+               << std::setw(4) << std::setfill('0')
                << static_cast<unsigned>(addr0) << ',' << std::dec << ready0
                << ',' << static_cast<unsigned>(top_.xil_t0_ready) << ','
-               << std::hex << std::setw(3) << std::setfill('0')
+               << std::hex << std::setw(4) << std::setfill('0')
                << top_.xil_i0_addr << ',' << std::setw(8) << std::setfill('0')
                << top_.xil_i0_data
                << ',' << std::dec << static_cast<unsigned>(top_.xil_i0_valid)
                << ',' << valid1 << ',' << we1 << ',' << std::hex
-               << std::setw(3) << std::setfill('0')
+               << std::setw(4) << std::setfill('0')
                << static_cast<unsigned>(addr1) << ',' << std::dec << ready1
                << ',' << static_cast<unsigned>(top_.xil_t1_ready) << ','
-               << std::hex << std::setw(3) << std::setfill('0')
+               << std::hex << std::setw(4) << std::setfill('0')
                << top_.xil_i1_addr << ',' << std::setw(8) << std::setfill('0')
                << top_.xil_i1_data
                << ',' << std::dec << static_cast<unsigned>(top_.xil_i1_valid)

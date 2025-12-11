@@ -27,8 +27,7 @@
 
 #define RESET MIB_MASTER_RESET
 
-#define GARBAGE_ADDR       (4094*NSLICES)
-#define SCRATCH_ADDR       (4095*NSLICES)
+#include "platform.h"
 
 #include "higgs_helper.hpp"
 

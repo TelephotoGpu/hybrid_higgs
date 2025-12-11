@@ -29,8 +29,7 @@
 #define WAITING_STATE      (0x5)
 #define FINISH_STATE       (0x6)
 
-#define GARBAGE_ADDR       (4094*NSLICES)
-#define SCRATCH_ADDR       (4095*NSLICES)
+#include "platform.h"
 
 // void send_ring_heartbeat(int value) {
 //     CSR_WRITE(RINGBUS_WRITE_ADDR, ETH_RING_ENUM);
@@ -55,44 +54,44 @@ register volatile unsigned int x4 asm("x4");
 
 
 Schedule sch1 [NSLICES] = {  //SOURCE, DESTINATION
-					(Schedule) {SRC_ADDR, 0x1, (0x3 << 12) | (DST_ADDR+9), 128},    //vector column 0
-					(Schedule) {SRC_ADDR, 0x1, (0x0 << 12) | (GARBAGE_ADDR), 0},  //vector column 1    
-					(Schedule) {SRC_ADDR, 0x1, (0x2 << 12) | (DST_ADDR+54), 128},   //vector column 2  
-					(Schedule) {SRC_ADDR, 0x1, (0x4 << 12) | (DST_ADDR+56), 128},   //vector column 3  
-					(Schedule) {SRC_ADDR, 0x1, (0x0 << 12) | (GARBAGE_ADDR), 0},  //vector column 4
-					(Schedule) {SRC_ADDR, 0x1, (0xd << 12) | (DST_ADDR+8), 128},    //vector column 5
-					(Schedule) {SRC_ADDR, 0x1, (0x0 << 12) | (GARBAGE_ADDR), 0},  //vector column 6 
-					(Schedule) {SRC_ADDR, 0x1, (0x0 << 12) | (GARBAGE_ADDR), 0},  //vector column 7 
-					(Schedule) {SRC_ADDR, 0x1, (0xe << 12) | (DST_ADDR+55), 128},   //vector column 8 
-					(Schedule) {SRC_ADDR, 0x1, (0x0 << 12) | (GARBAGE_ADDR), 0},  //vector column 9 
-					(Schedule) {SRC_ADDR, 0x1, (0x7 << 12) | (DST_ADDR+7), 128},    //vector column 10 
-					(Schedule) {SRC_ADDR, 0x1, (0x0 << 12) | (GARBAGE_ADDR), 0},  //vector column 11
-					(Schedule) {SRC_ADDR, 0x1, (0x0 << 12) | (GARBAGE_ADDR), 0},  //vector column 12 
-					(Schedule) {SRC_ADDR, 0x1, (0x8 << 12) | (DST_ADDR+54), 128},   //vector column 13
-					(Schedule) {SRC_ADDR, 0x1, (0x0 << 12) | (GARBAGE_ADDR), 0},  //vector column 14
-					(Schedule) {SRC_ADDR, 0x1, (0x1 << 12) | (DST_ADDR+6), 128}
+					(Schedule) {SRC_ADDR, 0x1, (0x3 << VREG_PERM_SHIFT) | (DST_ADDR+9), 128},    //vector column 0
+					(Schedule) {SRC_ADDR, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 1    
+					(Schedule) {SRC_ADDR, 0x1, (0x2 << VREG_PERM_SHIFT) | (DST_ADDR+54), 128},   //vector column 2  
+					(Schedule) {SRC_ADDR, 0x1, (0x4 << VREG_PERM_SHIFT) | (DST_ADDR+56), 128},   //vector column 3  
+					(Schedule) {SRC_ADDR, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 4
+					(Schedule) {SRC_ADDR, 0x1, (0xd << VREG_PERM_SHIFT) | (DST_ADDR+8), 128},    //vector column 5
+					(Schedule) {SRC_ADDR, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 6 
+					(Schedule) {SRC_ADDR, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 7 
+					(Schedule) {SRC_ADDR, 0x1, (0xe << VREG_PERM_SHIFT) | (DST_ADDR+55), 128},   //vector column 8 
+					(Schedule) {SRC_ADDR, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 9 
+					(Schedule) {SRC_ADDR, 0x1, (0x7 << VREG_PERM_SHIFT) | (DST_ADDR+7), 128},    //vector column 10 
+					(Schedule) {SRC_ADDR, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 11
+					(Schedule) {SRC_ADDR, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 12 
+					(Schedule) {SRC_ADDR, 0x1, (0x8 << VREG_PERM_SHIFT) | (DST_ADDR+54), 128},   //vector column 13
+					(Schedule) {SRC_ADDR, 0x1, (0x0 << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 14
+					(Schedule) {SRC_ADDR, 0x1, (0x1 << VREG_PERM_SHIFT) | (DST_ADDR+6), 128}
 					};   //vector column 15
 
 
 
 
 Schedule sch2 [NSLICES] = {  //SOURCE, DESTINATION
-					(Schedule) {SRC_ADDR, 0x1, ((11) << 12) | (64+DST_ADDR+9), 128},    //vector column 0
-					(Schedule) {SRC_ADDR, 0x1, ((0) << 12) | (GARBAGE_ADDR), 0},  //vector column 1    
-					(Schedule) {SRC_ADDR, 0x1, ((10) << 12) | (64+DST_ADDR+54), 128},   //vector column 2  
-					(Schedule) {SRC_ADDR, 0x1, ((12) << 12) | (64+DST_ADDR+56), 128},   //vector column 3  
-					(Schedule) {SRC_ADDR, 0x1, ((0) << 12) | (GARBAGE_ADDR), 0},  //vector column 4
-					(Schedule) {SRC_ADDR, 0x1, ((5) << 12) | (64+DST_ADDR+8), 128},    //vector column 5
-					(Schedule) {SRC_ADDR, 0x1, ((0) << 12) | (GARBAGE_ADDR), 0},  //vector column 6 
-					(Schedule) {SRC_ADDR, 0x1, ((0) << 12) | (GARBAGE_ADDR), 0},  //vector column 7 
-					(Schedule) {SRC_ADDR, 0x1, ((6) << 12) | (64+DST_ADDR+55), 128},   //vector column 8 
-					(Schedule) {SRC_ADDR, 0x1, ((0) << 12) | (GARBAGE_ADDR), 0},  //vector column 9 
-					(Schedule) {SRC_ADDR, 0x1, ((15) << 12) | (64+DST_ADDR+7), 128},    //vector column 10 
-					(Schedule) {SRC_ADDR, 0x1, ((0) << 12) | (GARBAGE_ADDR), 0},  //vector column 11
-					(Schedule) {SRC_ADDR, 0x1, ((0) << 12) | (GARBAGE_ADDR), 0},  //vector column 12 
-					(Schedule) {SRC_ADDR, 0x1, ((0) << 12) | (64+DST_ADDR+54), 128},   //vector column 13
-					(Schedule) {SRC_ADDR, 0x1, ((0) << 12) | (GARBAGE_ADDR), 0},  //vector column 14
-					(Schedule) {SRC_ADDR, 0x1, ((9) << 12) | (64+DST_ADDR+6), 128}
+					(Schedule) {SRC_ADDR, 0x1, ((11) << VREG_PERM_SHIFT) | (64+DST_ADDR+9), 128},    //vector column 0
+					(Schedule) {SRC_ADDR, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 1    
+					(Schedule) {SRC_ADDR, 0x1, ((10) << VREG_PERM_SHIFT) | (64+DST_ADDR+54), 128},   //vector column 2  
+					(Schedule) {SRC_ADDR, 0x1, ((12) << VREG_PERM_SHIFT) | (64+DST_ADDR+56), 128},   //vector column 3  
+					(Schedule) {SRC_ADDR, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 4
+					(Schedule) {SRC_ADDR, 0x1, ((5) << VREG_PERM_SHIFT) | (64+DST_ADDR+8), 128},    //vector column 5
+					(Schedule) {SRC_ADDR, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 6 
+					(Schedule) {SRC_ADDR, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 7 
+					(Schedule) {SRC_ADDR, 0x1, ((6) << VREG_PERM_SHIFT) | (64+DST_ADDR+55), 128},   //vector column 8 
+					(Schedule) {SRC_ADDR, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 9 
+					(Schedule) {SRC_ADDR, 0x1, ((15) << VREG_PERM_SHIFT) | (64+DST_ADDR+7), 128},    //vector column 10 
+					(Schedule) {SRC_ADDR, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 11
+					(Schedule) {SRC_ADDR, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 12 
+					(Schedule) {SRC_ADDR, 0x1, ((0) << VREG_PERM_SHIFT) | (64+DST_ADDR+54), 128},   //vector column 13
+					(Schedule) {SRC_ADDR, 0x1, ((0) << VREG_PERM_SHIFT) | (GARBAGE_ADDR), 0},  //vector column 14
+					(Schedule) {SRC_ADDR, 0x1, ((9) << VREG_PERM_SHIFT) | (64+DST_ADDR+6), 128}
 					};   //vector column 15
 
 

@@ -109,8 +109,8 @@ stores through the current address in `V2`, then replaces `V2` with
 
 For the current Piston implementation, `ADD` and `SUB` operate separately on:
 
-- bits 11:0, the bank-local word address;
-- bits 15:12, the permutation descriptor.
+- bits 15:0, the bank-local word address (`VREG_BADDR_MASK`);
+- bits 19:16, the permutation descriptor (`VREG_PERM_SHIFT`).
 
 There is no carry or borrow between these fields. This is intentional: adding
 an address increment can update the bank address and permutation descriptor as
@@ -156,18 +156,18 @@ existed when the instruction was accepted.
 ## Address descriptors and VMEM
 
 The current 16-slice Piston implementation treats each vector-register lane as
-a 16-bit VMEM address descriptor:
+a 20-bit VMEM address descriptor (`rowBits=16`, `permBits=4`; see `platform.h`):
 
 ```text
-15          12 11                         0
+19          16 15                         0
 +--------------+---------------------------+
 | permutation  | bank-local word address   |
 +--------------+---------------------------+
-      4 bits                12 bits
+      4 bits                16 bits
 ```
 
-The FFT code consequently uses shifts by 12 when updating the permutation
-field.
+The firmware updates the permutation field with `VREG_PERM(p)` and
+`VREG_PERM_SHIFT` from `platform.h` instead of literal shifts.
 
 Some older comments and constants still describe an 11-bit bank address and a
 5-bit permutation field:
@@ -177,9 +177,9 @@ Some older comments and constants still describe an 11-bit bank address and a
 - portions of `vector-memory.md`.
 
 Those descriptions do not match the active Piston ALU split
-(`t_alu_data[15:12]` and `t_alu_data[11:0]`) or the 12-bit ports in
-`memory_slice.v`. New code should follow the active RTL and existing
-`<< 12` schedules. Treat the old constants as compatibility artifacts until
+(`t_alu_data[19:16]` and `t_alu_data[15:0]`) or the 16-bit ports in
+`memory_slice.v`. New code should follow the active RTL and the
+`platform.h` macros. Treat the old constants as compatibility artifacts until
 they are corrected together with all generated macros and users.
 
 ### Physical organization
@@ -521,12 +521,12 @@ The repository contains generated and historical descriptions for both 16- and
 32-slice variants. Before changing field widths or regenerating
 `xbaseband.h`, reconcile:
 
-- the 12+4 split in the active Piston RTL;
+- the 16+4 split in the active Piston RTL (generated from `constants.js`);
 - stale 11+5 constants and comments;
 - VMEM depth parameters in top-level and slice modules;
 - XBB16/XBB32 material in `README.md` and `vector-memory.md`;
 - generated macro users that already encode permutation changes with
-  `<< 12`.
+  literal shifts (now `VREG_PERM_SHIFT`).
 
 Do not "fix" one constant in isolation. Address encoding is embedded in
 firmware schedules and VMEM layouts.

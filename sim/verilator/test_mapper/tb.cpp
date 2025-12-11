@@ -28,7 +28,7 @@
 #define ARRAY_SIZE(array) (sizeof((array))/sizeof((array[0])))
 
 #define RESET MIB_MASTER_RESET
-#define NSLICES (16)
+#include "platform.h"
 
 #include "higgs_helper.hpp"
 

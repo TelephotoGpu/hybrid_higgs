@@ -22,7 +22,7 @@
 
 module cs23_top #(
       parameter VERILATE = 1'b0,
-      parameter VMEM_DEPTH = 4096,
+      parameter VMEM_DEPTH = 65536, // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
         parameter SCALAR_MEM_0 = "scalar0.mif",
         parameter SCALAR_MEM_1 = "scalar1.mif",
         parameter SCALAR_MEM_2 = "scalar2.mif",

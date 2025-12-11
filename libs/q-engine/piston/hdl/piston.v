@@ -1,5 +1,5 @@
 module piston #(
-    parameter NODE28_VMEM_SIZE = 4096,
+    parameter NODE28_VMEM_SIZE = 65536,
     parameter NODE28_VMEM0 = "vmem0.mif",
     parameter NODE28_VMEM1 = "vmem1.mif",
     parameter NODE28_VMEM2 = "vmem2.mif",
@@ -39,16 +39,16 @@ module piston #(
     input       [63:0] t_instr_dat,
     input              t_instr_req,
     output             t_instr_ack,
-    input       [48:0] t_idma_0_dat,
+    input       [52:0] t_idma_0_dat,
     input              t_idma_0_req,
     output             t_idma_0_ack,
-    input       [48:0] t_idma_1_dat,
+    input       [52:0] t_idma_1_dat,
     input              t_idma_1_req,
     output             t_idma_1_ack,
-    input       [48:0] t_idma_2_dat,
+    input       [52:0] t_idma_2_dat,
     input              t_idma_2_req,
     output             t_idma_2_ack,
-    input       [48:0] t_idma_3_dat,
+    input       [52:0] t_idma_3_dat,
     input              t_idma_3_req,
     output             t_idma_3_ack,
     output      [31:0] i_odma_0_dat,
@@ -405,20 +405,20 @@ wire      [15:0] dat336, dat336_nxt;
 wire       [7:0] dat337;
 wire       [7:0] dat338;
 wire       [7:0] dat339;
-wire     [263:0] dat340, dat340_nxt;
+wire     [327:0] dat340, dat340_nxt;
 wire      [67:0] dat341, dat341_nxt;
-wire     [195:0] dat342, dat342_nxt;
-wire     [195:0] dat343, dat343_nxt;
+wire     [259:0] dat342, dat342_nxt;
+wire     [259:0] dat343, dat343_nxt;
 wire       [3:0] dat344, dat344_nxt;
 wire      [67:0] dat345, dat345_nxt;
 wire       [3:0] dat346, dat346_nxt;
 wire      [67:0] dat347, dat347_nxt;
 wire      [67:0] dat348, dat348_nxt;
-wire      [48:0] dat349, dat349_nxt;
-wire      [48:0] dat350, dat350_nxt;
-wire      [48:0] dat351, dat351_nxt;
-wire      [48:0] dat352, dat352_nxt;
-wire      [48:0] dat353, dat353_nxt;
+wire      [52:0] dat349, dat349_nxt;
+wire      [52:0] dat350, dat350_nxt;
+wire      [52:0] dat351, dat351_nxt;
+wire      [52:0] dat352, dat352_nxt;
+wire      [52:0] dat353, dat353_nxt;
 wire      [31:0] dat354, dat354_nxt;
 wire      [31:0] dat355, dat355_nxt;
 wire      [31:0] dat356, dat356_nxt;
@@ -703,7 +703,7 @@ oumux_dat_2_5 unode29 (
     .reset_n(reset_n)
 );
 // node:30 macro deconcat
-assign {dat342_nxt, dat341_nxt} = dat340[263:0];
+assign {dat342_nxt, dat341_nxt} = dat340[327:0];
 // node:31 macro perm_full_addr
 
 perm_full_addr_dat_1_1 unode31 (
@@ -932,7 +932,7 @@ wire n67s2_ce;
 wire n67s3_ce;
 
 always @(posedge clk) addsub_shiftreg_67<={addsub_shiftreg_67[2:0],dat75[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_67[3]^addsub_shiftreg_67[2]) addsub_detect_67<=4'hF;
 else addsub_detect_67 <=addsub_detect_67>>1;
 
@@ -971,7 +971,7 @@ wire n68s2_ce;
 wire n68s3_ce;
 
 always @(posedge clk) addsub_shiftreg_68<={addsub_shiftreg_68[2:0],dat77[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_68[3]^addsub_shiftreg_68[2]) addsub_detect_68<=4'hF;
 else addsub_detect_68 <=addsub_detect_68>>1;
 
@@ -1064,7 +1064,7 @@ wire n77s2_ce;
 wire n77s3_ce;
 
 always @(posedge clk) addsub_shiftreg_77<={addsub_shiftreg_77[2:0],dat93[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_77[3]^addsub_shiftreg_77[2]) addsub_detect_77<=4'hF;
 else addsub_detect_77 <=addsub_detect_77>>1;
 
@@ -1103,7 +1103,7 @@ wire n78s2_ce;
 wire n78s3_ce;
 
 always @(posedge clk) addsub_shiftreg_78<={addsub_shiftreg_78[2:0],dat95[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_78[3]^addsub_shiftreg_78[2]) addsub_detect_78<=4'hF;
 else addsub_detect_78 <=addsub_detect_78>>1;
 
@@ -1196,7 +1196,7 @@ wire n87s2_ce;
 wire n87s3_ce;
 
 always @(posedge clk) addsub_shiftreg_87<={addsub_shiftreg_87[2:0],dat111[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_87[3]^addsub_shiftreg_87[2]) addsub_detect_87<=4'hF;
 else addsub_detect_87 <=addsub_detect_87>>1;
 
@@ -1235,7 +1235,7 @@ wire n88s2_ce;
 wire n88s3_ce;
 
 always @(posedge clk) addsub_shiftreg_88<={addsub_shiftreg_88[2:0],dat113[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_88[3]^addsub_shiftreg_88[2]) addsub_detect_88<=4'hF;
 else addsub_detect_88 <=addsub_detect_88>>1;
 
@@ -1328,7 +1328,7 @@ wire n97s2_ce;
 wire n97s3_ce;
 
 always @(posedge clk) addsub_shiftreg_97<={addsub_shiftreg_97[2:0],dat129[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_97[3]^addsub_shiftreg_97[2]) addsub_detect_97<=4'hF;
 else addsub_detect_97 <=addsub_detect_97>>1;
 
@@ -1367,7 +1367,7 @@ wire n98s2_ce;
 wire n98s3_ce;
 
 always @(posedge clk) addsub_shiftreg_98<={addsub_shiftreg_98[2:0],dat131[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_98[3]^addsub_shiftreg_98[2]) addsub_detect_98<=4'hF;
 else addsub_detect_98 <=addsub_detect_98>>1;
 
@@ -1478,7 +1478,7 @@ wire n109s2_ce;
 wire n109s3_ce;
 
 always @(posedge clk) addsub_shiftreg_109<={addsub_shiftreg_109[2:0],dat165[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_109[3]^addsub_shiftreg_109[2]) addsub_detect_109<=4'hF;
 else addsub_detect_109 <=addsub_detect_109>>1;
 
@@ -1517,7 +1517,7 @@ wire n110s2_ce;
 wire n110s3_ce;
 
 always @(posedge clk) addsub_shiftreg_110<={addsub_shiftreg_110[2:0],dat167[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_110[3]^addsub_shiftreg_110[2]) addsub_detect_110<=4'hF;
 else addsub_detect_110 <=addsub_detect_110>>1;
 
@@ -1610,7 +1610,7 @@ wire n119s2_ce;
 wire n119s3_ce;
 
 always @(posedge clk) addsub_shiftreg_119<={addsub_shiftreg_119[2:0],dat183[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_119[3]^addsub_shiftreg_119[2]) addsub_detect_119<=4'hF;
 else addsub_detect_119 <=addsub_detect_119>>1;
 
@@ -1649,7 +1649,7 @@ wire n120s2_ce;
 wire n120s3_ce;
 
 always @(posedge clk) addsub_shiftreg_120<={addsub_shiftreg_120[2:0],dat185[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_120[3]^addsub_shiftreg_120[2]) addsub_detect_120<=4'hF;
 else addsub_detect_120 <=addsub_detect_120>>1;
 
@@ -1742,7 +1742,7 @@ wire n129s2_ce;
 wire n129s3_ce;
 
 always @(posedge clk) addsub_shiftreg_129<={addsub_shiftreg_129[2:0],dat201[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_129[3]^addsub_shiftreg_129[2]) addsub_detect_129<=4'hF;
 else addsub_detect_129 <=addsub_detect_129>>1;
 
@@ -1781,7 +1781,7 @@ wire n130s2_ce;
 wire n130s3_ce;
 
 always @(posedge clk) addsub_shiftreg_130<={addsub_shiftreg_130[2:0],dat203[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_130[3]^addsub_shiftreg_130[2]) addsub_detect_130<=4'hF;
 else addsub_detect_130 <=addsub_detect_130>>1;
 
@@ -1874,7 +1874,7 @@ wire n139s2_ce;
 wire n139s3_ce;
 
 always @(posedge clk) addsub_shiftreg_139<={addsub_shiftreg_139[2:0],dat219[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_139[3]^addsub_shiftreg_139[2]) addsub_detect_139<=4'hF;
 else addsub_detect_139 <=addsub_detect_139>>1;
 
@@ -1913,7 +1913,7 @@ wire n140s2_ce;
 wire n140s3_ce;
 
 always @(posedge clk) addsub_shiftreg_140<={addsub_shiftreg_140[2:0],dat221[0]};
-always @(posedge clk) 
+always @(posedge clk)
 if(addsub_shiftreg_140[3]^addsub_shiftreg_140[2]) addsub_detect_140<=4'hF;
 else addsub_detect_140 <=addsub_detect_140>>1;
 
@@ -4140,7 +4140,7 @@ assign dat336 = dat336_r;
 
 // edge:340 EB1.5
 wire en340_0, en340_1, sel340;
-reg [263:0] dat340_r0, dat340_r1;
+reg [327:0] dat340_r0, dat340_r1;
 always @(posedge clk) if (en340_0) dat340_r0 <= dat340_nxt;
 always @(posedge clk) if (en340_1) dat340_r1 <= dat340_nxt;
 
@@ -4156,14 +4156,14 @@ assign dat341 = dat341_r;
 
 // edge:342 EB1
 wire en342;
-reg [195:0] dat342_r;
+reg [259:0] dat342_r;
 always @(posedge clk) if (en342) dat342_r <= dat342_nxt;
 assign dat342 = dat342_r;
 
 
 // edge:343 EB_FIFO Depth=4
-reg [195:0] mem343 [3:0];
-reg [195:0] dat343_r0;
+reg [259:0] mem343 [3:0];
+reg [259:0] dat343_r0;
 wire ren343, wen343;
 wire [1:0] wr_ptr343, rd_ptr343;
 
@@ -4230,7 +4230,7 @@ assign dat348 = dat348_r0;
 
 // edge:349 EB1.5
 wire en349_0, en349_1, sel349;
-reg [48:0] dat349_r0, dat349_r1;
+reg [52:0] dat349_r0, dat349_r1;
 always @(posedge clk) if (en349_0) dat349_r0 <= dat349_nxt;
 always @(posedge clk) if (en349_1) dat349_r1 <= dat349_nxt;
 
@@ -4239,7 +4239,7 @@ assign dat349 = sel349 ? dat349_r1 : dat349_r0;
 
 // edge:350 EB1.5
 wire en350_0, en350_1, sel350;
-reg [48:0] dat350_r0, dat350_r1;
+reg [52:0] dat350_r0, dat350_r1;
 always @(posedge clk) if (en350_0) dat350_r0 <= dat350_nxt;
 always @(posedge clk) if (en350_1) dat350_r1 <= dat350_nxt;
 
@@ -4248,7 +4248,7 @@ assign dat350 = sel350 ? dat350_r1 : dat350_r0;
 
 // edge:351 EB1.5
 wire en351_0, en351_1, sel351;
-reg [48:0] dat351_r0, dat351_r1;
+reg [52:0] dat351_r0, dat351_r1;
 always @(posedge clk) if (en351_0) dat351_r0 <= dat351_nxt;
 always @(posedge clk) if (en351_1) dat351_r1 <= dat351_nxt;
 
@@ -4257,7 +4257,7 @@ assign dat351 = sel351 ? dat351_r1 : dat351_r0;
 
 // edge:352 EB1.5
 wire en352_0, en352_1, sel352;
-reg [48:0] dat352_r0, dat352_r1;
+reg [52:0] dat352_r0, dat352_r1;
 always @(posedge clk) if (en352_0) dat352_r0 <= dat352_nxt;
 always @(posedge clk) if (en352_1) dat352_r1 <= dat352_nxt;
 
@@ -4266,7 +4266,7 @@ assign dat352 = sel352 ? dat352_r1 : dat352_r0;
 
 // edge:353 EB1.5
 wire en353_0, en353_1, sel353;
-reg [48:0] dat353_r0, dat353_r1;
+reg [52:0] dat353_r0, dat353_r1;
 always @(posedge clk) if (en353_0) dat353_r0 <= dat353_nxt;
 always @(posedge clk) if (en353_1) dat353_r1 <= dat353_nxt;
 

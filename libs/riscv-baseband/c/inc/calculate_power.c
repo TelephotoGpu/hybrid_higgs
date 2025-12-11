@@ -30,7 +30,7 @@ VMEM_SECTION uint32_t pwr_output_3[16] = {0};
 
 // for power control
 VMEM_SECTION uint32_t pwr_bank_address_1[16] = {0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3};
-VMEM_SECTION uint32_t pwr_permutation_4[16] = {0x0, 0x3000, 0x6000, 0x9000, 0xd000, 0xd000, 0xd000, 0xe000, 0xe000, 0xe000, 0xf000, 0xf000, 0xf000, 0x0, 0x0, 0x0};
+VMEM_SECTION uint32_t pwr_permutation_4[16] = {0x0, VREG_PERM(0x3), VREG_PERM(0x6), VREG_PERM(0x9), VREG_PERM(0xd), VREG_PERM(0xd), VREG_PERM(0xd), VREG_PERM(0xe), VREG_PERM(0xe), VREG_PERM(0xe), VREG_PERM(0xf), VREG_PERM(0xf), VREG_PERM(0xf), 0x0, 0x0, 0x0};
 
 static uint32_t* pwr_output_cpu = 0;
 static uint32_t pwr_test_row = 0;
@@ -365,7 +365,7 @@ uint64_t calculate_power(const unsigned int source_row) {
     MVXV_KNOP(V2, source_row + 1);
     MVXV_KNOP(V3, pwr_row_0);
     MVXV_KNOP(V4, 1);
-    MVXV_KNOP(V5, 1-(1<<12));
+    MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT));
     MVXV_KNOP(V6, 2);
 
     const unsigned latency_0 = 4;
@@ -400,7 +400,7 @@ uint64_t calculate_power(const unsigned int source_row) {
     MVXV_KNOP(V2, pwr_row_1);
     MVXV_KNOP(V3, pwr_row_0 + 4);
     MVXV_KNOP(V8, 8);
-    MVXV_KNOP(V5, 1-(1<<12));
+    MVXV_KNOP(V5, 1-(1<< VREG_PERM_SHIFT));
     
     MVXV_KNOP(V7, pwr_bank_row);
     VNOP_LK15(V7);

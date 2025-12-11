@@ -144,7 +144,7 @@ static void fft512_set_load_address(unsigned int *addresses,
                                     unsigned int source_lane)
 {
   addresses[transaction * 16 + destination_lane] |=
-      ((source_lane - destination_lane) & 15) << 12;
+      ((source_lane - destination_lane) & 15) << VREG_PERM_SHIFT;
   addresses[transaction * 16 + source_lane] |= source_row;
 }
 
@@ -155,7 +155,7 @@ static void fft512_set_store_address(unsigned int *addresses,
                                      unsigned int destination_lane)
 {
   addresses[transaction * 16 + destination_lane] |=
-      ((source_lane - destination_lane) & 15) << 12;
+      ((source_lane - destination_lane) & 15) << VREG_PERM_SHIFT;
   addresses[transaction * 16 + destination_lane] |= destination_row;
 }
 
@@ -176,8 +176,8 @@ static unsigned int fft512_reverse_base4_256(unsigned int value)
 static unsigned int fft512_address_delta(unsigned int before,
                                          unsigned int after)
 {
-  return (((after & 0xfff) - (before & 0xfff)) & 0xfff)
-       | (((((after >> 12) - (before >> 12)) & 15)) << 12);
+  return (((after & VREG_BADDR_MASK) - (before & VREG_BADDR_MASK)) & VREG_BADDR_MASK)
+       | (((((after >> VREG_PERM_SHIFT) - (before >> VREG_PERM_SHIFT)) & 15)) << VREG_PERM_SHIFT);
 }
 
 static void fft512_prepare_odd_twiddles(void)
@@ -332,7 +332,7 @@ static void fft512_prepare_addresses(unsigned int input_row,
         const unsigned int word =
             fft512_radix2_input_addresses[transaction * 16 + lane];
         const unsigned int source_lane =
-            (lane + ((word >> 12) & 15)) & 15;
+            (lane + ((word >> VREG_PERM_SHIFT) & 15)) & 15;
         used_source_banks |= 1u << source_lane;
         }
       }
@@ -500,7 +500,7 @@ static void fft512_shift_16_rows(unsigned int source_row,
                                  unsigned int destination_row,
                                  unsigned int shift)
 {
-  MVXV_KNOP(V0, source_row + (((16 - shift) & 15) << 12));
+  MVXV_KNOP(V0, source_row + (((16 - shift) & 15) << VREG_PERM_SHIFT));
   MVXV_KNOP(V1, 1);
   MVXV_KNOP(V2, destination_row);
 
@@ -547,7 +547,7 @@ static void fft512_negate_input_to_copy(fft512_t *plan)
   FFT512_LOAD_ADDRESS(
       V1, VMEM_ROW_ADDRESS(fft512_negate_input_first_delta));
   MVXV_KNOP(V2, plan->input_copy_location);
-  MVXV_KNOP(V3, 0xfff);
+  MVXV_KNOP(V3, VREG_BADDR_MASK);
   MVXV_KNOP(V4, 1);
 
   ADD_LK13(V0, V0, V1, 0);
@@ -609,7 +609,7 @@ static void fft512_radix2_stage_forward(fft512_t *plan)
 
   FFT512_LOAD_ADDRESS(V14, plan->radix2_input_unit_delta_location);
   FFT512_LOAD_ADDRESS(V3, plan->radix2_input_unit_delta_location + 1);
-  MVXV_KNOP(V2, 0xc004);
+  MVXV_KNOP(V2, (VREG_PERM(0xc)|0x004));
 
 #define FFT512_RADIX2_FORWARD_INPUTS() do { \
     VNOP_LK8(V0); \
@@ -658,9 +658,9 @@ static void fft512_radix2_stage_forward(fft512_t *plan)
   MVXV_KNOP(V0, VMEM_ROW_ADDRESS(fft512_twiddle_0));
   FFT512_RADIX2_FORWARD_SETUP(0, V14);
   MVXV_KNOP(V9, packed_output);
-  MVXV_KNOP(V10, packed_output + 1 + (15 << 12));
-  MVXV_KNOP(V11, packed_output + 2 + (14 << 12));
-  MVXV_KNOP(V12, packed_output + 3 + (13 << 12));
+  MVXV_KNOP(V10, packed_output + 1 + (15 << VREG_PERM_SHIFT));
+  MVXV_KNOP(V11, packed_output + 2 + (14 << VREG_PERM_SHIFT));
+  MVXV_KNOP(V12, packed_output + 3 + (13 << VREG_PERM_SHIFT));
   FFT512_RADIX2_FORWARD_INPUTS();
   FFT512_RADIX2_FORWARD_STORES();
   FFT512_RADIX2_FORWARD_INPUTS();
@@ -765,8 +765,8 @@ static void fft512_unpack_radix2_branch(unsigned int address_row,
   FFT512_LOAD_ADDRESS(V0, address_row);
   MVXV_KNOP(V1, 1);
   MVXV_KNOP(V2, output_row);
-  MVXV_KNOP(V3, 1 - (4 << 12));
-  MVXV_KNOP(V4, 1 - (5 << 12));
+  MVXV_KNOP(V3, 1 - (4 << VREG_PERM_SHIFT));
+  MVXV_KNOP(V4, 1 - (5 << VREG_PERM_SHIFT));
 
   for(unsigned int row = 0; row < latency; row++) {
     ADD_LK13(V0, V0, V1, 0);
@@ -960,7 +960,7 @@ static void fft512_native_stage1(fft256_t *even_plan, fft256_t *odd_plan)
   MVXV_KNOP(V1, odd_plan->data_location + 16);
   ADD_KNOP(V1, V1, V14, 0);
   MVXV_KNOP(
-      V6, (odd_plan->data_location - even_plan->data_location - 12) & 0xfff);
+      V6, (odd_plan->data_location - even_plan->data_location - 12) & VREG_BADDR_MASK);
   FFT512_NATIVE_STAGE1_FUSED_PRIME(V4);
   FFT512_NATIVE_STAGE1_FUSED_PRIME(V5);
   FFT512_NATIVE_STAGE1_FUSED_PRIME(V7);
@@ -1004,7 +1004,7 @@ static __attribute__((always_inline)) inline void fft512_native_stage2_kernel(
   MVXV_KNOP(V0, twiddle_row);
   MVXV_KNOP(V3, 1);
   MVXV_KNOP(V13, 4);
-  MVXV_KNOP(V14, 0xf004);
+  MVXV_KNOP(V14, (VREG_PERM(0xf)|0x004));
 
   FFT512_NATIVE_STAGE2_PRIME(V4);
   FFT512_NATIVE_STAGE2_PRIME(V5);
@@ -1054,7 +1054,7 @@ static void fft512_native_stage2(fft256_t *even_plan, fft256_t *odd_plan)
   ROL_KNOP(V10, V10, 0);
   ROL_KNOP(V10, V10, 0);
   ROL_KNOP(V10, V10, 0);
-  MVXV_KNOP(V6, 0xc000);
+  MVXV_KNOP(V6, VREG_PERM(0xc));
   ADD_KNOP(V10, V10, V6, 0);
   MV_KNOP(V11, V10, 0);
   ROL_KNOP(V11, V11, 0);
@@ -1086,7 +1086,7 @@ static void fft512_native_stage2(fft256_t *even_plan, fft256_t *odd_plan)
       VMEM_ROW_ADDRESS(fft512_native_even_twiddle_2),
       input_bases + 3, even_input);
 
-  MVXV_KNOP(V6, (odd_input - even_input - 16) & 0xfff);
+  MVXV_KNOP(V6, (odd_input - even_input - 16) & VREG_BADDR_MASK);
   ADD_KNOP(V4, V4, V6, 0);
   ADD_KNOP(V5, V5, V6, 0);
   ADD_KNOP(V7, V7, V6, 0);
@@ -1099,7 +1099,7 @@ static void fft512_native_stage2(fft256_t *even_plan, fft256_t *odd_plan)
   ROL_KNOP(V10, V10, 0);
   ROL_KNOP(V10, V10, 0);
   ROL_KNOP(V10, V10, 0);
-  MVXV_KNOP(V6, 0xc000);
+  MVXV_KNOP(V6, VREG_PERM(0xc));
   ADD_KNOP(V10, V10, V6, 0);
   MV_KNOP(V11, V10, 0);
   ROL_KNOP(V11, V11, 0);
@@ -1199,7 +1199,7 @@ static void fft512_stage2(fft256_t *even_plan, fft256_t *odd_plan)
   VNOP_LK15(V6);
   MVK15V_KNOP(V0, 0);
   MV_KNOP(V7, V0, 0);
-  MVXV_KNOP(V5, 1 << 12);
+  MVXV_KNOP(V5, 1 << VREG_PERM_SHIFT);
   MVXV_KNOP(V9, 1);
   MVXV_KNOP(V11, 4);
   fft512_stage2_branch(
@@ -1226,8 +1226,8 @@ static void fft512_stage3_branches_fused(
       SUB_KNOP(V12, V12, V5, 0); \
     } \
     if(((row) & 3) == 3 && (row) != 15) { \
-      MVXV_KNOP(V11, (input_row) + ((((row) + 1) >> 2) << 12)); \
-      MVXV_KNOP(V12, (output_row) + ((16 - (((row) + 1) >> 2)) << 12)); \
+      MVXV_KNOP(V11, (input_row) + ((((row) + 1) >> 2) << VREG_PERM_SHIFT)); \
+      MVXV_KNOP(V12, (output_row) + ((16 - (((row) + 1) >> 2)) << VREG_PERM_SHIFT)); \
     } \
   } while(0)
 #define FFT512_STAGE3_PRIME(row, output_address, input_row, output_row) do { \
@@ -1342,7 +1342,7 @@ static void fft512_run_fft256_branches(fft512_t *plan)
     MVXV_KNOP(V6, even_plan->bank_address_location_0);
     VNOP_LK15(V6);
     MVK15V_KNOP(V14, 0);
-    MVXV_KNOP(V5, 4 << 12);
+    MVXV_KNOP(V5, 4 << VREG_PERM_SHIFT);
     MVXV_KNOP(V8, 1);
     FFT512_TRACE_PHASE(0x30);
 #ifdef FFT512_EXPERIMENTAL_NATIVE_STAGE2

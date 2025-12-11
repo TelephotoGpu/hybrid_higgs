@@ -18,24 +18,24 @@ module tb_memory_slice_parity;
     reg clk = 1'b0;
     reg reset_n = 1'b0;
 
-    reg [11:0] t0_addr;
+    reg [15:0] t0_addr; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     reg [31:0] t0_data;
     reg t0_we;
     reg t0_valid;
     reg i0_ready;
 
-    reg [11:0] t1_addr;
+    reg [15:0] t1_addr; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     reg [31:0] t1_data;
     reg t1_we;
     reg t1_valid;
     reg i1_ready;
 
     wire ref_t0_ready, ref_i0_valid, ref_t1_ready, ref_i1_valid;
-    wire [11:0] ref_i0_addr, ref_i1_addr;
+    wire [15:0] ref_i0_addr, ref_i1_addr; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     wire [31:0] ref_i0_data, ref_i1_data;
 
     wire xil_t0_ready, xil_i0_valid, xil_t1_ready, xil_i1_valid;
-    wire [11:0] xil_i0_addr, xil_i1_addr;
+    wire [15:0] xil_i0_addr, xil_i1_addr; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     wire [31:0] xil_i0_data, xil_i1_data;
 
     integer trace;

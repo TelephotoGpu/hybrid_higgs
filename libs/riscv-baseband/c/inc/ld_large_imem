@@ -12,13 +12,13 @@ Each section gets it's own %full report
 Each origin, should be the sum of the previous origin and length
 */
 START_LOC = 0x0000;
-IMEM_LEN = 0x7400;
-DMEM_LEN = 0x0800;
-BOOT_LEN = 0x03f8;
-PASS_FAIL_LEN = 0x0008;
+/* Platform sizes come from the generated platform.ld; 4 KiB moved dmem->imem */
+INCLUDE platform.ld
+IMEM_LEN = PLATFORM_IMEM_BYTES + 0x1000;
+DMEM_LEN = PLATFORM_DMEM_BYTES - 0x1000;
+BOOT_LEN = PLATFORM_BOOT_BYTES;
+PASS_FAIL_LEN = PLATFORM_PASSFAIL_BYTES;
 
-V_MEM_START = 0x40000;
-V_MEM_LEN = 0x40000;
 
 
 MEMORY {

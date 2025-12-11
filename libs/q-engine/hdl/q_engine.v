@@ -1,5 +1,5 @@
 module q_engine
-  #(parameter VMEM_DEPTH = 4096,
+  #(parameter VMEM_DEPTH = 65536, // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
     parameter SCALAR_MEM_0 = "scalar0.mif",
     parameter SCALAR_MEM_1 = "scalar1.mif",
     parameter SCALAR_MEM_2 = "scalar2.mif",
@@ -241,11 +241,13 @@ module q_engine
    wire [31:0]               interrupt_serviceInterrupt;
    wire [31:0]               timerCsr_gtimer;
 
-   wire [17:0]               i0_scalar_vmem_addr;
+   wire [31:0]               i0_scalar_vmem_addr; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@ full 32-bit scalar bus address
    wire [31:0]               i0_scalar_vmem_data;
    wire                      i0_scalar_vmem_we;
    wire                      i0_scalar_vmem_valid;
    wire                      i0_scalar_vmem_ready;
+   // scalar vmem window is [VMEM_BASE, VMEM_BASE+VMEM_BYTES). VMEM_BASE is aligned to
+   // the window size (constants.js), so the word offset is just the low address bits.
    wire [31:0]               t0_scalar_vmem_data;
    wire                      t0_scalar_vmem_valid;
    
@@ -459,7 +461,7 @@ module q_engine
         .i1_data    (dBus_rsp_data)
         );
 
-   wire [15:0]           i0_dma_in_addr;
+   wire [19:0]           i0_dma_in_addr; // @@PLATFORM_MAGIC(DMA_ADDR_BITS)@@
    wire [31:0]           i0_dma_in_data;
    wire                  i0_dma_in_valid;
    wire                  i0_dma_in_ready;
@@ -502,7 +504,7 @@ module q_engine
    wire                  i0_dma_out_valid;
    wire                  i0_dma_out_ready;
 
-   wire [15:0]           i1_dma_out_addr;
+   wire [19:0]           i1_dma_out_addr; // @@PLATFORM_MAGIC(DMA_ADDR_BITS)@@
    wire                  i1_dma_out_valid;
    wire                  i1_dma_out_ready;
 
@@ -595,7 +597,7 @@ module q_engine
       .interrupt_clear(dma_1_interrupt_clear)
       );
 
-   wire [15:0]           i0_dma_nco_addr;
+   wire [19:0]           i0_dma_nco_addr; // @@PLATFORM_MAGIC(DMA_ADDR_BITS)@@
    wire [31:0]           i0_dma_nco_data;
    wire                  i0_dma_nco_valid;
    wire                  i0_dma_nco_ready;
@@ -726,7 +728,7 @@ module q_engine
       .t_idma_1_dat({1'b0,i1_dma_out_addr,32'b0}),
       .t_idma_1_req(i1_dma_out_valid),
       .t_idma_1_ack(i1_dma_out_ready),
-      .t_idma_2_dat({i0_scalar_vmem_we,i0_scalar_vmem_addr[17:2],i0_scalar_vmem_data}),
+      .t_idma_2_dat({i0_scalar_vmem_we,i0_scalar_vmem_addr[21:2],i0_scalar_vmem_data}), // @@PLATFORM_MAGIC(DMA_ADDR_BITS)@@ [21:2] = 20 word-address bits
       .t_idma_2_req(i0_scalar_vmem_valid),
       .t_idma_2_ack(i0_scalar_vmem_ready),
       .t_idma_3_dat({1'b1,i0_dma_nco_addr,i0_dma_nco_data}),

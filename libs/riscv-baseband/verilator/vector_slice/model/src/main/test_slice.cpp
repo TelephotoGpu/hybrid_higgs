@@ -1,4 +1,5 @@
 #include "slice.hpp"
+#define VREG_MASK ((1u << VLEN) - 1u)
 
 #include <iostream>
 #include <assert.h>
@@ -51,8 +52,8 @@ int main (void)
   vexregs[9] = 0xfffffffe; // all bits set bit 0
   vexregs[12] = -2; // all bits set bit 0
   vexregs[13] = 3; // all bits set bit 0
-  vexregs[14] = 0xf801; // all bits set bit 0
-  vexregs[15] = 0x0fff; // all bits set bit 0
+  vexregs[14] = (MEMORY_PERMUTATION_MASK << MEMORY_PERMUTATION_SHIFT) | 1u; // all bits set bit 0
+  vexregs[15] = MEMORY_ADDR_MASK | (1u << MEMORY_PERMUTATION_SHIFT); // all bits set bit 0
 
 
   // cout << "0x" << HEX_STRING( BIT_MASK32(0,31) ) << endl;
@@ -78,14 +79,14 @@ int main (void)
 
   // slice->print_all_regs();
   // slice->print_mem(0,100);
-  assert( slice->vregs[0] == 0xbeef && "Import op didn't work");
+  assert( slice->vregs[0] == (0xdeadbeefu & VREG_MASK) && "Import op didn't work");
   
 
   uint32_t load_in2 = (MV_X_V << OPCODE_OP_SHIFT) | (8 << OPCODE_RS1_SHIFT) | (0 << OPCODE_DS_SHIFT) ;
   input(load_in2);
 
   // slice->print_regs();
-  assert( slice->vregs[0] == 0xbabe && "2nd import didn't work");
+  assert( slice->vregs[0] == (0xcafebabeu & VREG_MASK) && "2nd import didn't work");
 
   uint32_t load_zero = (MV_X_V << OPCODE_OP_SHIFT) | (0 << OPCODE_RS1_SHIFT) | (0 << OPCODE_DS_SHIFT) ;
   input(load_zero);  
@@ -125,7 +126,7 @@ int main (void)
   slice->print_mem(0,200);
 
 
-  assert( slice->mem[3] == 0xbeef && "store opcode didn't work" );
+  assert( slice->mem[3] == (0xdeadbeefu & VREG_MASK) && "store opcode didn't work" );
 
 
 
@@ -150,7 +151,7 @@ int main (void)
 
   slice->print_all_regs();
 
-  assert( slice->vregs[4] == 0xbeef && "opcode load didn't work");
+  assert( slice->vregs[4] == (0xdeadbeefu & VREG_MASK) && "opcode load didn't work");
 
   // hand of god way to set 32 bits of memory
   slice->mem[3] = 0x1234feef;
@@ -173,15 +174,15 @@ int main (void)
   move_load = (MV_X_V << OPCODE_OP_SHIFT) | (8 << OPCODE_RS1_SHIFT) | (2 << OPCODE_DS_SHIFT) ;
   input(move_load);
 
-  assert( slice->vregs[1] == 0xbeef && "opcode load didn't work");
-  assert( slice->vregs[2] == 0xbabe && "opcode load didn't work");
+  assert( slice->vregs[1] == (0xdeadbeefu & VREG_MASK) && "opcode load didn't work");
+  assert( slice->vregs[2] == (0xcafebabeu & VREG_MASK) && "opcode load didn't work");
 
   
   // move pointer reg 2 into pointer reg 15
   uint32_t test_move = (MV << OPCODE_OP_SHIFT)   |   (2 << OPCODE_S2_SHIFT)   | ( 1 << OPCODE_DS_SHIFT);
   input(test_move);
 
-  assert( slice->vregs[1] == 0xbabe && "register move didn't work");
+  assert( slice->vregs[1] == (0xcafebabeu & VREG_MASK) && "register move didn't work");
 
   cout << "-------------------------- test add --------------------------" << endl;
 
@@ -279,8 +280,8 @@ int main (void)
   int32_t split_k15 = (LK15 << OPCODE_K_SHIFT) | (NOP << OPCODE_OP_SHIFT) | (0 << OPCODE_S1_SHIFT);
   input(split_k15);
 
-  assert( slice->mem_bank_address == 0x7fe && "Slice not parsing memory address correctly");
-  assert( slice->mem_permutation == 0x1f && "Slice not parsing memory mem_permutation correctly");
+  assert( slice->mem_bank_address == (MEMORY_ADDR_MASK - 1) && "Slice not parsing memory address correctly");
+  assert( slice->mem_permutation == MEMORY_PERMUTATION_MASK && "Slice not parsing memory mem_permutation correctly");
 
   cout << HEX_STRING(slice->mem_bank_address) << " " << HEX_STRING(slice->mem_permutation) << endl;
   // cout << slice->mem_bank_address << " " << slice->mem_permutation << endl;
@@ -308,7 +309,7 @@ int main (void)
 
   // after we run it twice, we would expect -2 in permutation and 2 in bank
   // turns out this test doesn't differentiate between normal add and splut add, check next test for that
-  assert( slice->vregs[0] == 0xF002 && "didn't add correctly");
+  assert( slice->vregs[0] == ((MEMORY_PERMUTATION_MASK - 1) << MEMORY_PERMUTATION_SHIFT | 2u) && "didn't add correctly");
 
 
   cout << "-------------------------- test split add (2) --------------------------" << endl;
@@ -327,7 +328,7 @@ int main (void)
   slice->util_parse_memory_fields(slice->vregs[2], r_addr, r_perm);
   cout << "Res: 0x" << HEX_STRING(slice->vregs[2]) << " 0x" << HEX_STRING(r_addr) << ", 0x" << HEX_STRING(r_perm) << endl;
 
-  assert( r_addr == 0x7FE && "split add not working correctly");
+  assert( r_addr == (MEMORY_ADDR_MASK - 1) && "split add not working correctly");
   assert( r_perm == 0x2   && "split add not working correctly (2)");
 
   return 0;

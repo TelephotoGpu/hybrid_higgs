@@ -1,10 +1,10 @@
 module piston_test_top (
     input wire clk,
     input wire reset_n,
-    input wire [48:0] in0,
-    input wire [48:0] in1,
-    input wire [48:0] in2,
-    input wire [48:0] in3,
+    input wire [52:0] in0, // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
+    input wire [52:0] in1, // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
+    input wire [52:0] in2, // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
+    input wire [52:0] in3, // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
     input wire [3:0] in_valid,
     output wire [3:0] in_ready,
     output wire [31:0] out0,

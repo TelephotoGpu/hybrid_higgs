@@ -1,5 +1,5 @@
 module vmem_dat_6_5_1_1
-  #(parameter VMEM_SIZE = 4096,
+  #(parameter VMEM_SIZE = 65536, // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
     parameter VMEM0 = "vmem0.mif",
   parameter VMEM1 = "vmem1.mif",
   parameter VMEM2 = "vmem2.mif",
@@ -43,18 +43,18 @@ module vmem_dat_6_5_1_1
   parameter EAB = 2,
 
   // address width of incoming DMA (template: iAddrWidth)
-  parameter AW = 16,
+  parameter AW = 20, // @@PLATFORM_MAGIC(DMA_ADDR_BITS)@@
 
   // address width of the slice, (template: oAddrWidth)
-  parameter AS = 12,
+  parameter AS = 16, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
 
   // dataWidth (template: dataWidth)
   parameter DW = 32
     )
-(input wire [48:0]    t_idma_0_dat,
- input wire [48:0]   t_idma_1_dat,
- input wire [48:0]   t_idma_2_dat,
- input wire [48:0]   t_idma_3_dat,
+(input wire [52:0]    t_idma_0_dat, // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
+ input wire [52:0]   t_idma_1_dat, // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
+ input wire [52:0]   t_idma_2_dat, // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
+ input wire [52:0]   t_idma_3_dat, // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
 
  input wire [3:0]                          idma_valid,
  output wire [3:0]                         idma_ready,
@@ -70,7 +70,7 @@ module vmem_dat_6_5_1_1
 
  input wire [511:0]              t_ivs_dat,
 
- input wire [195:0] t_ka_dat,
+ input wire [259:0] t_ka_dat, // @@PLATFORM_MAGIC(KA_BUS_BITS)@@
  //exports
  input wire                                              tvs_valid,
  output wire                                             tvs_ready,
@@ -153,16 +153,16 @@ reg         [31:0] arb_select_hex_0;
 
  // Unpacked arrays for DMA interface
  wire [31:0] idma_data[3:0];    // Input DMA data REMOVEME
- wire [15:0] idma_addr[3:0];    // Input DMA address REMOVEME
+ wire [19:0] idma_addr[3:0];    // Input DMA address REMOVEME
  wire        idma_we[3:0];      // Input DMA write enable REMOVEME
  wire [31:0] q_idma_data[3:0];
- wire [15:0] q_idma_addr[3:0];
+ wire [19:0] q_idma_addr[3:0];
  wire        q_idma_we[3:0];
  wire        q_idma_valid[3:0];
 
 // debug: split signals out of the array for easier plotting in gtkwave
 `ifdef VERILATOR
- wire [15:0] idma_addr_0 = idma_addr[0];
+ wire [19:0] idma_addr_0 = idma_addr[0];
  wire [31:0] idma_data_0 = idma_data[0];
  wire idma_we_0 = idma_we[0];
  wire idma_valid_0 = idma_valid[0];
@@ -174,7 +174,7 @@ reg         [31:0] arb_select_hex_0;
  wire n_mem_valid_0 = n_mem_valid[0];
 //  wire [31:0] q_idma_data_0 = q_idma_data[0];
 
- wire [15:0] idma_addr_1 = idma_addr[1];
+ wire [19:0] idma_addr_1 = idma_addr[1];
  wire [31:0] idma_data_1 = idma_data[1];
  wire idma_we_1 = idma_we[1];
  wire idma_valid_1 = idma_valid[1];
@@ -186,7 +186,7 @@ reg         [31:0] arb_select_hex_0;
  wire n_mem_valid_1 = n_mem_valid[1];
 //  wire [31:0] q_idma_data_1 = q_idma_data[1];
 
- wire [15:0] idma_addr_2 = idma_addr[2];
+ wire [19:0] idma_addr_2 = idma_addr[2];
  wire [31:0] idma_data_2 = idma_data[2];
  wire idma_we_2 = idma_we[2];
  wire idma_valid_2 = idma_valid[2];
@@ -199,7 +199,7 @@ reg         [31:0] arb_select_hex_0;
 //  wire [31:0] q_idma_data_2 = q_idma_data[2];
 
 
- wire [15:0] idma_addr_3 = idma_addr[3];
+ wire [19:0] idma_addr_3 = idma_addr[3];
  wire [31:0] idma_data_3 = idma_data[3];
  wire idma_we_3 = idma_we[3];
  wire idma_valid_3 = idma_valid[3];
@@ -213,33 +213,33 @@ reg         [31:0] arb_select_hex_0;
 `endif
 
 // Create packed array of t_idma signals
-wire [48:0] t_idma_dat [3:0];
+wire [52:0] t_idma_dat [3:0]; // @@PLATFORM_MAGIC(DMA_WORD_BITS)@@
 assign t_idma_dat[0] = t_idma_0_dat;
 assign t_idma_dat[1] = t_idma_1_dat;
 assign t_idma_dat[2] = t_idma_2_dat;
 assign t_idma_dat[3] = t_idma_3_dat;
 
  // REMOVEME
- assign idma_addr[0]=t_idma_0_dat[47:32];
+ assign idma_addr[0]=t_idma_0_dat[51:32];
  assign idma_data[0]=t_idma_0_dat[31:0];
- assign idma_we[0]=t_idma_0_dat[48];
+ assign idma_we[0]=t_idma_0_dat[52];
 
- assign idma_addr[1]=t_idma_1_dat[47:32];
+ assign idma_addr[1]=t_idma_1_dat[51:32];
  assign idma_data[1]=t_idma_1_dat[31:0];
- assign idma_we[1]=t_idma_1_dat[48];
+ assign idma_we[1]=t_idma_1_dat[52];
 
- assign idma_addr[2]=t_idma_2_dat[47:32];
+ assign idma_addr[2]=t_idma_2_dat[51:32];
  assign idma_data[2]=t_idma_2_dat[31:0];
- assign idma_we[2]=t_idma_2_dat[48];
+ assign idma_we[2]=t_idma_2_dat[52];
 
- assign idma_addr[3]=t_idma_3_dat[47:32];
+ assign idma_addr[3]=t_idma_3_dat[51:32];
  assign idma_data[3]=t_idma_3_dat[31:0];
- assign idma_we[3]=t_idma_3_dat[48];
+ assign idma_we[3]=t_idma_3_dat[52];
 
- wire [48:0] eb_idma_t_data[3:0];
+ wire [52:0] eb_idma_t_data[3:0];
  wire eb_idma_t_valid[3:0];
  wire eb_idma_t_ready[3:0];
- wire [48:0] eb_idma_i_data[3:0];
+ wire [52:0] eb_idma_i_data[3:0];
  wire eb_idma_i_valid[3:0];
  wire eb_idma_i_ready[3:0];
 
@@ -271,7 +271,7 @@ assign t_idma_dat[3] = t_idma_3_dat;
      assign eb_idma_t_valid[eb_i] = idma_valid[eb_i];
      assign idma_ready[eb_i] = eb_idma_t_ready[eb_i];
 
-     eb15 #(.DWIDTH(49)) eb_inst_idma (
+     eb15 #(.DWIDTH(53)) eb_inst_idma (
          .t_data(eb_idma_t_data[eb_i]),    // din:  input
          .t_valid(eb_idma_t_valid[eb_i]),  // din:  input
          .t_ready(eb_idma_t_ready[eb_i]),  // din:  output
@@ -283,8 +283,8 @@ assign t_idma_dat[3] = t_idma_3_dat;
      );
 
      assign q_idma_data[eb_i] = eb_idma_i_data[eb_i][31:0];
-     assign q_idma_addr[eb_i] = eb_idma_i_data[eb_i][47:32];
-     assign q_idma_we[eb_i] = eb_idma_i_data[eb_i][48];
+     assign q_idma_addr[eb_i] = eb_idma_i_data[eb_i][51:32];
+     assign q_idma_we[eb_i] = eb_idma_i_data[eb_i][52];
      assign q_idma_valid[eb_i] = eb_idma_i_valid[eb_i];
      assign eb_idma_i_ready[eb_i] = q_idma_ready[eb_i];
 
@@ -436,7 +436,7 @@ reg [3:0] order_slice_index_reg [3:0];
         if(mem_select[banki][dmai]) begin
              n_mem_valid[banki]=q_idma_valid[dmai];
              // load the bank that this read/write came from to the head of the address
-             n_mem_payload_addr[banki]={dmai[1:0], q_idma_addr[dmai][15:4]};
+             n_mem_payload_addr[banki]={dmai[1:0], q_idma_addr[dmai][19:4]};
              n_mem_payload_data[banki]=q_idma_data[dmai];
              n_mem_payload_we[banki]=q_idma_we[dmai];
 
@@ -480,72 +480,72 @@ always @(posedge clk) begin
     end
 end
 
- wire [11:0] t_vs_payload_addr[15:0];
- wire [11:0] i_vs_payload_addr[15:0];
+ wire [15:0] t_vs_payload_addr[15:0];
+ wire [15:0] i_vs_payload_addr[15:0];
  wire [31:0] t_vs_payload_data[15:0];
  wire [31:0] i_vs_payload_data[15:0];
  wire vs_we;
  wire [3:0] s_k;
 
- assign s_k=t_ka_dat[195:192];
+ assign s_k=t_ka_dat[259:256]; // @@PLATFORM_MAGIC(KA_BUS_BITS)@@
  assign vs_we=(tvs_valid && s_k<8)?1:0;
 
- assign t_vs_payload_addr[0]=t_ka_dat[11:0];
+ assign t_vs_payload_addr[0]=t_ka_dat[15:0];
  assign t_vs_payload_data[0]=t_ivs_dat[31:0];
 
- assign t_vs_payload_addr[1]=t_ka_dat[23:12];
+ assign t_vs_payload_addr[1]=t_ka_dat[31:16];
  assign t_vs_payload_data[1]=t_ivs_dat[63:32];
 
- assign t_vs_payload_addr[2]=t_ka_dat[35:24];
+ assign t_vs_payload_addr[2]=t_ka_dat[47:32];
  assign t_vs_payload_data[2]=t_ivs_dat[95:64];
 
- assign t_vs_payload_addr[3]=t_ka_dat[47:36];
+ assign t_vs_payload_addr[3]=t_ka_dat[63:48];
  assign t_vs_payload_data[3]=t_ivs_dat[127:96];
 
- assign t_vs_payload_addr[4]=t_ka_dat[59:48];
+ assign t_vs_payload_addr[4]=t_ka_dat[79:64];
  assign t_vs_payload_data[4]=t_ivs_dat[159:128];
 
- assign t_vs_payload_addr[5]=t_ka_dat[71:60];
+ assign t_vs_payload_addr[5]=t_ka_dat[95:80];
  assign t_vs_payload_data[5]=t_ivs_dat[191:160];
 
- assign t_vs_payload_addr[6]=t_ka_dat[83:72];
+ assign t_vs_payload_addr[6]=t_ka_dat[111:96];
  assign t_vs_payload_data[6]=t_ivs_dat[223:192];
 
- assign t_vs_payload_addr[7]=t_ka_dat[95:84];
+ assign t_vs_payload_addr[7]=t_ka_dat[127:112];
  assign t_vs_payload_data[7]=t_ivs_dat[255:224];
 
- assign t_vs_payload_addr[8]=t_ka_dat[107:96];
+ assign t_vs_payload_addr[8]=t_ka_dat[143:128];
  assign t_vs_payload_data[8]=t_ivs_dat[287:256];
 
- assign t_vs_payload_addr[9]=t_ka_dat[119:108];
+ assign t_vs_payload_addr[9]=t_ka_dat[159:144];
  assign t_vs_payload_data[9]=t_ivs_dat[319:288];
 
- assign t_vs_payload_addr[10]=t_ka_dat[131:120];
+ assign t_vs_payload_addr[10]=t_ka_dat[175:160];
  assign t_vs_payload_data[10]=t_ivs_dat[351:320];
 
- assign t_vs_payload_addr[11]=t_ka_dat[143:132];
+ assign t_vs_payload_addr[11]=t_ka_dat[191:176];
  assign t_vs_payload_data[11]=t_ivs_dat[383:352];
 
- assign t_vs_payload_addr[12]=t_ka_dat[155:144];
+ assign t_vs_payload_addr[12]=t_ka_dat[207:192];
  assign t_vs_payload_data[12]=t_ivs_dat[415:384];
 
- assign t_vs_payload_addr[13]=t_ka_dat[167:156];
+ assign t_vs_payload_addr[13]=t_ka_dat[223:208];
  assign t_vs_payload_data[13]=t_ivs_dat[447:416];
 
- assign t_vs_payload_addr[14]=t_ka_dat[179:168];
+ assign t_vs_payload_addr[14]=t_ka_dat[239:224];
  assign t_vs_payload_data[14]=t_ivs_dat[479:448];
 
- assign t_vs_payload_addr[15]=t_ka_dat[191:180];
+ assign t_vs_payload_addr[15]=t_ka_dat[255:240];
  assign t_vs_payload_data[15]=t_ivs_dat[511:480];
 
  assign k_ctrl=s_k;
 
 
 // Add new wires for t0 elastic buffer connections
-wire [44:0] eb_t0_t_data[15:0];  // 1 we + 12 addr + 32 data = 45 bits
+wire [48:0] eb_t0_t_data[15:0];  // 1 we + 16 addr + 32 data = 49 bits
 wire eb_t0_t_valid[15:0];
 wire eb_t0_t_ready[15:0];
-wire [44:0] eb_t0_i_data[15:0];
+wire [48:0] eb_t0_i_data[15:0];
 wire eb_t0_i_valid[15:0];
 wire eb_t0_i_ready[15:0];
 
@@ -600,7 +600,7 @@ wire [1:0] t1_mem_payload_addr_extra_array [15:0];
 genvar slicei;
 generate
   for(slicei=0; slicei<16; slicei=slicei+1) begin : gen_addr_extra
-   assign t1_mem_payload_addr_extra_array[slicei] = t1_mem_payload_addr[slicei][ESAWMO:AS]; // [13:12]
+   assign t1_mem_payload_addr_extra_array[slicei] = t1_mem_payload_addr[slicei][ESAWMO:AS]; // [17:16]
   end
 endgenerate
 
@@ -710,9 +710,9 @@ mem_slice_0
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[0][43:32]),
+ .t0_addr(eb_t0_i_data[0][47:32]),
  .t0_data(eb_t0_i_data[0][31:0]),
- .t0_we(eb_t0_i_data[0][44]),
+ .t0_we(eb_t0_i_data[0][48]),
  .t0_valid(eb_t0_i_valid[0]),
  .t0_ready(eb_t0_i_ready[0]),
 
@@ -745,9 +745,9 @@ mem_slice_1
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[1][43:32]),
+ .t0_addr(eb_t0_i_data[1][47:32]),
  .t0_data(eb_t0_i_data[1][31:0]),
- .t0_we(eb_t0_i_data[1][44]),
+ .t0_we(eb_t0_i_data[1][48]),
  .t0_valid(eb_t0_i_valid[1]),
  .t0_ready(eb_t0_i_ready[1]),
 
@@ -780,9 +780,9 @@ mem_slice_2
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[2][43:32]),
+ .t0_addr(eb_t0_i_data[2][47:32]),
  .t0_data(eb_t0_i_data[2][31:0]),
- .t0_we(eb_t0_i_data[2][44]),
+ .t0_we(eb_t0_i_data[2][48]),
  .t0_valid(eb_t0_i_valid[2]),
  .t0_ready(eb_t0_i_ready[2]),
 
@@ -815,9 +815,9 @@ mem_slice_3
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[3][43:32]),
+ .t0_addr(eb_t0_i_data[3][47:32]),
  .t0_data(eb_t0_i_data[3][31:0]),
- .t0_we(eb_t0_i_data[3][44]),
+ .t0_we(eb_t0_i_data[3][48]),
  .t0_valid(eb_t0_i_valid[3]),
  .t0_ready(eb_t0_i_ready[3]),
 
@@ -850,9 +850,9 @@ mem_slice_4
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[4][43:32]),
+ .t0_addr(eb_t0_i_data[4][47:32]),
  .t0_data(eb_t0_i_data[4][31:0]),
- .t0_we(eb_t0_i_data[4][44]),
+ .t0_we(eb_t0_i_data[4][48]),
  .t0_valid(eb_t0_i_valid[4]),
  .t0_ready(eb_t0_i_ready[4]),
 
@@ -885,9 +885,9 @@ mem_slice_5
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[5][43:32]),
+ .t0_addr(eb_t0_i_data[5][47:32]),
  .t0_data(eb_t0_i_data[5][31:0]),
- .t0_we(eb_t0_i_data[5][44]),
+ .t0_we(eb_t0_i_data[5][48]),
  .t0_valid(eb_t0_i_valid[5]),
  .t0_ready(eb_t0_i_ready[5]),
 
@@ -920,9 +920,9 @@ mem_slice_6
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[6][43:32]),
+ .t0_addr(eb_t0_i_data[6][47:32]),
  .t0_data(eb_t0_i_data[6][31:0]),
- .t0_we(eb_t0_i_data[6][44]),
+ .t0_we(eb_t0_i_data[6][48]),
  .t0_valid(eb_t0_i_valid[6]),
  .t0_ready(eb_t0_i_ready[6]),
 
@@ -955,9 +955,9 @@ mem_slice_7
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[7][43:32]),
+ .t0_addr(eb_t0_i_data[7][47:32]),
  .t0_data(eb_t0_i_data[7][31:0]),
- .t0_we(eb_t0_i_data[7][44]),
+ .t0_we(eb_t0_i_data[7][48]),
  .t0_valid(eb_t0_i_valid[7]),
  .t0_ready(eb_t0_i_ready[7]),
 
@@ -990,9 +990,9 @@ mem_slice_8
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[8][43:32]),
+ .t0_addr(eb_t0_i_data[8][47:32]),
  .t0_data(eb_t0_i_data[8][31:0]),
- .t0_we(eb_t0_i_data[8][44]),
+ .t0_we(eb_t0_i_data[8][48]),
  .t0_valid(eb_t0_i_valid[8]),
  .t0_ready(eb_t0_i_ready[8]),
 
@@ -1025,9 +1025,9 @@ mem_slice_9
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[9][43:32]),
+ .t0_addr(eb_t0_i_data[9][47:32]),
  .t0_data(eb_t0_i_data[9][31:0]),
- .t0_we(eb_t0_i_data[9][44]),
+ .t0_we(eb_t0_i_data[9][48]),
  .t0_valid(eb_t0_i_valid[9]),
  .t0_ready(eb_t0_i_ready[9]),
 
@@ -1060,9 +1060,9 @@ mem_slice_10
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[10][43:32]),
+ .t0_addr(eb_t0_i_data[10][47:32]),
  .t0_data(eb_t0_i_data[10][31:0]),
- .t0_we(eb_t0_i_data[10][44]),
+ .t0_we(eb_t0_i_data[10][48]),
  .t0_valid(eb_t0_i_valid[10]),
  .t0_ready(eb_t0_i_ready[10]),
 
@@ -1095,9 +1095,9 @@ mem_slice_11
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[11][43:32]),
+ .t0_addr(eb_t0_i_data[11][47:32]),
  .t0_data(eb_t0_i_data[11][31:0]),
- .t0_we(eb_t0_i_data[11][44]),
+ .t0_we(eb_t0_i_data[11][48]),
  .t0_valid(eb_t0_i_valid[11]),
  .t0_ready(eb_t0_i_ready[11]),
 
@@ -1130,9 +1130,9 @@ mem_slice_12
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[12][43:32]),
+ .t0_addr(eb_t0_i_data[12][47:32]),
  .t0_data(eb_t0_i_data[12][31:0]),
- .t0_we(eb_t0_i_data[12][44]),
+ .t0_we(eb_t0_i_data[12][48]),
  .t0_valid(eb_t0_i_valid[12]),
  .t0_ready(eb_t0_i_ready[12]),
 
@@ -1165,9 +1165,9 @@ mem_slice_13
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[13][43:32]),
+ .t0_addr(eb_t0_i_data[13][47:32]),
  .t0_data(eb_t0_i_data[13][31:0]),
- .t0_we(eb_t0_i_data[13][44]),
+ .t0_we(eb_t0_i_data[13][48]),
  .t0_valid(eb_t0_i_valid[13]),
  .t0_ready(eb_t0_i_ready[13]),
 
@@ -1200,9 +1200,9 @@ mem_slice_14
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[14][43:32]),
+ .t0_addr(eb_t0_i_data[14][47:32]),
  .t0_data(eb_t0_i_data[14][31:0]),
- .t0_we(eb_t0_i_data[14][44]),
+ .t0_we(eb_t0_i_data[14][48]),
  .t0_valid(eb_t0_i_valid[14]),
  .t0_ready(eb_t0_i_ready[14]),
 
@@ -1235,9 +1235,9 @@ mem_slice_15
 (.clk(clk),
  .reset_n(reset_n),
  //port 0
- .t0_addr(eb_t0_i_data[15][43:32]),
+ .t0_addr(eb_t0_i_data[15][47:32]),
  .t0_data(eb_t0_i_data[15][31:0]),
- .t0_we(eb_t0_i_data[15][44]),
+ .t0_we(eb_t0_i_data[15][48]),
  .t0_valid(eb_t0_i_valid[15]),
  .t0_ready(eb_t0_i_ready[15]),
 

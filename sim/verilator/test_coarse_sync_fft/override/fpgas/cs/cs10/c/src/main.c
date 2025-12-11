@@ -173,52 +173,52 @@ number_active_schedules = 2;
 
 
 // // Reverse for chunk(0): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
-// schedules[0][0 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][1 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][2 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][3 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][4 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][5 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][6 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][7 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][8 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][9 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][10] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][11] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][12] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][13] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][14] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
-// schedules[0][15] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << 12) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][0 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][1 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][2 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][3 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][4 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][5 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][6 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][7 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][8 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][9 ] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][10] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][11] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][12] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][13] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][14] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
+// schedules[0][15] = (Schedule) {SRC_ROW_REV+0, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), 0x2};
 
 // // Reverse for chunk(1): [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
-// schedules[1][0 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][1 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][2 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][3 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][4 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][5 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][6 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][7 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][8 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][9 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][10] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][11] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][12] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][13] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][14] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
-// schedules[1][15] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << 12) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][0 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][1 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][2 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][3 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][4 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][5 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][6 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][7 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][8 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][9 ] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][10] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][11] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][12] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][13] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][14] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
+// schedules[1][15] = (Schedule) {SRC_ROW_REV+1, 64,(0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), 0x2};
 
 vmem_schedules[0] = (VmemSchedule) {
 { SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0, SRC_ROW_REV+0 },
 { 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64 },
-{ (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0), (0x10 << 12) | (DST_ROW_REV + 0) },
+{ (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 0) },
 { 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2 }
 };
 
 vmem_schedules[1] = (VmemSchedule) {
 { SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1, SRC_ROW_REV+1 },
 { 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64 },
-{ (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1), (0x10 << 12) | (DST_ROW_REV + 1) },
+{ (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1), (0x10 << VREG_PERM_SHIFT) | (DST_ROW_REV + 1) },
 { 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2 }
 };
 

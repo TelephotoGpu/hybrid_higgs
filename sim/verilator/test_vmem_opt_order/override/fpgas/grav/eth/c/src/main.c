@@ -106,7 +106,7 @@ void xbb_256fft(void)
   // stage 0
   MVXV_KNOP(V3, 1); //twddle factor
   MVXV_KNOP(V4, 0);
-  MVXV_KNOP(V5, 4<<12);
+  MVXV_KNOP(V5, 4<< VREG_PERM_SHIFT);
   rs1 = 0xfffffffe;
   for(int index_addr=0;index_addr<16;index_addr++)
   {
@@ -135,7 +135,7 @@ void xbb_256fft(void)
     ADD_KNOP(V4, V4, V5, 0);
     if(index%4==3)
     {
-      MVXV_KNOP(V4, ((index+1)>>2)<<12);
+      MVXV_KNOP(V4, ((index+1)>>2)<< VREG_PERM_SHIFT);
     }
     
 
@@ -153,7 +153,7 @@ void xbb_256fft(void)
   int temp;
   for(int index=0;index<16;index++)
   {
-    MVXV_KNOP(V6, (0<<12)+0);
+    MVXV_KNOP(V6, (0<< VREG_PERM_SHIFT)+0);
     MV_KNOP(V7, V6, rs1);
 
     temp=((index>>2)+(index<<2))&0x0000000f;
@@ -162,7 +162,7 @@ void xbb_256fft(void)
     {
       temp=temp+16;
     }
-    MVXV_KNOP(V6, (temp<<12));
+    MVXV_KNOP(V6, (temp<< VREG_PERM_SHIFT));
     MV_KNOP(V5, V6, rs1);
 
     rs1=(rs1<<1)+1;
@@ -211,7 +211,7 @@ void xbb_256fft(void)
     MV_KNOP(V0, V7, 0);
 
     MVXV_KNOP(V4, 0);
-    MVXV_KNOP(V5, 1<<12);
+    MVXV_KNOP(V5, 1<< VREG_PERM_SHIFT);
     MVXV_KNOP(V6, 0);
 
     
@@ -253,7 +253,7 @@ void xbb_256fft(void)
 
 
   MVXV_KNOP(V4, 0);
-  MVXV_KNOP(V5, 4<<12);
+  MVXV_KNOP(V5, 4<< VREG_PERM_SHIFT);
   rs1 = 0xfffffffe;
   for(int index_addr=0;index_addr<16;index_addr++)
   {
@@ -264,7 +264,7 @@ void xbb_256fft(void)
   MV_KNOP(V0, V7, 0);
 
   MVXV_KNOP(V4, 0);
-  MVXV_KNOP(V5, 4<<12);
+  MVXV_KNOP(V5, 4<< VREG_PERM_SHIFT);
   MVXV_KNOP(V6, 0);
   
   for(int index=0;index<16;index++)
@@ -298,13 +298,13 @@ void xbb_256fft(void)
     ADD_KNOP(V4, V4, V5, 0);
     if(index%4==3)
     {
-      MVXV_KNOP(V4, ((index+1)>>2)<<12);
+      MVXV_KNOP(V4, ((index+1)>>2)<< VREG_PERM_SHIFT);
     }
 
     SUB_KNOP(V6, V6, V5, 0);
     if(index%4==3)
     {
-      MVXV_KNOP(V6, (16-((index+1)>>2))<<12);
+      MVXV_KNOP(V6, (16-((index+1)>>2))<< VREG_PERM_SHIFT);
     }
     
 
@@ -368,8 +368,8 @@ int loworder2skewoneplus_256(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (1-(4<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (1-(4<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   for(unsigned int index_block=0; index_block<block; index_block++)
   {
@@ -403,8 +403,8 @@ int skewoneplus2loworder_256(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (1+(4<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (1+(4<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   for(unsigned int index_block=0; index_block<block; index_block++)
   {
@@ -438,8 +438,8 @@ int loworder2skewoneplus(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (1-(1<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (1-(1<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   for(unsigned int index_block=0; index_block<block; index_block++)
   {
@@ -483,8 +483,8 @@ int skewoneplus2loworder(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (+1+(1<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (+1+(1<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   for(unsigned int index_block=0; index_block<block; index_block++)
   {

@@ -1,28 +1,28 @@
-module memory_slice #(parameter MEMINIT = "vmem0.mif", parameter DEPTH = 4096) (
+module memory_slice #(parameter MEMINIT = "vmem0.mif", parameter DEPTH = 65536) ( // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
     input clk,
     input reset_n,
-    input wire [11:0] t0_addr,
+    input wire [15:0] t0_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input wire [31:0] t0_data,
     input t0_we,
     input wire t0_valid,
     output wire t0_ready,
-    output reg [11:0] i0_addr,
+    output reg [15:0] i0_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     output wire [31:0] i0_data,
     output reg i0_valid,
     input wire i0_ready,
-    input wire [11:0] t1_addr,
+    input wire [15:0] t1_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input wire [31:0] t1_data,
     input t1_we,
     input wire t1_valid,
     output wire t1_ready,
-    output reg [11:0] i1_addr,
+    output reg [15:0] i1_addr, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     output reg [31:0] i1_data,
     output reg i1_valid,
     input wire i1_ready
 );
     wire [31:0] i1_data_nxt;
     reg i1_valid_nxt;
-    reg [11:0] i1_addr_nxt;
+    reg [15:0] i1_addr_nxt; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     wire re_0;
 
     dpram #(.MEMINIT(MEMINIT), .DEPTH(DEPTH)) dpram_inst (
@@ -53,14 +53,14 @@ module memory_slice #(parameter MEMINIT = "vmem0.mif", parameter DEPTH = 4096) (
     end
 endmodule
 
-module dpram #(parameter DEPTH = 4096, parameter MEMINIT = "vmem0.mif") (
+module dpram #(parameter DEPTH = 65536, parameter MEMINIT = "vmem0.mif") ( // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
     input clk,
-    input [11:0] addr_0,
+    input [15:0] addr_0, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input [31:0] din_0,
     input we_0,
     input re_0,
     output wire [31:0] dout_0,
-    input [11:0] addr_1,
+    input [15:0] addr_1, // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     input [31:0] din_1,
     input we_1,
     output wire [31:0] dout_1

@@ -2,26 +2,26 @@
   const range = require('lodash.range');
 %>
 
-    module memory_slice #(parameter MEMINIT = "vmem0.mif")
+    module memory_slice #(parameter MEMINIT = "vmem0.mif",parameter DEPTH=<%= vmemDepth %>)
    (
     input              clk, reset_n,
     //Port 0
-    input wire [11:0]  t0_addr,
+    input wire [<%= oAddrWidth-1 %>:0]  t0_addr,
     input wire [31:0]  t0_data,
     input              t0_we,
     input wire         t0_valid,
     output wire        t0_ready,
-    output reg [11:0]  i0_addr,
+    output reg [<%= oAddrWidth-1 %>:0]  i0_addr,
     output wire [31:0] i0_data,
     output reg         i0_valid,
     input wire         i0_ready,
     //Port 1
-    input wire [11:0]  t1_addr,
+    input wire [<%= oAddrWidth-1 %>:0]  t1_addr,
     input wire [31:0]  t1_data,
     input wire         t1_we,
     input wire         t1_valid,
     output wire        t1_ready,
-    output reg [11:0]  i1_addr,
+    output reg [<%= oAddrWidth-1 %>:0]  i1_addr,
     output reg [31:0]  i1_data,
     output reg         i1_valid,
     input wire         i1_ready
@@ -29,7 +29,7 @@
 
    wire [31:0]         i1_data_nxt;
    reg                 i1_valid_nxt;
-   reg [11:0]          i1_addr_nxt;
+   reg [<%= oAddrWidth-1 %>:0]          i1_addr_nxt;
    wire                re_0;
 
 `ifdef HIGGS_VMEM_TRACE
@@ -52,7 +52,7 @@
                 t0_addr == t1_addr && (t0_we || t1_we),
             t1_ready, t1_valid, t1_we,
             t0_ready, t0_valid, t0_we,
-            {16'b0, t1_addr}, {16'b0, t0_addr}
+            {12'b0, t1_addr}, {12'b0, t0_addr} // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
          };
       end
    endfunction
@@ -92,7 +92,7 @@
    
    
    dpram
-     #(.MEMINIT(MEMINIT))
+     #(.MEMINIT(MEMINIT),.DEPTH(DEPTH))
    dpram_inst
      (.clk(clk),
       .addr_0(t0_addr),
@@ -125,15 +125,15 @@
 endmodule
 
 module dpram
-  #(parameter DEPTH=4096,
+  #(parameter DEPTH=<%= vmemDepth %>,
     parameter MEMINIT="vmem0.mif")
    (input clk,
-    input [11:0]      addr_0,
+    input [<%= oAddrWidth-1 %>:0]      addr_0,
     input [31:0]      din_0,
     input             we_0,
     input             re_0,
     output wire [31:0] dout_0,
-    input [11:0]      addr_1,
+    input [<%= oAddrWidth-1 %>:0]      addr_1,
     input [31:0]      din_1,
     input             we_1,
     output wire [31:0] dout_1
@@ -141,8 +141,8 @@ module dpram
    
 `ifdef HIGGS_FPGA_XILINX
    xpm_memory_tdpram #(
-      .ADDR_WIDTH_A(12),
-      .ADDR_WIDTH_B(12),
+      .ADDR_WIDTH_A(<%= oAddrWidth %>),
+      .ADDR_WIDTH_B(<%= oAddrWidth %>),
       .AUTO_SLEEP_TIME(0),
       .BYTE_WRITE_WIDTH_A(32),
       .BYTE_WRITE_WIDTH_B(32),

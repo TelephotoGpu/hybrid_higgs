@@ -41,13 +41,13 @@ Each origin, should be the sum of the previous origin and length (except vmem)
 */
 START_LOC = 0x0000;
 BLF_LEN = 0x400;
-IMEM_LEN = 0x6400 + EXTRA_IMEM - BLF_LEN;
-DMEM_LEN = 0x1800 - EXTRA_IMEM;
-BOOT_LEN = 0x03f8;
-PASS_FAIL_LEN = 0x0008;
+/* Platform sizes come from the generated platform.ld */
+INCLUDE platform.ld
+IMEM_LEN = PLATFORM_IMEM_BYTES + EXTRA_IMEM - BLF_LEN;
+DMEM_LEN = PLATFORM_DMEM_BYTES - EXTRA_IMEM;
+BOOT_LEN = PLATFORM_BOOT_BYTES;
+PASS_FAIL_LEN = PLATFORM_PASSFAIL_BYTES;
 
-V_MEM_START = 0x40000;
-V_MEM_LEN = 0x40000;
 
 
 MEMORY {

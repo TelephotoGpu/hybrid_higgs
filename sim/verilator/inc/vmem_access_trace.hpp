@@ -148,8 +148,8 @@ class VmemAccessTracer {
     const bool dma_ready = (state >> 61) & 1u;
     const bool vector_accepted = vector_valid && vector_ready;
     const bool dma_accepted = dma_valid && dma_ready;
-    const bool same_address_hazard = (state >> 30) & 1u;
-    const bool write_write_hazard = (state >> 31) & 1u;
+    const bool same_address_hazard = (state >> 62) & 1u;
+    const bool write_write_hazard = (state >> 63) & 1u;
 
     SliceStats& stats = stats_[index];
     if(vector_accepted) {

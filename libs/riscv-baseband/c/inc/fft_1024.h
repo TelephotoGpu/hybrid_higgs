@@ -264,7 +264,7 @@ void fft_1024_run(fft1024_t* plan)
 
   //stage 0 --- 4
   MVXV_KNOP(V4, 0);
-  MVXV_KNOP(V5, 4<<12);
+  MVXV_KNOP(V5, 4<< VREG_PERM_SHIFT);
   rs1 = 0xfffffffe;
   for(int index_addr=0;index_addr<16;index_addr++)
   {
@@ -315,7 +315,7 @@ void fft_1024_run(fft1024_t* plan)
     
     if(index%16==15) // 1
     {
-      MVXV_KNOP(V4, ((index+1)>>4)<<12);
+      MVXV_KNOP(V4, ((index+1)>>4)<< VREG_PERM_SHIFT);
     }
     
 
@@ -340,7 +340,7 @@ void fft_1024_run(fft1024_t* plan)
       temp=temp+16;
     }
     // x3=temp;
-    MVXV_KNOP(V6, (temp<<12));
+    MVXV_KNOP(V6, (temp<< VREG_PERM_SHIFT));
     MV_KNOP(V5, V6, rs1);
 
     rs1=(rs1<<1)+1;
@@ -380,7 +380,7 @@ void fft_1024_run(fft1024_t* plan)
     }
 
     MVXV_KNOP(V4, 0);
-    MVXV_KNOP(V5, 1<<12);
+    MVXV_KNOP(V5, 1<< VREG_PERM_SHIFT);
     MVXV_KNOP(V6, 0);
 
     
@@ -424,7 +424,7 @@ void fft_1024_run(fft1024_t* plan)
 
 
     MVXV_KNOP(V4, 0);
-    MVXV_KNOP(V5, 4<<12);
+    MVXV_KNOP(V5, 4<< VREG_PERM_SHIFT);
     
     // x3=0x22222222;
     // MVXV_KNOP(V7, bank_address_location_3);
@@ -447,7 +447,7 @@ void fft_1024_run(fft1024_t* plan)
     //x3=0x33333333;
 
     MVXV_KNOP(V4, 0);
-    MVXV_KNOP(V5, 4<<12);
+    MVXV_KNOP(V5, 4<< VREG_PERM_SHIFT);
     MVXV_KNOP(V6, 0);
   
     for(int index=0;index<16;index++)
@@ -484,13 +484,13 @@ void fft_1024_run(fft1024_t* plan)
       ADD_KNOP(V4, V4, V5, 0);
       if(index%4==3)
       {
-        MVXV_KNOP(V4, ((index+1)>>2)<<12);
+        MVXV_KNOP(V4, ((index+1)>>2)<< VREG_PERM_SHIFT);
       }
 
       SUB_KNOP(V6, V6, V5, 0);
       if(index%4==3)
       {
-        MVXV_KNOP(V6, (16-((index+1)>>2))<<12);
+        MVXV_KNOP(V6, (16-((index+1)>>2))<< VREG_PERM_SHIFT);
       }
 
     }
@@ -519,7 +519,7 @@ void fft_1024_run(fft1024_t* plan)
 
   MVXV_KNOP(V3, 1); 
   MVXV_KNOP(V4, 0);
-  MVXV_KNOP(V5, 4<<12);
+  MVXV_KNOP(V5, 4<< VREG_PERM_SHIFT);
   MVXV_KNOP(V2, 0);
   
   for(int index=0;index<64;index++)
@@ -567,7 +567,7 @@ void fft_1024_run(fft1024_t* plan)
     
     if(index%16==15) // 3
     {
-      MVXV_KNOP(V4, ((index+1)>>4)<<12);
+      MVXV_KNOP(V4, ((index+1)>>4)<< VREG_PERM_SHIFT);
     }
 
 
@@ -578,7 +578,7 @@ void fft_1024_run(fft1024_t* plan)
     
     if(index%16==15) // 4
     {
-      MVXV_KNOP(V2, (16-((index+1)>>4))<<12);
+      MVXV_KNOP(V2, (16-((index+1)>>4))<< VREG_PERM_SHIFT);
     }
     
 
@@ -675,8 +675,8 @@ int loworder2skewoneplus_1024(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (0-(4<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (0-(4<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   for(unsigned int index_block=0; index_block<block; index_block++)
   {
@@ -711,8 +711,8 @@ int skewoneplus2loworder_1024(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (0+(4<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (0+(4<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   for(unsigned int index_block=0; index_block<block; index_block++)
   {
@@ -747,8 +747,8 @@ int loworder2skewoneplus_256(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (1-(4<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (1-(4<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   for(unsigned int index_block=0; index_block<block; index_block++)
   {
@@ -774,8 +774,8 @@ int skewoneplus2loworder_256(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (1+(4<<12)));
-  MVXV_KNOP(V4, ((1<<12)));
+  MVXV_KNOP(V3, (1+(4<< VREG_PERM_SHIFT)));
+  MVXV_KNOP(V4, ((1<< VREG_PERM_SHIFT)));
 
   for(unsigned int index_block=0; index_block<block; index_block++)
   {
@@ -802,7 +802,7 @@ int loworder2skewoneplus_64(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (1-(1<<12)));
+  MVXV_KNOP(V3, (1-(1<< VREG_PERM_SHIFT)));
 
   for(unsigned int index_row = 0; index_row<num_row; index_row++)
     {
@@ -823,7 +823,7 @@ int skewoneplus2loworder_64(int start_row, int num_row)
   MVXV_KNOP(V0, (start_row));
   MVXV_KNOP(V1, 1);
   MV_KNOP(V2, V0, 0);
-  MVXV_KNOP(V3, (+1+(1<<12)));
+  MVXV_KNOP(V3, (+1+(1<< VREG_PERM_SHIFT)));
   
   
   for(unsigned int index_row = 0; index_row<num_row; index_row++)

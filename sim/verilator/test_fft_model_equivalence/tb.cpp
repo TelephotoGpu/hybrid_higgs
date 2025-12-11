@@ -22,7 +22,7 @@
 #include "vmem_access_trace.hpp"
 #include "Vtb_higgs_top_tb_higgs_top.h"
 
-#define NSLICES 16
+#include "platform.h"
 #define CAPTURE_START 0xf1000001u
 #define CAPTURE_DONE  0xf1000002u
 #define CAPTURE_PASS  0xf1000003u

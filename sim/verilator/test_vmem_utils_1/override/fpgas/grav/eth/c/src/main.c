@@ -432,8 +432,8 @@ int test7(void) {
     const unsigned int rows = 1;
 
 
-    const uint16_t l_perm = 0x0000  & 0xf000;
-    const uint16_t s_perm = 0x1000  & 0xf000;
+    const uint32_t l_perm = VREG_PERM(0) & (VREG_PERM_MASK<<VREG_PERM_SHIFT);
+    const uint32_t s_perm = VREG_PERM(1) & (VREG_PERM_MASK<<VREG_PERM_SHIFT);
 
     MVXV_KNOP(V7, l_perm);
     MVXV_KNOP(V8, s_perm);

@@ -2,6 +2,7 @@
 #define __VMALLOC_H__
 
 #include "linker_symbols.h"
+#include "platform.h"
 
 //////////////////////
 //
@@ -17,13 +18,16 @@
 // 
 
 // in bytes
-#define VMEM_START (0x40000)
+#define VMEM_START (VMEM_START_ADDRESS)
 // in bytes
-#define VMEM_TOTAL_SIZE (0x40000)
+#define VMEM_TOTAL_SIZE (VMEM_BYTES)
+// the node table lives in dmem, so the allocator manages a bounded window at the
+// start of vmem (VMALLOC_CHUNK_COUNT_MAX chunks); the rest stays directly addressable
+#define VMALLOC_CHUNK_COUNT_MAX (64)
 // in bytes
 #define VMALLOC_CHUNK_SIZE (1024*4)
 
-#define VMALLOC_CHUNK_COUNT (VMEM_TOTAL_SIZE/VMALLOC_CHUNK_SIZE)
+#define VMALLOC_CHUNK_COUNT ((VMEM_TOTAL_SIZE/VMALLOC_CHUNK_SIZE) < VMALLOC_CHUNK_COUNT_MAX ? (VMEM_TOTAL_SIZE/VMALLOC_CHUNK_SIZE) : VMALLOC_CHUNK_COUNT_MAX)
 
 #define VM_IDX_TO_ADDRESS(x) (VMEM_START+((x)*VMALLOC_CHUNK_SIZE))
 #define VM_ADDRESS_TO_IDX(x) (((((unsigned int)x)-VMEM_START)/VMALLOC_CHUNK_SIZE))

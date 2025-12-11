@@ -1,13 +1,14 @@
+#include "platform.h"
 # we made our own .init.text seciton and made sure it goes first in the ld file
 .section .init.text
  
 .global _start
 _start:
-.=0x0
+.=RESET_VECTOR
 j __init
 
 
-.=0x20
+.=TRAP_VECTOR
 mret
 
 

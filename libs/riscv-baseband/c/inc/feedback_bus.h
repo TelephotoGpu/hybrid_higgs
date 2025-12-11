@@ -8,9 +8,7 @@
 #include "schedule.h"
 
 
-#ifndef NSLICES
-#define NSLICES (16)
-#endif
+#include "platform.h"
 
 
 // bitfields for peers

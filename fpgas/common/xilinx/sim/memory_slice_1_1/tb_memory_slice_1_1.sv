@@ -4,27 +4,27 @@ module tb_memory_slice_1_1;
     reg clk = 1'b0;
     reg reset_n = 1'b0;
 
-    reg [11:0] t0_addr = 0;
+    reg [15:0] t0_addr = 0; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     reg [31:0] t0_data = 0;
     reg t0_we = 0;
     reg t0_valid = 0;
     wire t0_ready;
-    wire [11:0] i0_addr;
+    wire [15:0] i0_addr; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     wire [31:0] i0_data;
     wire i0_valid;
     reg i0_ready = 0;
 
-    reg [13:0] t1_addr = 0;
+    reg [17:0] t1_addr = 0; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     reg [31:0] t1_data = 0;
     reg t1_we = 0;
     reg t1_valid = 0;
     wire t1_ready;
-    wire [13:0] i1_addr;
+    wire [17:0] i1_addr; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
     wire [31:0] i1_data;
     wire i1_valid;
     reg i1_ready = 0;
 
-    memory_slice_1_1 #(.DEPTH(4096)) dut (
+    memory_slice_1_1 #(.DEPTH(65536)) dut ( // @@PLATFORM_MAGIC(VMEM_DEPTH)@@
         .clk(clk),
         .reset_n(reset_n),
         .t0_addr(t0_addr),
@@ -50,7 +50,7 @@ module tb_memory_slice_1_1;
     always #5 clk = ~clk;
 
     task automatic send0(
-        input [11:0] addr,
+        input [15:0] addr,
         input [31:0] data,
         input bit we
     );
@@ -67,7 +67,7 @@ module tb_memory_slice_1_1;
     endtask
 
     task automatic send1(
-        input [13:0] addr,
+        input [17:0] addr,
         input [31:0] data,
         input bit we
     );
@@ -84,7 +84,7 @@ module tb_memory_slice_1_1;
     endtask
 
     task automatic expect0(
-        input [11:0] addr,
+        input [15:0] addr,
         input [31:0] data,
         input integer stall_cycles
     );
@@ -108,7 +108,7 @@ module tb_memory_slice_1_1;
     endtask
 
     task automatic expect1(
-        input [13:0] addr,
+        input [17:0] addr,
         input [31:0] data,
         input integer stall_cycles
     );
@@ -135,28 +135,28 @@ module tb_memory_slice_1_1;
         repeat (4) @(posedge clk);
         reset_n = 1'b1;
 
-        send0(12'h021, 32'h1020_3040, 1'b1);
-        send1(14'h1055, 32'h5566_7788, 1'b1);
-        send0(12'h0a4, 32'hdead_beef, 1'b1);
-        send1(14'h2b6c, 32'hc001_cafe, 1'b1);
+        send0(16'h021, 32'h1020_3040, 1'b1);
+        send1(18'h1055, 32'h5566_7788, 1'b1);
+        send0(16'h0a4, 32'hdead_beef, 1'b1);
+        send1(18'h2b6c, 32'hc001_cafe, 1'b1);
 
         fork
-            send0(12'h021, 32'b0, 1'b0);
-            send1(14'h1055, 32'b0, 1'b0);
+            send0(16'h021, 32'b0, 1'b0);
+            send1(18'h1055, 32'b0, 1'b0);
         join
         fork
-            expect0(12'h021, 32'h1020_3040, 3);
-            expect1(14'h1055, 32'h5566_7788, 5);
+            expect0(16'h021, 32'h1020_3040, 3);
+            expect1(18'h1055, 32'h5566_7788, 5);
         join
 
         fork
             begin
-                send0(12'h0a4, 32'b0, 1'b0);
-                expect0(12'h0a4, 32'hdead_beef, 0);
+                send0(16'h0a4, 32'b0, 1'b0);
+                expect0(16'h0a4, 32'hdead_beef, 0);
             end
             begin
-                send1(14'h2b6c, 32'b0, 1'b0);
-                expect1(14'h2b6c, 32'hc001_cafe, 2);
+                send1(18'h2b6c, 32'b0, 1'b0);
+                expect1(18'h2b6c, 32'hc001_cafe, 2);
             end
         join
 
