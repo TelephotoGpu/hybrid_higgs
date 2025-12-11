@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <set>
 #include <vector>
+#include "ReedSolomonApi.hpp"
 #include "schifra_galois_field.hpp"
 #include "schifra_galois_field_polynomial.hpp"
 #include "schifra_sequential_root_generator_polynomial_creator.hpp"
@@ -20,7 +21,7 @@
 #define FIELD_DESCRIPTOR 8
 #define RS_REMOVE_KEY       0XCAFEBA00
 
-class ReedSolomon
+class ReedSolomon : public ReedSolomonCodec
 {
 public:
     std::size_t field_descriptor = 8;
@@ -29,7 +30,6 @@ public:
     std::size_t code_length = 255;
     std::size_t fec_length = 32;
     const std::size_t data_length;
-    bool print_key = true;
     schifra::galois::field field;
     schifra::galois::field_polynomial generator_polynomial;
     schifra::reed_solomon::encoder<255, 32, 223> *encoder_255_223_32;
@@ -52,7 +52,7 @@ public:
                 const std::size_t fec_length);
     ReedSolomon(const std::size_t code_length,
                 const std::size_t fec_length);
-    ~ReedSolomon();
+    ~ReedSolomon() override;
 
     /**
      * This functions encodes a block of data (255 bytes) given a valid code and
@@ -99,7 +99,7 @@ public:
                         std::vector<uint32_t> &out_message,
                         std::size_t code_length,
                         std::size_t fec_length,
-                        bool puncture=false);
+                        bool puncture=false) override;
 
     /**
      * Decodes a block of data (255 bytes) encapsulated in a standard vector.
@@ -140,7 +140,7 @@ public:
                         std::vector<uint32_t> &decoded_vector,
                         const std::size_t code_length,
                         const std::size_t fec_length,
-                        const bool puncture=false);
+                        const bool puncture=false) override;
 
     std::vector<std::pair<uint32_t,uint32_t>> decode_message2(std::vector<uint32_t> &encoded_vector,
                         std::vector<uint32_t> &decoded_vector,

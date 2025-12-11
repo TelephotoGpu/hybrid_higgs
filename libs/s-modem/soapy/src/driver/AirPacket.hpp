@@ -4,6 +4,7 @@
 #include <vector>
 #include <map>
 #include <atomic>
+#include "driver/ReedSolomonApi.hpp"
 #include "mapmov.h"
 #include "common/convert.hpp"
 #include "driver/MacHeader.hpp"
@@ -24,11 +25,10 @@ typedef std::vector<std::vector<std::pair<uint32_t, uint32_t>>> iq_buffer_t;
 
 typedef std::tuple<uint32_t, uint8_t, uint8_t> air_header_t;
 
-class ReedSolomon;
 class Interleaver;
 class EmulateMapmov;
 
-typedef std::map<uint64_t, ReedSolomon*> rs_map_t;
+typedef std::map<uint64_t, ReedSolomonCodec*> rs_map_t;
 typedef std::map<uint32_t, Interleaver*> interleave_map_t;
 
 
@@ -124,7 +124,7 @@ public:
     std::atomic<uint32_t> interleave_length;
     std::atomic<bool> duplex_mode;
 
-    ReedSolomon* reed_solomon = 0;
+    ReedSolomonCodec* reed_solomon = 0;
     Interleaver* interleaver = 0;
     EmulateMapmov* emulate_mapmov = 0;
 

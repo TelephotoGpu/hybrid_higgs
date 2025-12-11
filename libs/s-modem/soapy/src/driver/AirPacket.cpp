@@ -8,7 +8,7 @@
 #include <chrono>
 #include <ctime>
 #include "cpp_utils.hpp"
-#include "ReedSolomon.hpp"
+#include "ReedSolomonApi.hpp"
 #include "Interleaver.hpp"
 #include "EmulateMapmov.hpp"
 
@@ -156,7 +156,7 @@ int AirPacket::set_code_type(const uint8_t _code_value,
     int error = 1;
     // check ok first
     if( _code_value == AIRPACKET_CODE_REED_SOLOMON ) {
-        bool rs_valid = ReedSolomon::settings_valid(_code_length, _fec_length);
+        bool rs_valid = ReedSolomonCodec::settings_valid(_code_length, _fec_length);
         if( rs_valid ) {
             code_type = _code_value;
             code_length = _code_length;
@@ -170,7 +170,7 @@ int AirPacket::set_code_type(const uint8_t _code_value,
                 reed_solomon = every_reed_solomon[key];
             } else {
                 // std::cout << "making new object for " << _code_length << "," << _fec_length << "\n";
-                reed_solomon = new ReedSolomon(_code_length, _fec_length);
+                reed_solomon = ReedSolomonCodec::create(_code_length, _fec_length);
                 every_reed_solomon[key] = reed_solomon;
             }
 

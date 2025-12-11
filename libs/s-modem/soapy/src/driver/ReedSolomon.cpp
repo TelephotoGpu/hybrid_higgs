@@ -84,6 +84,14 @@ ReedSolomon::~ReedSolomon() {
 
 }
 
+ReedSolomonCodec* ReedSolomonCodec::create(const std::size_t code_length, const std::size_t fec_length) {
+    return new ReedSolomon(code_length, fec_length);
+}
+
+bool ReedSolomonCodec::settings_valid(const std::size_t code_length, const std::size_t fec_length) {
+    return ReedSolomon::settings_valid(code_length, fec_length);
+}
+
 // pass proposed settings and this will return true if they are valid
 bool ReedSolomon::settings_valid(const std::size_t code_length, const std::size_t fec_length) {
     if (code_length == CODE_LEN_255) {
