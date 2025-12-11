@@ -2,6 +2,11 @@
 baseband DSP operations.
 Used inside [Q-engine](https://github.com/siglabsoss/q-engine)
 
+For the current 16-slice implementation, instruction semantics, VMEM address
+descriptors, permutation behavior, pipeline scheduling, stalls, tracing, and
+verified optimization guidance are documented in
+[q-engine-programming.md](q-engine-programming.md).
+
 ## Resources
 
 # Get Started

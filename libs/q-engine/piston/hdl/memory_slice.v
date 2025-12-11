@@ -29,6 +29,64 @@
    reg                 i1_valid_nxt;
    reg [11:0]          i1_addr_nxt;
    wire                re_0;
+
+`ifdef HIGGS_VMEM_TRACE
+   reg [63:0]           trace_t0_reads;
+   reg [63:0]           trace_t0_writes;
+   reg [63:0]           trace_t0_stalls;
+   reg [63:0]           trace_t1_reads;
+   reg [63:0]           trace_t1_writes;
+   reg [63:0]           trace_t1_stalls;
+   reg [63:0]           trace_same_addr_hazards;
+   reg [63:0]           trace_write_write_hazards;
+
+   function [63:0] trace_state; // @@PLATFORM_MAGIC(VMEM_ADDR_BITS)@@
+      // verilator public
+      begin
+         trace_state = {
+            t0_valid && t0_ready && t0_we &&
+                t1_valid && t1_ready && t1_we && t0_addr == t1_addr,
+            t0_valid && t0_ready && t1_valid && t1_ready &&
+                t0_addr == t1_addr && (t0_we || t1_we),
+            t1_ready, t1_valid, t1_we,
+            t0_ready, t0_valid, t0_we,
+            {16'b0, t1_addr}, {16'b0, t0_addr}
+         };
+      end
+   endfunction
+
+   always @(posedge clk) begin
+      if(!reset_n) begin
+         trace_t0_reads <= 0;
+         trace_t0_writes <= 0;
+         trace_t0_stalls <= 0;
+         trace_t1_reads <= 0;
+         trace_t1_writes <= 0;
+         trace_t1_stalls <= 0;
+         trace_same_addr_hazards <= 0;
+         trace_write_write_hazards <= 0;
+      end else begin
+         if(t0_valid && t0_ready && !t0_we)
+           trace_t0_reads <= trace_t0_reads + 1;
+         if(t0_valid && t0_ready && t0_we)
+           trace_t0_writes <= trace_t0_writes + 1;
+         if(t0_valid && !t0_ready)
+           trace_t0_stalls <= trace_t0_stalls + 1;
+         if(t1_valid && t1_ready && !t1_we)
+           trace_t1_reads <= trace_t1_reads + 1;
+         if(t1_valid && t1_ready && t1_we)
+           trace_t1_writes <= trace_t1_writes + 1;
+         if(t1_valid && !t1_ready)
+           trace_t1_stalls <= trace_t1_stalls + 1;
+         if(t0_valid && t0_ready && t1_valid && t1_ready &&
+            t0_addr == t1_addr && (t0_we || t1_we))
+           trace_same_addr_hazards <= trace_same_addr_hazards + 1;
+         if(t0_valid && t0_ready && t0_we &&
+            t1_valid && t1_ready && t1_we && t0_addr == t1_addr)
+           trace_write_write_hazards <= trace_write_write_hazards + 1;
+      end
+   end
+`endif
    
    
    dpram
@@ -78,7 +136,7 @@ module dpram
     input             we_1,
     output wire [31:0] dout_1
     );
-   
+
 `ifdef HIGGS_FPGA_XILINX
    xpm_memory_tdpram #(
       .ADDR_WIDTH_A(12),

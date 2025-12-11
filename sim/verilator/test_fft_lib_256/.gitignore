@@ -1,0 +1,8 @@
+obj_dir/
+artifacts/
+generated/stimulus.h
+generated/stimulus.json
+override/fpgas/cs/cs20/build/*
+!override/fpgas/cs/cs20/build/.gitignore
+override/fpgas/cs/cs20/c/build/
+*.vcd

@@ -167,6 +167,14 @@ test_ring_inout \
 test_ring_simple \
 test_slice_0 \
 test_fft_lib_1 \
+test_ifft_lib_1024 \
+test_ifft_lib_256 \
+test_ifft_lib_512 \
+test_ifft_lib_64 \
+test_fft_lib_64 \
+test_fft_lib_256 \
+test_fft_lib_512 \
+test_fft_model_equivalence \
 test_fill_lib \
 test_mover_lib \
 test_mapper_lib \

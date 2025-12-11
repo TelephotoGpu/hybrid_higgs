@@ -64,3 +64,5 @@
 
 generated_test.sh
 generated_test_random.sh
+.vmem_trace_on
+.vmem_trace_off

@@ -1,5 +1,9 @@
 # Data Permutation Network
 
+For current instruction fields, address descriptors, scheduling implications,
+and verified limitations, see
+[q-engine-programming.md](q-engine-programming.md#permutation-networks).
+
   * Two identical permutation networks
     * Load network `memory --> datapath`
     * Store network `datapath --> memory`
