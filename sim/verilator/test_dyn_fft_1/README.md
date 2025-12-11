@@ -1,3 +1,7 @@
+## Status: not runnable, not in CI
+
+Never part of the automated tests. It is a Grav2 multi-FPGA bench (cs00, cs10, cs11, cs21, cs30, cs31) and stopped working when the FPGAs were renamed for Grav3: `tb.cpp` uses `RING_ADDR_CS10` and the other Grav2 FPGAs, which no longer exist. Separately, its cs20 firmware fork stopped compiling when the `SCHEDULE_CMD`/`SCHEDULE_RESET_CMD` ring commands were removed, and the current toolchain's stricter warnings (`strict-prototypes`, `maybe-uninitialized`) are errors. The firmware fork has been fixed for those; the testbench still needs a Grav3 port.
+
 # Purpose
 
 Developed a fft with dynamic barrel shift at each stage.  This folder allows for shift via ringbus

@@ -137,7 +137,7 @@ bool run_sfo = false;
 
 // called after the last dma from this userdata has been queued
 // SETS the state to UD_NOT_ACTIVE among other things
-void user_data_finished() {
+void user_data_finished(void) {
     ud_chunk_index_consumed = 0;
     fb_unpause_mapmov();
     ud_timeslot = 0;
@@ -413,7 +413,7 @@ unsigned int data_next_value(unsigned int reset, unsigned int timeslot, unsigned
         }
     }
 
-    unsigned int ret;
+    unsigned int ret = 0;
     if(tdma_mode == 0) {
         if(message == 0x0) {
             message = 1;
@@ -555,7 +555,7 @@ void insert_data2(unsigned int dma_ptr, unsigned int timeslot, unsigned int prog
 
 
 // this is run right before sfo_eq
-void handle_cs10_cs20_sfo_sync() {
+void handle_cs10_cs20_sfo_sync(void) {
     // if we got a message from cs10, we can apply that here
     //
     // THIS IS NOT THE LIFETIME_32 COUNTER
@@ -595,7 +595,7 @@ void handle_cs10_cs20_sfo_sync() {
 uint32_t vmem_raw_dma_ptr;
 void pet_eq_and_dma_out(void) {
 
-    uint32_t input_dma_offset;
+    uint32_t input_dma_offset = 0;
     unsigned output_dma_offset;
     uint32_t input_offset_row;
     uint32_t output_offset_row;
@@ -967,7 +967,7 @@ if(can_tx) {
 // epoc_latch_frame
 
 // returns if more data to be sent
-unsigned int pet_epoc_readback2() {
+unsigned int pet_epoc_readback2(void) {
 
     unsigned int base;
 
@@ -1014,7 +1014,7 @@ unsigned int pet_epoc_readback2() {
 }
 
 // runs above function untill all ringbus have been sent
-void pet_epoc_readback() {
+void pet_epoc_readback(void) {
     while(pet_epoc_readback2()) {
     }
 }
@@ -1111,7 +1111,7 @@ void tdma_callback(unsigned int data) {
     }
 }
 
-void setup_tdma() {
+void setup_tdma(void) {
     tdma_mode_pending = tdma_mode = 20;
 }
 
@@ -1145,7 +1145,7 @@ void schedule_reset_callback(unsigned int data) {
     // schedule->offset += SCHEDULE_FRAMES - sample;
 }
 
-void setup_userdata() {
+void setup_userdata(void) {
     CIRBUF_POW2_RUNTIME_INITIALIZE(__full_dma_pointers);
 
     ud_state = UD_NOT_ACTIVE;

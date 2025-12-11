@@ -1,3 +1,7 @@
+## Status: not runnable, not in CI
+
+Stopped working when the system moved to Grav3: it overrides the cs21 and cs30 firmware, and those FPGAs were removed from the top-level testbench, so the cs21 memory images are never built and the simulation aborts on the missing `scalar0.mif`. It was a compile-only test and was dropped from the automated list during the Grav3 transition. Use `test_fft_lib_*`.
+
 # Test
 On board verification of Optimized fft
 
