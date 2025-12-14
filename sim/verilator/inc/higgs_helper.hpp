@@ -462,6 +462,14 @@ public:
     }
 
 
+    // Read back pass_fail_1 as the firmware left it. Firmware may overwrite the
+    // tb-injected flags with a result (e.g. fft_1024_run_to() stores its
+    // TIMER_VALUE cycle count there).
+    uint32_t readPassFail1(const std::string fpga) {
+        const uint32_t pf1_word = (uint32_t)(uint64_t)(void*)pass_fail_1 / 4;
+        return readImemWords(fpga, pf1_word, 1).at(0);
+    }
+
     uint64_t us(void) const {
         return *main_time / 1000;
     }

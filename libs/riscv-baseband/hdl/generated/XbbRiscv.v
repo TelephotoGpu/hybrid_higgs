@@ -1,13 +1,13 @@
 // Generator : SpinalHDL v1.1.5    git head : 0310b2489a097f2b9de5535e02192d9ddd2764ae
-// Date      : 26/08/2019, 14:05:29
+// Date      : generated
 // Component : XbbRiscv
 
 
-`define Src2CtrlEnum_binary_sequancial_type [1:0]
-`define Src2CtrlEnum_binary_sequancial_RS 2'b00
-`define Src2CtrlEnum_binary_sequancial_IMI 2'b01
-`define Src2CtrlEnum_binary_sequancial_IMS 2'b10
-`define Src2CtrlEnum_binary_sequancial_PC 2'b11
+`define AluBitwiseCtrlEnum_binary_sequancial_type [1:0]
+`define AluBitwiseCtrlEnum_binary_sequancial_XOR_1 2'b00
+`define AluBitwiseCtrlEnum_binary_sequancial_OR_1 2'b01
+`define AluBitwiseCtrlEnum_binary_sequancial_AND_1 2'b10
+`define AluBitwiseCtrlEnum_binary_sequancial_SRC1 2'b11
 
 `define execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_type [2:0]
 `define execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_boot 3'b000
@@ -17,11 +17,37 @@
 `define execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_execute_XbbVectorCordic_vfsm_stateNormalize 3'b100
 `define execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_execute_XbbVectorCordic_vfsm_stateOutput 3'b101
 
-`define BranchCtrlEnum_binary_sequancial_type [1:0]
-`define BranchCtrlEnum_binary_sequancial_INC 2'b00
-`define BranchCtrlEnum_binary_sequancial_B 2'b01
-`define BranchCtrlEnum_binary_sequancial_JAL 2'b10
-`define BranchCtrlEnum_binary_sequancial_JALR 2'b11
+`define AluCtrlEnum_binary_sequancial_type [1:0]
+`define AluCtrlEnum_binary_sequancial_ADD_SUB 2'b00
+`define AluCtrlEnum_binary_sequancial_SLT_SLTU 2'b01
+`define AluCtrlEnum_binary_sequancial_BITWISE 2'b10
+
+`define EnvCtrlEnum_binary_sequancial_type [1:0]
+`define EnvCtrlEnum_binary_sequancial_NONE 2'b00
+`define EnvCtrlEnum_binary_sequancial_EBREAK 2'b01
+`define EnvCtrlEnum_binary_sequancial_MRET 2'b10
+
+`define ShiftCtrlEnum_binary_sequancial_type [1:0]
+`define ShiftCtrlEnum_binary_sequancial_DISABLE_1 2'b00
+`define ShiftCtrlEnum_binary_sequancial_SLL_1 2'b01
+`define ShiftCtrlEnum_binary_sequancial_SRL_1 2'b10
+`define ShiftCtrlEnum_binary_sequancial_SRA_1 2'b11
+
+`define Src1CtrlEnum_binary_sequancial_type [1:0]
+`define Src1CtrlEnum_binary_sequancial_RS 2'b00
+`define Src1CtrlEnum_binary_sequancial_IMU 2'b01
+`define Src1CtrlEnum_binary_sequancial_FOUR 2'b10
+
+`define UartCtrlRxState_binary_sequancial_type [2:0]
+`define UartCtrlRxState_binary_sequancial_IDLE 3'b000
+`define UartCtrlRxState_binary_sequancial_START 3'b001
+`define UartCtrlRxState_binary_sequancial_DATA 3'b010
+`define UartCtrlRxState_binary_sequancial_PARITY 3'b011
+`define UartCtrlRxState_binary_sequancial_STOP 3'b100
+
+`define UartStopType_binary_sequancial_type [0:0]
+`define UartStopType_binary_sequancial_ONE 1'b0
+`define UartStopType_binary_sequancial_TWO 1'b1
 
 `define UartCtrlTxState_binary_sequancial_type [2:0]
 `define UartCtrlTxState_binary_sequancial_IDLE 3'b000
@@ -30,9 +56,22 @@
 `define UartCtrlTxState_binary_sequancial_PARITY 3'b011
 `define UartCtrlTxState_binary_sequancial_STOP 3'b100
 
-`define UartStopType_binary_sequancial_type [0:0]
-`define UartStopType_binary_sequancial_ONE 1'b0
-`define UartStopType_binary_sequancial_TWO 1'b1
+`define UartParityType_binary_sequancial_type [1:0]
+`define UartParityType_binary_sequancial_NONE 2'b00
+`define UartParityType_binary_sequancial_EVEN 2'b01
+`define UartParityType_binary_sequancial_ODD 2'b10
+
+`define BranchCtrlEnum_binary_sequancial_type [1:0]
+`define BranchCtrlEnum_binary_sequancial_INC 2'b00
+`define BranchCtrlEnum_binary_sequancial_B 2'b01
+`define BranchCtrlEnum_binary_sequancial_JAL 2'b10
+`define BranchCtrlEnum_binary_sequancial_JALR 2'b11
+
+`define Src2CtrlEnum_binary_sequancial_type [1:0]
+`define Src2CtrlEnum_binary_sequancial_RS 2'b00
+`define Src2CtrlEnum_binary_sequancial_IMI 2'b01
+`define Src2CtrlEnum_binary_sequancial_IMS 2'b10
+`define Src2CtrlEnum_binary_sequancial_PC 2'b11
 
 `define JtagState_binary_sequancial_type [3:0]
 `define JtagState_binary_sequancial_RESET 4'b0000
@@ -51,45 +90,6 @@
 `define JtagState_binary_sequancial_DR_PAUSE 4'b1101
 `define JtagState_binary_sequancial_DR_EXIT2 4'b1110
 `define JtagState_binary_sequancial_DR_UPDATE 4'b1111
-
-`define UartCtrlRxState_binary_sequancial_type [2:0]
-`define UartCtrlRxState_binary_sequancial_IDLE 3'b000
-`define UartCtrlRxState_binary_sequancial_START 3'b001
-`define UartCtrlRxState_binary_sequancial_DATA 3'b010
-`define UartCtrlRxState_binary_sequancial_PARITY 3'b011
-`define UartCtrlRxState_binary_sequancial_STOP 3'b100
-
-`define Src1CtrlEnum_binary_sequancial_type [1:0]
-`define Src1CtrlEnum_binary_sequancial_RS 2'b00
-`define Src1CtrlEnum_binary_sequancial_IMU 2'b01
-`define Src1CtrlEnum_binary_sequancial_FOUR 2'b10
-
-`define AluBitwiseCtrlEnum_binary_sequancial_type [1:0]
-`define AluBitwiseCtrlEnum_binary_sequancial_XOR_1 2'b00
-`define AluBitwiseCtrlEnum_binary_sequancial_OR_1 2'b01
-`define AluBitwiseCtrlEnum_binary_sequancial_AND_1 2'b10
-`define AluBitwiseCtrlEnum_binary_sequancial_SRC1 2'b11
-
-`define UartParityType_binary_sequancial_type [1:0]
-`define UartParityType_binary_sequancial_NONE 2'b00
-`define UartParityType_binary_sequancial_EVEN 2'b01
-`define UartParityType_binary_sequancial_ODD 2'b10
-
-`define EnvCtrlEnum_binary_sequancial_type [1:0]
-`define EnvCtrlEnum_binary_sequancial_NONE 2'b00
-`define EnvCtrlEnum_binary_sequancial_EBREAK 2'b01
-`define EnvCtrlEnum_binary_sequancial_MRET 2'b10
-
-`define AluCtrlEnum_binary_sequancial_type [1:0]
-`define AluCtrlEnum_binary_sequancial_ADD_SUB 2'b00
-`define AluCtrlEnum_binary_sequancial_SLT_SLTU 2'b01
-`define AluCtrlEnum_binary_sequancial_BITWISE 2'b10
-
-`define ShiftCtrlEnum_binary_sequancial_type [1:0]
-`define ShiftCtrlEnum_binary_sequancial_DISABLE_1 2'b00
-`define ShiftCtrlEnum_binary_sequancial_SLL_1 2'b01
-`define ShiftCtrlEnum_binary_sequancial_SRL_1 2'b10
-`define ShiftCtrlEnum_binary_sequancial_SRA_1 2'b11
 
 module BufferCC (
       input   io_initial,
@@ -318,9 +318,9 @@ module UartCtrlRx (
   reg  stateMachine_parity;
   reg [7:0] stateMachine_shifter;
   reg  stateMachine_validReg;
-  assign _zz_4 = (sampler_tick && (! sampler_value));
-  assign _zz_5 = (bitCounter_value == io_configFrame_dataLength);
-  assign _zz_6 = (bitTimer_counter == (3'b000));
+  assign _zz_4 = (bitCounter_value == io_configFrame_dataLength);
+  assign _zz_5 = (bitTimer_counter == (3'b000));
+  assign _zz_6 = (sampler_tick && (! sampler_value));
   assign _zz_7 = ((io_configFrame_stop == `UartStopType_binary_sequancial_ONE) ? (1'b0) : (1'b1));
   assign _zz_8 = {2'd0, _zz_7};
   BufferCC bufferCC_3 ( 
@@ -337,7 +337,7 @@ module UartCtrlRx (
   always @ (*) begin
     bitTimer_tick = 1'b0;
     if(sampler_tick)begin
-      if(_zz_6)begin
+      if(_zz_5)begin
         bitTimer_tick = 1'b1;
       end
     end
@@ -365,7 +365,7 @@ module UartCtrlRx (
       stateMachine_validReg <= 1'b0;
       case(stateMachine_state)
         `UartCtrlRxState_binary_sequancial_IDLE : begin
-          if(_zz_4)begin
+          if(_zz_6)begin
             stateMachine_state <= `UartCtrlRxState_binary_sequancial_START;
           end
         end
@@ -379,7 +379,7 @@ module UartCtrlRx (
         end
         `UartCtrlRxState_binary_sequancial_DATA : begin
           if(bitTimer_tick)begin
-            if(_zz_5)begin
+            if(_zz_4)begin
               if((io_configFrame_parity == `UartParityType_binary_sequancial_NONE))begin
                 stateMachine_state <= `UartCtrlRxState_binary_sequancial_STOP;
                 stateMachine_validReg <= 1'b1;
@@ -417,7 +417,7 @@ module UartCtrlRx (
   always @ (posedge io_mainClk) begin
     if(sampler_tick)begin
       bitTimer_counter <= (bitTimer_counter - (3'b001));
-      if(_zz_6)begin
+      if(_zz_5)begin
         bitTimer_counter <= (3'b100);
       end
     end
@@ -429,7 +429,7 @@ module UartCtrlRx (
     end
     case(stateMachine_state)
       `UartCtrlRxState_binary_sequancial_IDLE : begin
-        if(_zz_4)begin
+        if(_zz_6)begin
           bitTimer_counter <= (3'b001);
         end
       end
@@ -442,7 +442,7 @@ module UartCtrlRx (
       `UartCtrlRxState_binary_sequancial_DATA : begin
         if(bitTimer_tick)begin
           stateMachine_shifter[bitCounter_value] <= sampler_value;
-          if(_zz_5)begin
+          if(_zz_4)begin
             bitCounter_value <= (3'b000);
           end
         end
@@ -1083,7 +1083,7 @@ module FlowCCByToggle (
       input   resetCtrl_mainClkReset);
   wire  _zz_4;
   wire  outHitSignal;
-  reg  inputArea_target = 0;
+  reg  inputArea_target = 1;
   reg  inputArea_data_last;
   reg [0:0] inputArea_data_fragment;
   wire  outputArea_target;
@@ -1540,12 +1540,12 @@ module VexRiscv (
   wire [4:0] _zz_366;
   wire [4:0] _zz_367;
   wire  _zz_368;
-  wire  _zz_369;
+  wire [0:0] _zz_369;
   wire  _zz_370;
   wire  _zz_371;
   wire  _zz_372;
   wire  _zz_373;
-  wire [0:0] _zz_374;
+  wire  _zz_374;
   wire  _zz_375;
   wire  _zz_376;
   wire  _zz_377;
@@ -1709,242 +1709,236 @@ module VexRiscv (
   wire [31:0] _zz_535;
   wire [319:0] _zz_536;
   wire [31:0] _zz_537;
-  wire [31:0] _zz_538;
-  wire [0:0] _zz_539;
+  wire [0:0] _zz_538;
+  wire [3:0] _zz_539;
   wire [0:0] _zz_540;
-  wire [0:0] _zz_541;
+  wire [5:0] _zz_541;
   wire [0:0] _zz_542;
-  wire  _zz_543;
-  wire [0:0] _zz_544;
-  wire [23:0] _zz_545;
-  wire [31:0] _zz_546;
+  wire [0:0] _zz_543;
+  wire  _zz_544;
+  wire [0:0] _zz_545;
+  wire [23:0] _zz_546;
   wire [31:0] _zz_547;
   wire [31:0] _zz_548;
-  wire [31:0] _zz_549;
+  wire  _zz_549;
   wire [0:0] _zz_550;
-  wire [3:0] _zz_551;
-  wire [0:0] _zz_552;
-  wire [4:0] _zz_553;
-  wire [0:0] _zz_554;
-  wire [0:0] _zz_555;
+  wire [0:0] _zz_551;
+  wire [31:0] _zz_552;
+  wire [0:0] _zz_553;
+  wire [2:0] _zz_554;
+  wire [31:0] _zz_555;
   wire  _zz_556;
   wire [0:0] _zz_557;
-  wire [19:0] _zz_558;
-  wire [31:0] _zz_559;
-  wire [31:0] _zz_560;
+  wire [0:0] _zz_558;
+  wire [5:0] _zz_559;
+  wire [5:0] _zz_560;
   wire  _zz_561;
   wire [0:0] _zz_562;
-  wire [0:0] _zz_563;
+  wire [20:0] _zz_563;
   wire [31:0] _zz_564;
   wire [31:0] _zz_565;
-  wire  _zz_566;
-  wire [0:0] _zz_567;
-  wire [1:0] _zz_568;
-  wire [31:0] _zz_569;
+  wire [31:0] _zz_566;
+  wire [31:0] _zz_567;
+  wire [31:0] _zz_568;
+  wire  _zz_569;
   wire [0:0] _zz_570;
   wire [0:0] _zz_571;
-  wire  _zz_572;
-  wire [0:0] _zz_573;
-  wire [16:0] _zz_574;
-  wire [31:0] _zz_575;
-  wire [31:0] _zz_576;
-  wire [31:0] _zz_577;
-  wire [31:0] _zz_578;
-  wire [31:0] _zz_579;
-  wire [31:0] _zz_580;
-  wire  _zz_581;
-  wire  _zz_582;
+  wire [31:0] _zz_572;
+  wire [31:0] _zz_573;
+  wire [31:0] _zz_574;
+  wire [0:0] _zz_575;
+  wire [3:0] _zz_576;
+  wire  _zz_577;
+  wire [0:0] _zz_578;
+  wire [0:0] _zz_579;
+  wire  _zz_580;
+  wire [0:0] _zz_581;
+  wire [18:0] _zz_582;
   wire [31:0] _zz_583;
   wire [31:0] _zz_584;
-  wire  _zz_585;
-  wire [0:0] _zz_586;
-  wire [0:0] _zz_587;
-  wire  _zz_588;
-  wire [0:0] _zz_589;
-  wire [14:0] _zz_590;
-  wire [31:0] _zz_591;
-  wire  _zz_592;
-  wire [1:0] _zz_593;
-  wire [1:0] _zz_594;
-  wire  _zz_595;
+  wire [31:0] _zz_585;
+  wire [31:0] _zz_586;
+  wire [31:0] _zz_587;
+  wire [31:0] _zz_588;
+  wire [31:0] _zz_589;
+  wire  _zz_590;
+  wire [0:0] _zz_591;
+  wire [1:0] _zz_592;
+  wire [31:0] _zz_593;
+  wire [31:0] _zz_594;
+  wire [31:0] _zz_595;
   wire [0:0] _zz_596;
-  wire [11:0] _zz_597;
-  wire [31:0] _zz_598;
-  wire [31:0] _zz_599;
-  wire  _zz_600;
-  wire [0:0] _zz_601;
-  wire [1:0] _zz_602;
-  wire [0:0] _zz_603;
-  wire [5:0] _zz_604;
-  wire [0:0] _zz_605;
-  wire [0:0] _zz_606;
+  wire [0:0] _zz_597;
+  wire  _zz_598;
+  wire [0:0] _zz_599;
+  wire [16:0] _zz_600;
+  wire [31:0] _zz_601;
+  wire [31:0] _zz_602;
+  wire [31:0] _zz_603;
+  wire [31:0] _zz_604;
+  wire [31:0] _zz_605;
+  wire  _zz_606;
   wire  _zz_607;
   wire [0:0] _zz_608;
-  wire [7:0] _zz_609;
-  wire [31:0] _zz_610;
-  wire [31:0] _zz_611;
-  wire [31:0] _zz_612;
-  wire  _zz_613;
-  wire [31:0] _zz_614;
+  wire [0:0] _zz_609;
+  wire [2:0] _zz_610;
+  wire [2:0] _zz_611;
+  wire  _zz_612;
+  wire [0:0] _zz_613;
+  wire [13:0] _zz_614;
   wire [31:0] _zz_615;
-  wire [0:0] _zz_616;
-  wire [3:0] _zz_617;
+  wire [31:0] _zz_616;
+  wire [31:0] _zz_617;
   wire [31:0] _zz_618;
-  wire [31:0] _zz_619;
-  wire [0:0] _zz_620;
-  wire [0:0] _zz_621;
-  wire [2:0] _zz_622;
-  wire [2:0] _zz_623;
-  wire  _zz_624;
+  wire  _zz_619;
+  wire  _zz_620;
+  wire  _zz_621;
+  wire [0:0] _zz_622;
+  wire [1:0] _zz_623;
+  wire [0:0] _zz_624;
   wire [0:0] _zz_625;
-  wire [5:0] _zz_626;
-  wire [31:0] _zz_627;
-  wire  _zz_628;
-  wire [0:0] _zz_629;
-  wire [1:0] _zz_630;
+  wire  _zz_626;
+  wire [0:0] _zz_627;
+  wire [10:0] _zz_628;
+  wire [31:0] _zz_629;
+  wire [31:0] _zz_630;
   wire [31:0] _zz_631;
   wire [31:0] _zz_632;
   wire [31:0] _zz_633;
   wire [31:0] _zz_634;
   wire [0:0] _zz_635;
   wire [0:0] _zz_636;
-  wire [0:0] _zz_637;
-  wire [1:0] _zz_638;
-  wire [1:0] _zz_639;
-  wire [1:0] _zz_640;
-  wire  _zz_641;
-  wire [0:0] _zz_642;
-  wire [3:0] _zz_643;
-  wire [31:0] _zz_644;
-  wire [31:0] _zz_645;
-  wire [31:0] _zz_646;
-  wire  _zz_647;
-  wire  _zz_648;
-  wire [31:0] _zz_649;
-  wire [31:0] _zz_650;
+  wire [2:0] _zz_637;
+  wire [2:0] _zz_638;
+  wire  _zz_639;
+  wire [0:0] _zz_640;
+  wire [7:0] _zz_641;
+  wire [31:0] _zz_642;
+  wire [31:0] _zz_643;
+  wire  _zz_644;
+  wire [0:0] _zz_645;
+  wire [0:0] _zz_646;
+  wire [0:0] _zz_647;
+  wire [0:0] _zz_648;
+  wire [1:0] _zz_649;
+  wire [1:0] _zz_650;
   wire  _zz_651;
-  wire  _zz_652;
-  wire [0:0] _zz_653;
-  wire [0:0] _zz_654;
-  wire [0:0] _zz_655;
-  wire [0:0] _zz_656;
-  wire  _zz_657;
-  wire [0:0] _zz_658;
-  wire [1:0] _zz_659;
+  wire [0:0] _zz_652;
+  wire [4:0] _zz_653;
+  wire [31:0] _zz_654;
+  wire [31:0] _zz_655;
+  wire [31:0] _zz_656;
+  wire [31:0] _zz_657;
+  wire [31:0] _zz_658;
+  wire [31:0] _zz_659;
   wire [31:0] _zz_660;
-  wire [31:0] _zz_661;
-  wire  _zz_662;
-  wire [0:0] _zz_663;
+  wire [0:0] _zz_661;
+  wire [0:0] _zz_662;
+  wire  _zz_663;
   wire [0:0] _zz_664;
-  wire [0:0] _zz_665;
-  wire [0:0] _zz_666;
-  wire [2:0] _zz_667;
-  wire [2:0] _zz_668;
-  wire [0:0] _zz_669;
-  wire [0:0] _zz_670;
+  wire [1:0] _zz_665;
+  wire [31:0] _zz_666;
+  wire [31:0] _zz_667;
+  wire [31:0] _zz_668;
+  wire  _zz_669;
+  wire  _zz_670;
   wire [31:0] _zz_671;
   wire [31:0] _zz_672;
   wire [31:0] _zz_673;
-  wire [31:0] _zz_674;
-  wire [31:0] _zz_675;
-  wire [31:0] _zz_676;
+  wire  _zz_674;
+  wire [0:0] _zz_675;
+  wire [11:0] _zz_676;
   wire [31:0] _zz_677;
   wire [31:0] _zz_678;
-  wire  _zz_679;
-  wire [0:0] _zz_680;
-  wire [11:0] _zz_681;
-  wire [31:0] _zz_682;
+  wire [31:0] _zz_679;
+  wire  _zz_680;
+  wire [0:0] _zz_681;
+  wire [5:0] _zz_682;
   wire [31:0] _zz_683;
   wire [31:0] _zz_684;
-  wire  _zz_685;
-  wire [0:0] _zz_686;
-  wire [5:0] _zz_687;
-  wire [31:0] _zz_688;
-  wire [31:0] _zz_689;
-  wire [31:0] _zz_690;
-  wire  _zz_691;
-  wire  _zz_692;
-  wire [0:0] _zz_693;
-  wire [7:0] _zz_694;
-  wire  _zz_695;
-  wire [0:0] _zz_696;
-  wire [0:0] _zz_697;
-  wire [31:0] execute_SHIFT_RIGHT;
-  wire [31:0] execute_MUL_LL;
-  wire [31:0] execute_BRANCH_CALC;
+  wire [31:0] _zz_685;
+  wire  _zz_686;
+  wire  _zz_687;
+  wire [0:0] _zz_688;
+  wire [7:0] _zz_689;
+  wire  _zz_690;
+  wire [0:0] _zz_691;
+  wire [0:0] _zz_692;
   wire `AluCtrlEnum_binary_sequancial_type decode_ALU_CTRL;
   wire `AluCtrlEnum_binary_sequancial_type _zz_1;
   wire `AluCtrlEnum_binary_sequancial_type _zz_2;
   wire `AluCtrlEnum_binary_sequancial_type _zz_3;
+  wire [31:0] memory_RS1;
+  wire  memory_IS_MUL;
+  wire  execute_IS_MUL;
+  wire  decode_IS_MUL;
+  wire `Src1CtrlEnum_binary_sequancial_type decode_SRC1_CTRL;
+  wire `Src1CtrlEnum_binary_sequancial_type _zz_4;
+  wire `Src1CtrlEnum_binary_sequancial_type _zz_5;
+  wire `Src1CtrlEnum_binary_sequancial_type _zz_6;
+  wire  execute_BYPASSABLE_MEMORY_STAGE;
+  wire  decode_BYPASSABLE_MEMORY_STAGE;
+  wire  decode_SRC_USE_SUB_LESS;
+  wire [51:0] memory_MUL_LOW;
+  wire `Src2CtrlEnum_binary_sequancial_type decode_SRC2_CTRL;
+  wire `Src2CtrlEnum_binary_sequancial_type _zz_7;
+  wire `Src2CtrlEnum_binary_sequancial_type _zz_8;
+  wire `Src2CtrlEnum_binary_sequancial_type _zz_9;
+  wire `BranchCtrlEnum_binary_sequancial_type _zz_10;
+  wire `BranchCtrlEnum_binary_sequancial_type _zz_11;
+  wire [31:0] execute_SHIFT_RIGHT;
+  wire [33:0] execute_MUL_HL;
+  wire  decode_IS_DIV;
   wire [33:0] execute_MUL_LH;
-  wire  decode_MEMORY_ENABLE;
+  wire [1:0] memory_MEMORY_ADDRESS_LOW;
+  wire [1:0] execute_MEMORY_ADDRESS_LOW;
+  wire  execute_BRANCH_DO;
   wire  decode_BYPASSABLE_EXECUTE_STAGE;
+  wire [31:0] memory_MEMORY_READ_DATA;
+  wire `EnvCtrlEnum_binary_sequancial_type execute_ENV_CTRL;
+  wire `EnvCtrlEnum_binary_sequancial_type _zz_12;
+  wire `EnvCtrlEnum_binary_sequancial_type _zz_13;
+  wire `EnvCtrlEnum_binary_sequancial_type _zz_14;
+  wire `EnvCtrlEnum_binary_sequancial_type decode_ENV_CTRL;
+  wire `EnvCtrlEnum_binary_sequancial_type _zz_15;
+  wire `EnvCtrlEnum_binary_sequancial_type _zz_16;
+  wire `EnvCtrlEnum_binary_sequancial_type _zz_17;
+  wire [31:0] writeBack_REGFILE_WRITE_DATA;
+  wire [31:0] execute_REGFILE_WRITE_DATA;
+  wire  decode_IS_VCORDIC;
   wire [31:0] memory_FORMAL_PC_NEXT;
   wire [31:0] execute_FORMAL_PC_NEXT;
   wire [31:0] decode_FORMAL_PC_NEXT;
   wire [31:0] fetch_FORMAL_PC_NEXT;
   wire [31:0] prefetch_FORMAL_PC_NEXT;
-  wire  decode_IS_RS2_SIGNED;
-  wire [33:0] execute_MUL_HL;
-  wire  decode_CSR_READ_OPCODE;
-  wire  decode_IS_DIV;
   wire [31:0] memory_PC;
   wire [31:0] fetch_PC;
-  wire  decode_SRC_USE_SUB_LESS;
-  wire `Src2CtrlEnum_binary_sequancial_type decode_SRC2_CTRL;
-  wire `Src2CtrlEnum_binary_sequancial_type _zz_4;
-  wire `Src2CtrlEnum_binary_sequancial_type _zz_5;
-  wire `Src2CtrlEnum_binary_sequancial_type _zz_6;
-  wire  memory_IS_MUL;
-  wire  execute_IS_MUL;
-  wire  decode_IS_MUL;
-  wire  decode_CSR_WRITE_OPCODE;
-  wire  execute_BRANCH_DO;
+  wire  decode_IS_EBREAK;
   wire [31:0] fetch_INSTRUCTION;
-  wire `ShiftCtrlEnum_binary_sequancial_type _zz_7;
-  wire `ShiftCtrlEnum_binary_sequancial_type _zz_8;
-  wire `ShiftCtrlEnum_binary_sequancial_type decode_SHIFT_CTRL;
-  wire `ShiftCtrlEnum_binary_sequancial_type _zz_9;
-  wire `ShiftCtrlEnum_binary_sequancial_type _zz_10;
-  wire `ShiftCtrlEnum_binary_sequancial_type _zz_11;
-  wire  decode_IS_RS1_SIGNED;
-  wire [1:0] memory_MEMORY_ADDRESS_LOW;
-  wire [1:0] execute_MEMORY_ADDRESS_LOW;
-  wire `AluBitwiseCtrlEnum_binary_sequancial_type decode_ALU_BITWISE_CTRL;
-  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_12;
-  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_13;
-  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_14;
-  wire [51:0] memory_MUL_LOW;
-  wire [31:0] memory_MEMORY_READ_DATA;
-  wire `Src1CtrlEnum_binary_sequancial_type decode_SRC1_CTRL;
-  wire `Src1CtrlEnum_binary_sequancial_type _zz_15;
-  wire `Src1CtrlEnum_binary_sequancial_type _zz_16;
-  wire `Src1CtrlEnum_binary_sequancial_type _zz_17;
-  wire  writeBack_IS_XBASEBAND;
-  wire  memory_IS_XBASEBAND;
-  wire  execute_IS_XBASEBAND;
-  wire  decode_IS_XBASEBAND;
-  wire `BranchCtrlEnum_binary_sequancial_type _zz_18;
-  wire `BranchCtrlEnum_binary_sequancial_type _zz_19;
-  wire  decode_SRC_LESS_UNSIGNED;
-  wire  decode_IS_VCORDIC;
-  wire `EnvCtrlEnum_binary_sequancial_type execute_ENV_CTRL;
-  wire `EnvCtrlEnum_binary_sequancial_type _zz_20;
-  wire `EnvCtrlEnum_binary_sequancial_type _zz_21;
-  wire `EnvCtrlEnum_binary_sequancial_type _zz_22;
-  wire `EnvCtrlEnum_binary_sequancial_type decode_ENV_CTRL;
-  wire `EnvCtrlEnum_binary_sequancial_type _zz_23;
-  wire `EnvCtrlEnum_binary_sequancial_type _zz_24;
-  wire `EnvCtrlEnum_binary_sequancial_type _zz_25;
-  wire  execute_INSTRUCTION_READY;
+  wire [31:0] execute_MUL_LL;
   wire [33:0] memory_MUL_HH;
   wire [33:0] execute_MUL_HH;
-  wire  execute_BYPASSABLE_MEMORY_STAGE;
-  wire  decode_BYPASSABLE_MEMORY_STAGE;
-  wire [31:0] memory_RS1;
-  wire [31:0] writeBack_REGFILE_WRITE_DATA;
-  wire [31:0] execute_REGFILE_WRITE_DATA;
-  wire  decode_IS_EBREAK;
+  wire  decode_CSR_READ_OPCODE;
+  wire  writeBack_IS_XBASEBAND;
+  wire  memory_IS_XBASEBAND;
+  wire  decode_IS_XBASEBAND;
+  wire  decode_IS_RS2_SIGNED;
+  wire `ShiftCtrlEnum_binary_sequancial_type _zz_18;
+  wire `ShiftCtrlEnum_binary_sequancial_type _zz_19;
+  wire `ShiftCtrlEnum_binary_sequancial_type decode_SHIFT_CTRL;
+  wire `ShiftCtrlEnum_binary_sequancial_type _zz_20;
+  wire `ShiftCtrlEnum_binary_sequancial_type _zz_21;
+  wire `ShiftCtrlEnum_binary_sequancial_type _zz_22;
+  wire `AluBitwiseCtrlEnum_binary_sequancial_type decode_ALU_BITWISE_CTRL;
+  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_23;
+  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_24;
+  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_25;
+  wire [31:0] execute_BRANCH_CALC;
+  wire  decode_IS_RS1_SIGNED;
+  wire  decode_MEMORY_ENABLE;
+  wire  execute_INSTRUCTION_READY;
+  wire  decode_CSR_WRITE_OPCODE;
+  wire  decode_SRC_LESS_UNSIGNED;
   wire  execute_IS_EBREAK;
   wire  memory_INSTRUCTION_READY;
   wire [31:0] memory_BRANCH_CALC;
@@ -1961,6 +1955,7 @@ module VexRiscv (
   wire  _zz_30;
   wire  execute_IS_VCORDIC;
   wire [31:0] writeBack_RS1;
+  wire  execute_IS_XBASEBAND;
   wire  decode_RS2_USE;
   wire  decode_RS1_USE;
   wire  execute_REGFILE_WRITE_VALID;
@@ -2027,24 +2022,24 @@ module VexRiscv (
   wire  _zz_58;
   wire  _zz_59;
   wire  _zz_60;
-  wire  _zz_61;
+  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_61;
   wire  _zz_62;
   wire  _zz_63;
   wire `EnvCtrlEnum_binary_sequancial_type _zz_64;
-  wire `BranchCtrlEnum_binary_sequancial_type _zz_65;
+  wire  _zz_65;
   wire  _zz_66;
-  wire  _zz_67;
-  wire `Src1CtrlEnum_binary_sequancial_type _zz_68;
-  wire `AluCtrlEnum_binary_sequancial_type _zz_69;
+  wire `ShiftCtrlEnum_binary_sequancial_type _zz_67;
+  wire  _zz_68;
+  wire  _zz_69;
   wire  _zz_70;
   wire  _zz_71;
   wire  _zz_72;
-  wire  _zz_73;
-  wire `Src2CtrlEnum_binary_sequancial_type _zz_74;
-  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_75;
-  wire  _zz_76;
-  wire  _zz_77;
-  wire `ShiftCtrlEnum_binary_sequancial_type _zz_78;
+  wire `Src2CtrlEnum_binary_sequancial_type _zz_73;
+  wire  _zz_74;
+  wire `AluCtrlEnum_binary_sequancial_type _zz_75;
+  wire `Src1CtrlEnum_binary_sequancial_type _zz_76;
+  wire `BranchCtrlEnum_binary_sequancial_type _zz_77;
+  wire  _zz_78;
   wire  _zz_79;
   wire  _zz_80;
   reg [31:0] _zz_81;
@@ -2204,8 +2199,8 @@ module VexRiscv (
   reg  CsrPlugin_mcause_interrupt;
   reg [4:0] CsrPlugin_mcause_exceptionCode;
   reg [31:0] CsrPlugin_mbadaddr;
-  reg [63:0] CsrPlugin_mcycle = 64'b1111100111010100000110110010010100001010110011100010110100000110;
-  reg [63:0] CsrPlugin_minstret = 64'b1110110010010010010001010011100111010110001011000001110001010001;
+  reg [63:0] CsrPlugin_mcycle = 64'b1100110000010010000111010100111000111001101010111110111000011010;
+  reg [63:0] CsrPlugin_minstret = 64'b1001100001001100000111000010110011101100010001010101011101000111;
   reg  CsrPlugin_pipelineLiberator_enable;
   wire  CsrPlugin_pipelineLiberator_done;
   wire  CsrPlugin_exceptionPortCtrl_exceptionValids_0;
@@ -2426,13 +2421,13 @@ module VexRiscv (
   wire  _zz_168;
   wire  _zz_169;
   wire  _zz_170;
-  wire `ShiftCtrlEnum_binary_sequancial_type _zz_171;
-  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_172;
-  wire `Src2CtrlEnum_binary_sequancial_type _zz_173;
-  wire `AluCtrlEnum_binary_sequancial_type _zz_174;
-  wire `Src1CtrlEnum_binary_sequancial_type _zz_175;
-  wire `BranchCtrlEnum_binary_sequancial_type _zz_176;
-  wire `EnvCtrlEnum_binary_sequancial_type _zz_177;
+  wire `BranchCtrlEnum_binary_sequancial_type _zz_171;
+  wire `Src1CtrlEnum_binary_sequancial_type _zz_172;
+  wire `AluCtrlEnum_binary_sequancial_type _zz_173;
+  wire `Src2CtrlEnum_binary_sequancial_type _zz_174;
+  wire `ShiftCtrlEnum_binary_sequancial_type _zz_175;
+  wire `EnvCtrlEnum_binary_sequancial_type _zz_176;
+  wire `AluBitwiseCtrlEnum_binary_sequancial_type _zz_177;
   wire [4:0] decode_RegFilePlugin_regFileReadAddress1;
   wire [4:0] decode_RegFilePlugin_regFileReadAddress2;
   wire [31:0] decode_RegFilePlugin_rs1Data;
@@ -2498,6 +2493,7 @@ module VexRiscv (
   wire  _zz_206;
   wire  _zz_207;
   wire  _zz_208;
+  wire  decode_Xbaseband_scalarLoad;
   wire [31:0] execute_XbbVectorCordic_rs1;
   wire [31:0] execute_XbbVectorCordic_rs2;
   reg [3:0] execute_XbbVectorCordic_iters;
@@ -2561,74 +2557,74 @@ module VexRiscv (
   reg  _zz_223;
   reg  _zz_224;
   reg  _zz_225;
-  reg [31:0] _zz_226;
-  reg [31:0] _zz_227;
-  reg [31:0] _zz_228;
-  reg [31:0] _zz_229;
-  reg [31:0] _zz_230;
+  reg  _zz_226;
+  reg  _zz_227;
+  reg  _zz_228;
+  reg  _zz_229;
+  reg  _zz_230;
   reg  _zz_231;
   reg  _zz_232;
-  reg [33:0] _zz_233;
-  reg [33:0] _zz_234;
-  reg  _zz_235;
-  reg  _zz_236;
+  reg [31:0] _zz_233;
+  reg `AluBitwiseCtrlEnum_binary_sequancial_type _zz_234;
+  reg `ShiftCtrlEnum_binary_sequancial_type _zz_235;
+  reg `ShiftCtrlEnum_binary_sequancial_type _zz_236;
   reg  _zz_237;
-  reg `EnvCtrlEnum_binary_sequancial_type _zz_238;
-  reg `EnvCtrlEnum_binary_sequancial_type _zz_239;
+  reg  _zz_238;
+  reg  _zz_239;
   reg  _zz_240;
   reg  _zz_241;
-  reg [31:0] _zz_242;
-  reg `BranchCtrlEnum_binary_sequancial_type _zz_243;
-  reg  _zz_244;
-  reg  _zz_245;
-  reg  _zz_246;
-  reg `Src1CtrlEnum_binary_sequancial_type _zz_247;
+  reg  _zz_242;
+  reg  _zz_243;
+  reg [31:0] _zz_244;
+  reg [33:0] _zz_245;
+  reg [33:0] _zz_246;
+  reg [31:0] _zz_247;
   reg [31:0] _zz_248;
-  reg [51:0] _zz_249;
-  reg `AluBitwiseCtrlEnum_binary_sequancial_type _zz_250;
-  reg [1:0] _zz_251;
-  reg [1:0] _zz_252;
-  reg  _zz_253;
-  reg  _zz_254;
-  reg `ShiftCtrlEnum_binary_sequancial_type _zz_255;
-  reg `ShiftCtrlEnum_binary_sequancial_type _zz_256;
+  reg [31:0] _zz_249;
+  reg [31:0] _zz_250;
+  reg [31:0] _zz_251;
+  reg  _zz_252;
+  reg [31:0] _zz_253;
+  reg [31:0] _zz_254;
+  reg [31:0] _zz_255;
+  reg [31:0] _zz_256;
   reg [31:0] _zz_257;
   reg [31:0] _zz_258;
   reg [31:0] _zz_259;
   reg [31:0] _zz_260;
-  reg  _zz_261;
+  reg [31:0] _zz_261;
   reg  _zz_262;
-  reg  _zz_263;
-  reg  _zz_264;
-  reg  _zz_265;
-  reg `Src2CtrlEnum_binary_sequancial_type _zz_266;
-  reg  _zz_267;
-  reg [31:0] _zz_268;
-  reg [31:0] _zz_269;
-  reg [31:0] _zz_270;
-  reg [31:0] _zz_271;
-  reg [31:0] _zz_272;
+  reg [31:0] _zz_263;
+  reg [31:0] _zz_264;
+  reg `EnvCtrlEnum_binary_sequancial_type _zz_265;
+  reg `EnvCtrlEnum_binary_sequancial_type _zz_266;
+  reg [31:0] _zz_267;
+  reg  _zz_268;
+  reg  _zz_269;
+  reg [1:0] _zz_270;
+  reg [1:0] _zz_271;
+  reg [33:0] _zz_272;
   reg  _zz_273;
   reg  _zz_274;
-  reg  _zz_275;
-  reg [33:0] _zz_276;
-  reg  _zz_277;
-  reg [31:0] _zz_278;
-  reg [31:0] _zz_279;
-  reg [31:0] _zz_280;
-  reg [31:0] _zz_281;
+  reg [33:0] _zz_275;
+  reg [31:0] _zz_276;
+  reg `BranchCtrlEnum_binary_sequancial_type _zz_277;
+  reg `Src2CtrlEnum_binary_sequancial_type _zz_278;
+  reg [51:0] _zz_279;
+  reg  _zz_280;
+  reg  _zz_281;
   reg  _zz_282;
-  reg  _zz_283;
+  reg `Src1CtrlEnum_binary_sequancial_type _zz_283;
   reg  _zz_284;
   reg  _zz_285;
-  reg [33:0] _zz_286;
-  reg `AluCtrlEnum_binary_sequancial_type _zz_287;
+  reg  _zz_286;
+  reg [31:0] _zz_287;
   reg [31:0] _zz_288;
-  reg  _zz_289;
+  reg [31:0] _zz_289;
   reg  _zz_290;
   reg  _zz_291;
-  reg [31:0] _zz_292;
-  reg [31:0] _zz_293;
+  reg  _zz_292;
+  reg `AluCtrlEnum_binary_sequancial_type _zz_293;
   reg `execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_type execute_XbbVectorCordic_vfsm_stateReg;
   reg `execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_type execute_XbbVectorCordic_vfsm_stateNext;
   reg [31:0] RegFilePlugin_regFile [0:31];
@@ -2636,17 +2632,17 @@ module VexRiscv (
   assign dBus_cmd_payload_size = _zz_297;
   assign dBus_cmd_payload_address = _zz_298;
   assign debug_bus_cmd_ready = _zz_299;
-  assign _zz_368 = (memory_ENV_CTRL == `EnvCtrlEnum_binary_sequancial_MRET);
-  assign _zz_369 = (execute_arbitration_isFiring && execute_IS_EBREAK);
-  assign _zz_370 = (memory_arbitration_isValid && memory_IS_DIV);
-  assign _zz_371 = (! memory_DivPlugin_div_done);
-  assign _zz_372 = (execute_XbbVectorCordic_vfsm_viter == execute_XbbVectorCordic_iters);
-  assign _zz_373 = (((memory_INSTRUCTION_READY && memory_arbitration_isValid) && memory_BRANCH_DO) && (_zz_106[1 : 0] != (2'b00)));
-  assign _zz_374 = debug_bus_cmd_payload_address[2 : 2];
-  assign _zz_375 = (CsrPlugin_exception || (CsrPlugin_interrupt && CsrPlugin_pipelineLiberator_done));
-  assign _zz_376 = (! memory_arbitration_isStuck);
-  assign _zz_377 = (execute_arbitration_isValid && execute_XbbVectorCordic_vfsm_isvcordic);
-  assign _zz_378 = (decodeExceptionPort_valid || _zz_109);
+  assign _zz_368 = (execute_arbitration_isFiring && execute_IS_EBREAK);
+  assign _zz_369 = debug_bus_cmd_payload_address[2 : 2];
+  assign _zz_370 = (! memory_arbitration_isStuck);
+  assign _zz_371 = (CsrPlugin_exception || (CsrPlugin_interrupt && CsrPlugin_pipelineLiberator_done));
+  assign _zz_372 = (decodeExceptionPort_valid || _zz_109);
+  assign _zz_373 = (memory_ENV_CTRL == `EnvCtrlEnum_binary_sequancial_MRET);
+  assign _zz_374 = (execute_XbbVectorCordic_vfsm_viter == execute_XbbVectorCordic_iters);
+  assign _zz_375 = (((memory_INSTRUCTION_READY && memory_arbitration_isValid) && memory_BRANCH_DO) && (_zz_106[1 : 0] != (2'b00)));
+  assign _zz_376 = (memory_arbitration_isValid && memory_IS_DIV);
+  assign _zz_377 = (! memory_DivPlugin_div_done);
+  assign _zz_378 = (execute_arbitration_isValid && execute_XbbVectorCordic_vfsm_isvcordic);
   assign _zz_379 = writeBack_INSTRUCTION[13 : 12];
   assign _zz_380 = execute_INSTRUCTION[13];
   assign _zz_381 = execute_INSTRUCTION[13 : 12];
@@ -2661,17 +2657,17 @@ module VexRiscv (
   assign _zz_390 = execute_INSTRUCTION[19 : 15];
   assign _zz_391 = {27'd0, _zz_390};
   assign _zz_392 = _zz_163[0 : 0];
-  assign _zz_393 = _zz_163[3 : 3];
-  assign _zz_394 = _zz_163[4 : 4];
-  assign _zz_395 = _zz_163[9 : 9];
-  assign _zz_396 = _zz_163[10 : 10];
-  assign _zz_397 = _zz_163[11 : 11];
-  assign _zz_398 = _zz_163[12 : 12];
-  assign _zz_399 = _zz_163[17 : 17];
+  assign _zz_393 = _zz_163[1 : 1];
+  assign _zz_394 = _zz_163[8 : 8];
+  assign _zz_395 = _zz_163[11 : 11];
+  assign _zz_396 = _zz_163[12 : 12];
+  assign _zz_397 = _zz_163[13 : 13];
+  assign _zz_398 = _zz_163[14 : 14];
+  assign _zz_399 = _zz_163[15 : 15];
   assign _zz_400 = _zz_163[18 : 18];
-  assign _zz_401 = _zz_163[23 : 23];
-  assign _zz_402 = _zz_163[24 : 24];
-  assign _zz_403 = _zz_163[25 : 25];
+  assign _zz_401 = _zz_163[19 : 19];
+  assign _zz_402 = _zz_163[22 : 22];
+  assign _zz_403 = _zz_163[23 : 23];
   assign _zz_404 = _zz_163[26 : 26];
   assign _zz_405 = _zz_163[27 : 27];
   assign _zz_406 = _zz_163[28 : 28];
@@ -2806,166 +2802,161 @@ module VexRiscv (
   assign _zz_535 = MapperMoverCsrPlugin_mover_active_reg10;
   assign _zz_536 = {{{{{{{{{MapperMoverCsrPlugin_mover_active_reg31,MapperMoverCsrPlugin_mover_active_reg30},MapperMoverCsrPlugin_mover_active_reg29},MapperMoverCsrPlugin_mover_active_reg28},MapperMoverCsrPlugin_mover_active_reg27},MapperMoverCsrPlugin_mover_active_reg26},MapperMoverCsrPlugin_mover_active_reg25},MapperMoverCsrPlugin_mover_active_reg24},MapperMoverCsrPlugin_mover_active_reg23},MapperMoverCsrPlugin_mover_active_reg22};
   assign _zz_537 = MapperMoverCsrPlugin_mover_active_reg21;
-  assign _zz_538 = (32'b00000000000000000000000001011000);
-  assign _zz_539 = ((decode_INSTRUCTION & (32'b00000000000000000010000000010000)) == (32'b00000000000000000010000000000000));
-  assign _zz_540 = ((decode_INSTRUCTION & (32'b00000000000000000101000000000000)) == (32'b00000000000000000001000000000000));
-  assign _zz_541 = _zz_164;
-  assign _zz_542 = (1'b0);
-  assign _zz_543 = ({(_zz_546 == _zz_547),(_zz_548 == _zz_549)} != (2'b00));
-  assign _zz_544 = ({_zz_167,{_zz_550,_zz_551}} != (6'b000000));
-  assign _zz_545 = {({_zz_552,_zz_553} != (6'b000000)),{(_zz_554 != _zz_555),{_zz_556,{_zz_557,_zz_558}}}};
-  assign _zz_546 = (decode_INSTRUCTION & (32'b00000000000000000001000001010000));
-  assign _zz_547 = (32'b00000000000000000001000001010000);
-  assign _zz_548 = (decode_INSTRUCTION & (32'b00000000000000000010000001010000));
-  assign _zz_549 = (32'b00000000000000000010000001010000);
-  assign _zz_550 = _zz_165;
-  assign _zz_551 = {(_zz_559 == _zz_560),{_zz_561,{_zz_562,_zz_563}}};
-  assign _zz_552 = _zz_165;
-  assign _zz_553 = {(_zz_564 == _zz_565),{_zz_566,{_zz_567,_zz_568}}};
-  assign _zz_554 = ((decode_INSTRUCTION & _zz_569) == (32'b00000000000000000000000001010000));
-  assign _zz_555 = (1'b0);
-  assign _zz_556 = 1'b0;
-  assign _zz_557 = (_zz_169 != (1'b0));
-  assign _zz_558 = {(_zz_570 != _zz_571),{_zz_572,{_zz_573,_zz_574}}};
-  assign _zz_559 = (decode_INSTRUCTION & (32'b00000000000000000100000000010000));
-  assign _zz_560 = (32'b00000000000000000100000000010000);
-  assign _zz_561 = ((decode_INSTRUCTION & _zz_575) == (32'b00000000000000000000000000010000));
-  assign _zz_562 = _zz_170;
-  assign _zz_563 = (_zz_576 == _zz_577);
-  assign _zz_564 = (decode_INSTRUCTION & (32'b00000000000000000000000000101000));
-  assign _zz_565 = (32'b00000000000000000000000000101000);
-  assign _zz_566 = ((decode_INSTRUCTION & _zz_578) == (32'b00000000000000000001000000010000));
-  assign _zz_567 = (_zz_579 == _zz_580);
-  assign _zz_568 = {_zz_581,_zz_582};
-  assign _zz_569 = (32'b00000000000100000011000001010000);
-  assign _zz_570 = (_zz_583 == _zz_584);
-  assign _zz_571 = (1'b0);
-  assign _zz_572 = (_zz_585 != (1'b0));
-  assign _zz_573 = (_zz_586 != _zz_587);
-  assign _zz_574 = {_zz_588,{_zz_589,_zz_590}};
-  assign _zz_575 = (32'b00000000000000000000000000110000);
-  assign _zz_576 = (decode_INSTRUCTION & (32'b00000010000000000000000000101000));
-  assign _zz_577 = (32'b00000000000000000000000000100000);
-  assign _zz_578 = (32'b00000000000000000001000000010000);
-  assign _zz_579 = (decode_INSTRUCTION & (32'b00000000000000000010000000010000));
-  assign _zz_580 = (32'b00000000000000000010000000010000);
-  assign _zz_581 = ((decode_INSTRUCTION & (32'b00000000000000000000000001010000)) == (32'b00000000000000000000000000010000));
-  assign _zz_582 = ((decode_INSTRUCTION & (32'b00000000000000000000000000101000)) == (32'b00000000000000000000000000000000));
-  assign _zz_583 = (decode_INSTRUCTION & (32'b00000000000000000000000001011000));
-  assign _zz_584 = (32'b00000000000000000000000001000000);
-  assign _zz_585 = ((decode_INSTRUCTION & (32'b00000010000000000100000001101100)) == (32'b00000010000000000100000000100000));
-  assign _zz_586 = ((decode_INSTRUCTION & _zz_591) == (32'b00000000000000000000000001010000));
-  assign _zz_587 = (1'b0);
-  assign _zz_588 = (_zz_169 != (1'b0));
-  assign _zz_589 = (_zz_592 != (1'b0));
-  assign _zz_590 = {(_zz_593 != _zz_594),{_zz_595,{_zz_596,_zz_597}}};
-  assign _zz_591 = (32'b00100000000000000011000001010000);
-  assign _zz_592 = ((decode_INSTRUCTION & (32'b00000000000000000000000001000100)) == (32'b00000000000000000000000000000100));
-  assign _zz_593 = {((decode_INSTRUCTION & _zz_598) == (32'b00000000000000000100000000000000)),((decode_INSTRUCTION & _zz_599) == (32'b00000000000000000000000000100100))};
-  assign _zz_594 = (2'b00);
-  assign _zz_595 = (_zz_168 != (1'b0));
-  assign _zz_596 = ({_zz_600,{_zz_601,_zz_602}} != (4'b0000));
-  assign _zz_597 = {({_zz_603,_zz_604} != (7'b0000000)),{(_zz_605 != _zz_606),{_zz_607,{_zz_608,_zz_609}}}};
-  assign _zz_598 = (32'b00000000000000000100000000000100);
-  assign _zz_599 = (32'b00000000000000000000000001100100);
-  assign _zz_600 = ((decode_INSTRUCTION & _zz_610) == (32'b00000000000000000000000000000000));
-  assign _zz_601 = (_zz_611 == _zz_612);
-  assign _zz_602 = {_zz_168,_zz_613};
-  assign _zz_603 = (_zz_614 == _zz_615);
-  assign _zz_604 = {_zz_167,{_zz_616,_zz_617}};
-  assign _zz_605 = (_zz_618 == _zz_619);
-  assign _zz_606 = (1'b0);
-  assign _zz_607 = ({_zz_620,_zz_621} != (2'b00));
-  assign _zz_608 = (_zz_622 != _zz_623);
-  assign _zz_609 = {_zz_624,{_zz_625,_zz_626}};
-  assign _zz_610 = (32'b00000000000000000000000001000100);
-  assign _zz_611 = (decode_INSTRUCTION & (32'b00000000000000000000000000011000));
-  assign _zz_612 = (32'b00000000000000000000000000000000);
-  assign _zz_613 = ((decode_INSTRUCTION & _zz_627) == (32'b00000000000000000001000000000000));
-  assign _zz_614 = (decode_INSTRUCTION & (32'b00000000000000000000000000001000));
-  assign _zz_615 = (32'b00000000000000000000000000001000);
-  assign _zz_616 = _zz_165;
-  assign _zz_617 = {_zz_628,{_zz_629,_zz_630}};
-  assign _zz_618 = (decode_INSTRUCTION & (32'b00000010000000000100000001110100));
-  assign _zz_619 = (32'b00000010000000000000000000110000);
-  assign _zz_620 = (_zz_631 == _zz_632);
-  assign _zz_621 = (_zz_633 == _zz_634);
-  assign _zz_622 = {_zz_165,{_zz_635,_zz_636}};
-  assign _zz_623 = (3'b000);
-  assign _zz_624 = ({_zz_637,_zz_638} != (3'b000));
-  assign _zz_625 = (_zz_639 != _zz_640);
-  assign _zz_626 = {_zz_641,{_zz_642,_zz_643}};
-  assign _zz_627 = (32'b00000000000000000101000000000100);
-  assign _zz_628 = ((decode_INSTRUCTION & _zz_644) == (32'b00000000000000000010000000010000));
-  assign _zz_629 = (_zz_645 == _zz_646);
-  assign _zz_630 = {_zz_647,_zz_648};
-  assign _zz_631 = (decode_INSTRUCTION & (32'b00000000000000000000000000110100));
-  assign _zz_632 = (32'b00000000000000000000000000100000);
-  assign _zz_633 = (decode_INSTRUCTION & (32'b00000000000000000000000001100100));
-  assign _zz_634 = (32'b00000000000000000000000000100000);
-  assign _zz_635 = _zz_166;
-  assign _zz_636 = (_zz_649 == _zz_650);
-  assign _zz_637 = _zz_165;
-  assign _zz_638 = {_zz_651,_zz_166};
-  assign _zz_639 = {_zz_652,_zz_165};
-  assign _zz_640 = (2'b00);
-  assign _zz_641 = ({_zz_653,_zz_654} != (2'b00));
-  assign _zz_642 = (_zz_655 != _zz_656);
-  assign _zz_643 = {_zz_657,{_zz_658,_zz_659}};
-  assign _zz_644 = (32'b00000000000000000010000000110000);
-  assign _zz_645 = (decode_INSTRUCTION & (32'b00000010000000000010000000100000));
-  assign _zz_646 = (32'b00000000000000000010000000100000);
-  assign _zz_647 = ((decode_INSTRUCTION & (32'b00000010000000000001000000100000)) == (32'b00000000000000000000000000100000));
-  assign _zz_648 = ((decode_INSTRUCTION & (32'b00000000000000000001000000110000)) == (32'b00000000000000000000000000010000));
-  assign _zz_649 = (decode_INSTRUCTION & (32'b00000000000000000000000001110000));
-  assign _zz_650 = (32'b00000000000000000000000000100000);
-  assign _zz_651 = ((decode_INSTRUCTION & (32'b00000000000000000000000000100000)) == (32'b00000000000000000000000000000000));
-  assign _zz_652 = ((decode_INSTRUCTION & (32'b00000000000000000001000000000000)) == (32'b00000000000000000001000000000000));
-  assign _zz_653 = _zz_165;
-  assign _zz_654 = ((decode_INSTRUCTION & _zz_660) == (32'b00000000000000000010000000000000));
-  assign _zz_655 = ((decode_INSTRUCTION & _zz_661) == (32'b00000000000000000000000000101000));
-  assign _zz_656 = (1'b0);
-  assign _zz_657 = ({_zz_662,{_zz_663,_zz_664}} != (3'b000));
-  assign _zz_658 = ({_zz_665,_zz_666} != (2'b00));
-  assign _zz_659 = {(_zz_667 != _zz_668),(_zz_669 != _zz_670)};
-  assign _zz_660 = (32'b00000000000000000011000000000000);
-  assign _zz_661 = (32'b00000000000000000000000001101000);
-  assign _zz_662 = ((decode_INSTRUCTION & (32'b01000000000000000000000000110000)) == (32'b01000000000000000000000000110000));
-  assign _zz_663 = ((decode_INSTRUCTION & (32'b00000000000000000010000000010100)) == (32'b00000000000000000010000000010000));
-  assign _zz_664 = ((decode_INSTRUCTION & (32'b00000000000000000000000001010100)) == (32'b00000000000000000000000001000000));
-  assign _zz_665 = ((decode_INSTRUCTION & (32'b00000000000000000111000000110100)) == (32'b00000000000000000101000000010000));
-  assign _zz_666 = ((decode_INSTRUCTION & (32'b00000010000000000111000001101100)) == (32'b00000000000000000101000000100000));
-  assign _zz_667 = {((decode_INSTRUCTION & _zz_671) == (32'b01000000000000000001000000010000)),{(_zz_672 == _zz_673),(_zz_674 == _zz_675)}};
-  assign _zz_668 = (3'b000);
-  assign _zz_669 = _zz_164;
-  assign _zz_670 = (1'b0);
-  assign _zz_671 = (32'b01000000000000000011000001010100);
-  assign _zz_672 = (decode_INSTRUCTION & (32'b00000000000000000111000000110100));
-  assign _zz_673 = (32'b00000000000000000001000000010000);
-  assign _zz_674 = (decode_INSTRUCTION & (32'b00000010000000000111000001010100));
-  assign _zz_675 = (32'b00000000000000000001000000010000);
-  assign _zz_676 = (32'b00000000000000000001000001101111);
-  assign _zz_677 = (decode_INSTRUCTION & (32'b00000000000000000001000001111111));
-  assign _zz_678 = (32'b00000000000000000001000001110011);
-  assign _zz_679 = ((decode_INSTRUCTION & (32'b00000000000000000010000001111111)) == (32'b00000000000000000010000001110011));
-  assign _zz_680 = ((decode_INSTRUCTION & (32'b00000000000000000100000001111111)) == (32'b00000000000000000100000001100011));
-  assign _zz_681 = {((decode_INSTRUCTION & (32'b00000000000000000010000001111111)) == (32'b00000000000000000010000000010011)),{((decode_INSTRUCTION & (32'b00000000000000000110000000111111)) == (32'b00000000000000000000000000100011)),{((decode_INSTRUCTION & _zz_682) == (32'b00000000000000000000000000000011)),{(_zz_683 == _zz_684),{_zz_685,{_zz_686,_zz_687}}}}}};
-  assign _zz_682 = (32'b00000000000000000010000001111111);
-  assign _zz_683 = (decode_INSTRUCTION & (32'b00000000000000000101000001011111));
-  assign _zz_684 = (32'b00000000000000000000000000000011);
-  assign _zz_685 = ((decode_INSTRUCTION & (32'b00000000000000000111000001111011)) == (32'b00000000000000000000000001100011));
-  assign _zz_686 = ((decode_INSTRUCTION & (32'b11111100000000000000000001111111)) == (32'b00000000000000000000000000110011));
-  assign _zz_687 = {((decode_INSTRUCTION & (32'b10111100000000000111000001111111)) == (32'b00000000000000000101000000010011)),{((decode_INSTRUCTION & (32'b11111100000000000011000001111111)) == (32'b00000000000000000001000000010011)),{((decode_INSTRUCTION & _zz_688) == (32'b00000000000000000101000000110011)),{(_zz_689 == _zz_690),{_zz_691,_zz_692}}}}};
-  assign _zz_688 = (32'b10111110000000000111000001111111);
-  assign _zz_689 = (decode_INSTRUCTION & (32'b10111110000000000111000001111111));
-  assign _zz_690 = (32'b00000000000000000000000000110011);
-  assign _zz_691 = ((decode_INSTRUCTION & (32'b11111111111111111111111111111111)) == (32'b00110000001000000000000001110011));
-  assign _zz_692 = ((decode_INSTRUCTION & (32'b11111111111111111111111111111111)) == (32'b00000000000100000000000001110011));
-  assign _zz_693 = decode_INSTRUCTION[31];
-  assign _zz_694 = decode_INSTRUCTION[19 : 12];
-  assign _zz_695 = decode_INSTRUCTION[20];
-  assign _zz_696 = decode_INSTRUCTION[31];
-  assign _zz_697 = decode_INSTRUCTION[7];
+  assign _zz_538 = _zz_167;
+  assign _zz_539 = {(_zz_547 == _zz_548),{_zz_549,{_zz_550,_zz_551}}};
+  assign _zz_540 = ((decode_INSTRUCTION & _zz_552) == (32'b00000000000000000000000000001000));
+  assign _zz_541 = {_zz_170,{_zz_167,{_zz_553,_zz_554}}};
+  assign _zz_542 = ((decode_INSTRUCTION & _zz_555) == (32'b00000010000000000100000000100000));
+  assign _zz_543 = (1'b0);
+  assign _zz_544 = ({_zz_556,_zz_167} != (2'b00));
+  assign _zz_545 = ({_zz_557,_zz_558} != (2'b00));
+  assign _zz_546 = {(_zz_559 != _zz_560),{_zz_561,{_zz_562,_zz_563}}};
+  assign _zz_547 = (decode_INSTRUCTION & (32'b00000000000000000100000000010000));
+  assign _zz_548 = (32'b00000000000000000100000000010000);
+  assign _zz_549 = ((decode_INSTRUCTION & _zz_564) == (32'b00000000000000000000000000010000));
+  assign _zz_550 = _zz_168;
+  assign _zz_551 = (_zz_565 == _zz_566);
+  assign _zz_552 = (32'b00000000000000000000000000001000);
+  assign _zz_553 = (_zz_567 == _zz_568);
+  assign _zz_554 = {_zz_569,{_zz_570,_zz_571}};
+  assign _zz_555 = (32'b00000010000000000100000001101100);
+  assign _zz_556 = ((decode_INSTRUCTION & _zz_572) == (32'b00000000000000000001000000000000));
+  assign _zz_557 = _zz_167;
+  assign _zz_558 = (_zz_573 == _zz_574);
+  assign _zz_559 = {_zz_167,{_zz_575,_zz_576}};
+  assign _zz_560 = (6'b000000);
+  assign _zz_561 = (_zz_577 != (1'b0));
+  assign _zz_562 = (_zz_578 != _zz_579);
+  assign _zz_563 = {_zz_580,{_zz_581,_zz_582}};
+  assign _zz_564 = (32'b00000000000000000000000000110000);
+  assign _zz_565 = (decode_INSTRUCTION & (32'b00000010000000000000000000101000));
+  assign _zz_566 = (32'b00000000000000000000000000100000);
+  assign _zz_567 = (decode_INSTRUCTION & (32'b00000000000000000010000000110000));
+  assign _zz_568 = (32'b00000000000000000010000000010000);
+  assign _zz_569 = ((decode_INSTRUCTION & _zz_583) == (32'b00000000000000000010000000100000));
+  assign _zz_570 = (_zz_584 == _zz_585);
+  assign _zz_571 = (_zz_586 == _zz_587);
+  assign _zz_572 = (32'b00000000000000000001000000000000);
+  assign _zz_573 = (decode_INSTRUCTION & (32'b00000000000000000011000000000000));
+  assign _zz_574 = (32'b00000000000000000010000000000000);
+  assign _zz_575 = (_zz_588 == _zz_589);
+  assign _zz_576 = {_zz_590,{_zz_591,_zz_592}};
+  assign _zz_577 = ((decode_INSTRUCTION & _zz_593) == (32'b00000000000000000000000000101000));
+  assign _zz_578 = (_zz_594 == _zz_595);
+  assign _zz_579 = (1'b0);
+  assign _zz_580 = 1'b0;
+  assign _zz_581 = (_zz_596 != _zz_597);
+  assign _zz_582 = {_zz_598,{_zz_599,_zz_600}};
+  assign _zz_583 = (32'b00000010000000000010000000100000);
+  assign _zz_584 = (decode_INSTRUCTION & (32'b00000010000000000001000000100000));
+  assign _zz_585 = (32'b00000000000000000000000000100000);
+  assign _zz_586 = (decode_INSTRUCTION & (32'b00000000000000000001000000110000));
+  assign _zz_587 = (32'b00000000000000000000000000010000);
+  assign _zz_588 = (decode_INSTRUCTION & (32'b00000000000000000000000000101000));
+  assign _zz_589 = (32'b00000000000000000000000000101000);
+  assign _zz_590 = ((decode_INSTRUCTION & (32'b00000000000000000001000000010000)) == (32'b00000000000000000001000000010000));
+  assign _zz_591 = ((decode_INSTRUCTION & _zz_601) == (32'b00000000000000000010000000010000));
+  assign _zz_592 = {(_zz_602 == _zz_603),(_zz_604 == _zz_605)};
+  assign _zz_593 = (32'b00000000000000000000000001101000);
+  assign _zz_594 = (decode_INSTRUCTION & (32'b00000000000100000011000001010000));
+  assign _zz_595 = (32'b00000000000000000000000001010000);
+  assign _zz_596 = _zz_169;
+  assign _zz_597 = (1'b0);
+  assign _zz_598 = ({_zz_606,_zz_607} != (2'b00));
+  assign _zz_599 = ({_zz_608,_zz_609} != (2'b00));
+  assign _zz_600 = {(_zz_610 != _zz_611),{_zz_612,{_zz_613,_zz_614}}};
+  assign _zz_601 = (32'b00000000000000000010000000010000);
+  assign _zz_602 = (decode_INSTRUCTION & (32'b00000000000000000000000001010000));
+  assign _zz_603 = (32'b00000000000000000000000000010000);
+  assign _zz_604 = (decode_INSTRUCTION & (32'b00000000000000000000000000101000));
+  assign _zz_605 = (32'b00000000000000000000000000000000);
+  assign _zz_606 = ((decode_INSTRUCTION & (32'b00000000000000000010000000010000)) == (32'b00000000000000000010000000000000));
+  assign _zz_607 = ((decode_INSTRUCTION & (32'b00000000000000000101000000000000)) == (32'b00000000000000000001000000000000));
+  assign _zz_608 = ((decode_INSTRUCTION & _zz_615) == (32'b00000000000000000101000000010000));
+  assign _zz_609 = ((decode_INSTRUCTION & _zz_616) == (32'b00000000000000000101000000100000));
+  assign _zz_610 = {(_zz_617 == _zz_618),{_zz_619,_zz_620}};
+  assign _zz_611 = (3'b000);
+  assign _zz_612 = ({_zz_621,{_zz_622,_zz_623}} != (4'b0000));
+  assign _zz_613 = (_zz_168 != (1'b0));
+  assign _zz_614 = {(_zz_624 != _zz_625),{_zz_626,{_zz_627,_zz_628}}};
+  assign _zz_615 = (32'b00000000000000000111000000110100);
+  assign _zz_616 = (32'b00000010000000000111000001101100);
+  assign _zz_617 = (decode_INSTRUCTION & (32'b01000000000000000011000001010100));
+  assign _zz_618 = (32'b01000000000000000001000000010000);
+  assign _zz_619 = ((decode_INSTRUCTION & (32'b00000000000000000111000000110100)) == (32'b00000000000000000001000000010000));
+  assign _zz_620 = ((decode_INSTRUCTION & (32'b00000010000000000111000001010100)) == (32'b00000000000000000001000000010000));
+  assign _zz_621 = ((decode_INSTRUCTION & (32'b00000000000000000000000001000100)) == (32'b00000000000000000000000000000000));
+  assign _zz_622 = ((decode_INSTRUCTION & _zz_629) == (32'b00000000000000000000000000000000));
+  assign _zz_623 = {_zz_165,(_zz_630 == _zz_631)};
+  assign _zz_624 = ((decode_INSTRUCTION & _zz_632) == (32'b00000000000000000000000001010000));
+  assign _zz_625 = (1'b0);
+  assign _zz_626 = ((_zz_633 == _zz_634) != (1'b0));
+  assign _zz_627 = ({_zz_635,_zz_636} != (2'b00));
+  assign _zz_628 = {(_zz_637 != _zz_638),{_zz_639,{_zz_640,_zz_641}}};
+  assign _zz_629 = (32'b00000000000000000000000000011000);
+  assign _zz_630 = (decode_INSTRUCTION & (32'b00000000000000000101000000000100));
+  assign _zz_631 = (32'b00000000000000000001000000000000);
+  assign _zz_632 = (32'b00100000000000000011000001010000);
+  assign _zz_633 = (decode_INSTRUCTION & (32'b00000010000000000100000001110100));
+  assign _zz_634 = (32'b00000010000000000000000000110000);
+  assign _zz_635 = ((decode_INSTRUCTION & _zz_642) == (32'b00000000000000000001000001010000));
+  assign _zz_636 = ((decode_INSTRUCTION & _zz_643) == (32'b00000000000000000010000001010000));
+  assign _zz_637 = {_zz_167,{_zz_166,_zz_644}};
+  assign _zz_638 = (3'b000);
+  assign _zz_639 = ({_zz_167,{_zz_645,_zz_646}} != (3'b000));
+  assign _zz_640 = ({_zz_647,_zz_648} != (2'b00));
+  assign _zz_641 = {(_zz_649 != _zz_650),{_zz_651,{_zz_652,_zz_653}}};
+  assign _zz_642 = (32'b00000000000000000001000001010000);
+  assign _zz_643 = (32'b00000000000000000010000001010000);
+  assign _zz_644 = ((decode_INSTRUCTION & (32'b00000000000000000000000001110000)) == (32'b00000000000000000000000000100000));
+  assign _zz_645 = ((decode_INSTRUCTION & _zz_654) == (32'b00000000000000000000000000000000));
+  assign _zz_646 = _zz_166;
+  assign _zz_647 = ((decode_INSTRUCTION & _zz_655) == (32'b00000000000000000000000000100000));
+  assign _zz_648 = ((decode_INSTRUCTION & _zz_656) == (32'b00000000000000000000000000100000));
+  assign _zz_649 = {(_zz_657 == _zz_658),(_zz_659 == _zz_660)};
+  assign _zz_650 = (2'b00);
+  assign _zz_651 = (_zz_165 != (1'b0));
+  assign _zz_652 = (_zz_164 != (1'b0));
+  assign _zz_653 = {(_zz_661 != _zz_662),{_zz_663,{_zz_664,_zz_665}}};
+  assign _zz_654 = (32'b00000000000000000000000000100000);
+  assign _zz_655 = (32'b00000000000000000000000000110100);
+  assign _zz_656 = (32'b00000000000000000000000001100100);
+  assign _zz_657 = (decode_INSTRUCTION & (32'b00000000000000000100000000000100));
+  assign _zz_658 = (32'b00000000000000000100000000000000);
+  assign _zz_659 = (decode_INSTRUCTION & (32'b00000000000000000000000001100100));
+  assign _zz_660 = (32'b00000000000000000000000000100100);
+  assign _zz_661 = ((decode_INSTRUCTION & (32'b00000000000000000000000001000100)) == (32'b00000000000000000000000000000100));
+  assign _zz_662 = (1'b0);
+  assign _zz_663 = (_zz_164 != (1'b0));
+  assign _zz_664 = (((decode_INSTRUCTION & (32'b00000000000000000000000001011000)) == (32'b00000000000000000000000001000000)) != (1'b0));
+  assign _zz_665 = {(((decode_INSTRUCTION & _zz_666) == (32'b00000000000000000000000000000000)) != (1'b0)),({(_zz_667 == _zz_668),{_zz_669,_zz_670}} != (3'b000))};
+  assign _zz_666 = (32'b00000000000000000000000001011000);
+  assign _zz_667 = (decode_INSTRUCTION & (32'b01000000000000000000000000110000));
+  assign _zz_668 = (32'b01000000000000000000000000110000);
+  assign _zz_669 = ((decode_INSTRUCTION & (32'b00000000000000000010000000010100)) == (32'b00000000000000000010000000010000));
+  assign _zz_670 = ((decode_INSTRUCTION & (32'b00000000000000000000000001010100)) == (32'b00000000000000000000000001000000));
+  assign _zz_671 = (32'b00000000000000000001000001101111);
+  assign _zz_672 = (decode_INSTRUCTION & (32'b00000000000000000001000001111111));
+  assign _zz_673 = (32'b00000000000000000001000001110011);
+  assign _zz_674 = ((decode_INSTRUCTION & (32'b00000000000000000010000001111111)) == (32'b00000000000000000010000001110011));
+  assign _zz_675 = ((decode_INSTRUCTION & (32'b00000000000000000100000001111111)) == (32'b00000000000000000100000001100011));
+  assign _zz_676 = {((decode_INSTRUCTION & (32'b00000000000000000010000001111111)) == (32'b00000000000000000010000000010011)),{((decode_INSTRUCTION & (32'b00000000000000000110000000111111)) == (32'b00000000000000000000000000100011)),{((decode_INSTRUCTION & _zz_677) == (32'b00000000000000000000000000000011)),{(_zz_678 == _zz_679),{_zz_680,{_zz_681,_zz_682}}}}}};
+  assign _zz_677 = (32'b00000000000000000010000001111111);
+  assign _zz_678 = (decode_INSTRUCTION & (32'b00000000000000000101000001011111));
+  assign _zz_679 = (32'b00000000000000000000000000000011);
+  assign _zz_680 = ((decode_INSTRUCTION & (32'b00000000000000000111000001111011)) == (32'b00000000000000000000000001100011));
+  assign _zz_681 = ((decode_INSTRUCTION & (32'b11111100000000000000000001111111)) == (32'b00000000000000000000000000110011));
+  assign _zz_682 = {((decode_INSTRUCTION & (32'b10111100000000000111000001111111)) == (32'b00000000000000000101000000010011)),{((decode_INSTRUCTION & (32'b11111100000000000011000001111111)) == (32'b00000000000000000001000000010011)),{((decode_INSTRUCTION & _zz_683) == (32'b00000000000000000101000000110011)),{(_zz_684 == _zz_685),{_zz_686,_zz_687}}}}};
+  assign _zz_683 = (32'b10111110000000000111000001111111);
+  assign _zz_684 = (decode_INSTRUCTION & (32'b10111110000000000111000001111111));
+  assign _zz_685 = (32'b00000000000000000000000000110011);
+  assign _zz_686 = ((decode_INSTRUCTION & (32'b11111111111111111111111111111111)) == (32'b00110000001000000000000001110011));
+  assign _zz_687 = ((decode_INSTRUCTION & (32'b11111111111111111111111111111111)) == (32'b00000000000100000000000001110011));
+  assign _zz_688 = decode_INSTRUCTION[31];
+  assign _zz_689 = decode_INSTRUCTION[19 : 12];
+  assign _zz_690 = decode_INSTRUCTION[20];
+  assign _zz_691 = decode_INSTRUCTION[31];
+  assign _zz_692 = decode_INSTRUCTION[7];
   always @ (posedge io_mainClk) begin
     if(_zz_54) begin
       RegFilePlugin_regFile[writeBack_RegFilePlugin_regFileWrite_payload_address] <= writeBack_RegFilePlugin_regFileWrite_payload_data;
@@ -3165,84 +3156,84 @@ module VexRiscv (
     endcase
   end
 
-  assign execute_SHIFT_RIGHT = _zz_32;
-  assign execute_MUL_LL = _zz_39;
-  assign execute_BRANCH_CALC = _zz_26;
   assign decode_ALU_CTRL = _zz_1;
   assign _zz_2 = _zz_3;
-  assign execute_MUL_LH = _zz_38;
-  assign decode_MEMORY_ENABLE = _zz_57;
-  assign decode_BYPASSABLE_EXECUTE_STAGE = _zz_71;
-  assign memory_FORMAL_PC_NEXT = _zz_281;
-  assign execute_FORMAL_PC_NEXT = _zz_280;
-  assign decode_FORMAL_PC_NEXT = _zz_279;
-  assign fetch_FORMAL_PC_NEXT = _zz_278;
-  assign prefetch_FORMAL_PC_NEXT = _zz_96;
-  assign decode_IS_RS2_SIGNED = _zz_79;
-  assign execute_MUL_HL = _zz_37;
-  assign decode_CSR_READ_OPCODE = _zz_82;
-  assign decode_IS_DIV = _zz_66;
-  assign memory_PC = _zz_271;
-  assign fetch_PC = _zz_268;
-  assign decode_SRC_USE_SUB_LESS = _zz_77;
-  assign decode_SRC2_CTRL = _zz_4;
+  assign memory_RS1 = _zz_288;
+  assign memory_IS_MUL = _zz_285;
+  assign execute_IS_MUL = _zz_284;
+  assign decode_IS_MUL = _zz_71;
+  assign decode_SRC1_CTRL = _zz_4;
   assign _zz_5 = _zz_6;
-  assign memory_IS_MUL = _zz_264;
-  assign execute_IS_MUL = _zz_263;
-  assign decode_IS_MUL = _zz_72;
-  assign decode_CSR_WRITE_OPCODE = _zz_83;
-  assign execute_BRANCH_DO = _zz_27;
-  assign fetch_INSTRUCTION = _zz_92;
-  assign _zz_7 = _zz_8;
-  assign decode_SHIFT_CTRL = _zz_9;
-  assign _zz_10 = _zz_11;
-  assign decode_IS_RS1_SIGNED = _zz_60;
-  assign memory_MEMORY_ADDRESS_LOW = _zz_251;
-  assign execute_MEMORY_ADDRESS_LOW = _zz_87;
-  assign decode_ALU_BITWISE_CTRL = _zz_12;
-  assign _zz_13 = _zz_14;
+  assign execute_BYPASSABLE_MEMORY_STAGE = _zz_281;
+  assign decode_BYPASSABLE_MEMORY_STAGE = _zz_58;
+  assign decode_SRC_USE_SUB_LESS = _zz_79;
   assign memory_MUL_LOW = _zz_35;
+  assign decode_SRC2_CTRL = _zz_7;
+  assign _zz_8 = _zz_9;
+  assign _zz_10 = _zz_11;
+  assign execute_SHIFT_RIGHT = _zz_32;
+  assign execute_MUL_HL = _zz_37;
+  assign decode_IS_DIV = _zz_60;
+  assign execute_MUL_LH = _zz_38;
+  assign memory_MEMORY_ADDRESS_LOW = _zz_270;
+  assign execute_MEMORY_ADDRESS_LOW = _zz_87;
+  assign execute_BRANCH_DO = _zz_27;
+  assign decode_BYPASSABLE_EXECUTE_STAGE = _zz_59;
   assign memory_MEMORY_READ_DATA = _zz_86;
-  assign decode_SRC1_CTRL = _zz_15;
+  assign execute_ENV_CTRL = _zz_12;
+  assign _zz_13 = _zz_14;
+  assign decode_ENV_CTRL = _zz_15;
   assign _zz_16 = _zz_17;
-  assign writeBack_IS_XBASEBAND = _zz_246;
-  assign memory_IS_XBASEBAND = _zz_245;
-  assign execute_IS_XBASEBAND = _zz_244;
-  assign decode_IS_XBASEBAND = _zz_58;
-  assign _zz_18 = _zz_19;
-  assign decode_SRC_LESS_UNSIGNED = _zz_59;
-  assign decode_IS_VCORDIC = _zz_76;
-  assign execute_ENV_CTRL = _zz_20;
-  assign _zz_21 = _zz_22;
-  assign decode_ENV_CTRL = _zz_23;
-  assign _zz_24 = _zz_25;
-  assign execute_INSTRUCTION_READY = _zz_236;
-  assign memory_MUL_HH = _zz_233;
-  assign execute_MUL_HH = _zz_36;
-  assign execute_BYPASSABLE_MEMORY_STAGE = _zz_231;
-  assign decode_BYPASSABLE_MEMORY_STAGE = _zz_62;
-  assign memory_RS1 = _zz_229;
-  assign writeBack_REGFILE_WRITE_DATA = _zz_227;
+  assign writeBack_REGFILE_WRITE_DATA = _zz_264;
   assign execute_REGFILE_WRITE_DATA = _zz_50;
-  assign decode_IS_EBREAK = _zz_67;
-  assign execute_IS_EBREAK = _zz_225;
-  assign memory_INSTRUCTION_READY = _zz_237;
-  assign memory_BRANCH_CALC = _zz_288;
-  assign memory_BRANCH_DO = _zz_261;
-  assign execute_PC = _zz_270;
-  assign execute_PREDICTION_HAD_BRANCHED2 = _zz_235;
+  assign decode_IS_VCORDIC = _zz_63;
+  assign memory_FORMAL_PC_NEXT = _zz_261;
+  assign execute_FORMAL_PC_NEXT = _zz_260;
+  assign decode_FORMAL_PC_NEXT = _zz_259;
+  assign fetch_FORMAL_PC_NEXT = _zz_258;
+  assign prefetch_FORMAL_PC_NEXT = _zz_96;
+  assign memory_PC = _zz_256;
+  assign fetch_PC = _zz_253;
+  assign decode_IS_EBREAK = _zz_70;
+  assign fetch_INSTRUCTION = _zz_92;
+  assign execute_MUL_LL = _zz_39;
+  assign memory_MUL_HH = _zz_245;
+  assign execute_MUL_HH = _zz_36;
+  assign decode_CSR_READ_OPCODE = _zz_82;
+  assign writeBack_IS_XBASEBAND = _zz_240;
+  assign memory_IS_XBASEBAND = _zz_239;
+  assign decode_IS_XBASEBAND = _zz_69;
+  assign decode_IS_RS2_SIGNED = _zz_57;
+  assign _zz_18 = _zz_19;
+  assign decode_SHIFT_CTRL = _zz_20;
+  assign _zz_21 = _zz_22;
+  assign decode_ALU_BITWISE_CTRL = _zz_23;
+  assign _zz_24 = _zz_25;
+  assign execute_BRANCH_CALC = _zz_26;
+  assign decode_IS_RS1_SIGNED = _zz_65;
+  assign decode_MEMORY_ENABLE = _zz_78;
+  assign execute_INSTRUCTION_READY = _zz_227;
+  assign decode_CSR_WRITE_OPCODE = _zz_83;
+  assign decode_SRC_LESS_UNSIGNED = _zz_66;
+  assign execute_IS_EBREAK = _zz_252;
+  assign memory_INSTRUCTION_READY = _zz_228;
+  assign memory_BRANCH_CALC = _zz_233;
+  assign memory_BRANCH_DO = _zz_269;
+  assign execute_PC = _zz_255;
+  assign execute_PREDICTION_HAD_BRANCHED2 = _zz_241;
   assign execute_BRANCH_CTRL = _zz_28;
   assign decode_PREDICTION_HAD_BRANCHED2 = _zz_30;
   assign decode_BRANCH_CTRL = _zz_29;
-  assign execute_IS_VCORDIC = _zz_240;
-  assign writeBack_RS1 = _zz_230;
-  assign decode_RS2_USE = _zz_73;
-  assign decode_RS1_USE = _zz_70;
-  assign execute_REGFILE_WRITE_VALID = _zz_289;
-  assign execute_BYPASSABLE_EXECUTE_STAGE = _zz_282;
-  assign memory_REGFILE_WRITE_VALID = _zz_290;
-  assign memory_BYPASSABLE_MEMORY_STAGE = _zz_232;
-  assign writeBack_REGFILE_WRITE_VALID = _zz_291;
+  assign execute_IS_VCORDIC = _zz_262;
+  assign writeBack_RS1 = _zz_289;
+  assign execute_IS_XBASEBAND = _zz_238;
+  assign decode_RS2_USE = _zz_74;
+  assign decode_RS1_USE = _zz_68;
+  assign execute_REGFILE_WRITE_VALID = _zz_290;
+  assign execute_BYPASSABLE_EXECUTE_STAGE = _zz_268;
+  assign memory_REGFILE_WRITE_VALID = _zz_291;
+  assign memory_BYPASSABLE_MEMORY_STAGE = _zz_282;
+  assign writeBack_REGFILE_WRITE_VALID = _zz_292;
   always @ (*) begin
     decode_RS2 = _zz_55;
     decode_RS1 = _zz_56;
@@ -3286,13 +3277,13 @@ module VexRiscv (
     end
   end
 
-  assign memory_SHIFT_RIGHT = _zz_293;
+  assign memory_SHIFT_RIGHT = _zz_276;
   assign memory_SHIFT_CTRL = _zz_31;
   assign execute_SHIFT_CTRL = _zz_33;
-  assign execute_IS_RS1_SIGNED = _zz_254;
-  assign execute_RS1 = _zz_228;
+  assign execute_IS_RS1_SIGNED = _zz_232;
+  assign execute_RS1 = _zz_287;
   assign execute_IS_DIV = _zz_273;
-  assign execute_IS_RS2_SIGNED = _zz_277;
+  assign execute_IS_RS2_SIGNED = _zz_237;
   always @ (*) begin
     _zz_34 = memory_REGFILE_WRITE_DATA;
     memory_arbitration_haltItself = 1'b0;
@@ -3301,11 +3292,11 @@ module VexRiscv (
     if((((memory_arbitration_isValid && memory_MEMORY_ENABLE) && (! memory_INSTRUCTION[5])) && (! dBus_rsp_ready)))begin
       memory_arbitration_haltItself = 1'b1;
     end
-    if(_zz_375)begin
+    if(_zz_371)begin
       _zz_99 = 1'b1;
       _zz_100 = CsrPlugin_mtvec;
     end
-    if(_zz_368)begin
+    if(_zz_373)begin
       memory_arbitration_haltItself = writeBack_arbitration_isValid;
       if(memory_arbitration_isFiring)begin
         _zz_99 = 1'b1;
@@ -3313,8 +3304,8 @@ module VexRiscv (
       end
     end
     memory_DivPlugin_div_counter_willIncrement = 1'b0;
-    if(_zz_370)begin
-      if(_zz_371)begin
+    if(_zz_376)begin
+      if(_zz_377)begin
         memory_arbitration_haltItself = 1'b1;
         memory_DivPlugin_div_counter_willIncrement = 1'b1;
       end
@@ -3333,14 +3324,14 @@ module VexRiscv (
   end
 
   assign memory_IS_DIV = _zz_274;
-  assign writeBack_IS_MUL = _zz_265;
-  assign writeBack_MUL_HH = _zz_234;
-  assign writeBack_MUL_LOW = _zz_249;
-  assign memory_MUL_HL = _zz_276;
-  assign memory_MUL_LH = _zz_286;
-  assign memory_MUL_LL = _zz_292;
-  assign execute_SRC_LESS_UNSIGNED = _zz_241;
-  assign execute_SRC_USE_SUB_LESS = _zz_267;
+  assign writeBack_IS_MUL = _zz_286;
+  assign writeBack_MUL_HH = _zz_246;
+  assign writeBack_MUL_LOW = _zz_279;
+  assign memory_MUL_HL = _zz_275;
+  assign memory_MUL_LH = _zz_272;
+  assign memory_MUL_LL = _zz_247;
+  assign execute_SRC_LESS_UNSIGNED = _zz_225;
+  assign execute_SRC_USE_SUB_LESS = _zz_280;
   assign _zz_43 = execute_PC;
   assign execute_SRC2_CTRL = _zz_44;
   assign _zz_46 = execute_RS1;
@@ -3361,7 +3352,7 @@ module VexRiscv (
 
   assign decode_INSTRUCTION_ANTICIPATED = _zz_91;
   always @ (*) begin
-    decode_REGFILE_WRITE_VALID = _zz_63;
+    decode_REGFILE_WRITE_VALID = _zz_62;
     if((decode_INSTRUCTION[11 : 7] == (5'b00000)))begin
       decode_REGFILE_WRITE_VALID = 1'b0;
     end
@@ -3386,7 +3377,7 @@ module VexRiscv (
     execute_XbbVectorCordic_vfsm_stateNext = execute_XbbVectorCordic_vfsm_stateReg;
     case(execute_XbbVectorCordic_vfsm_stateReg)
       `execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_execute_XbbVectorCordic_vfsm_stateInit : begin
-        if(_zz_377)begin
+        if(_zz_378)begin
           execute_arbitration_haltItself = 1'b1;
           execute_XbbVectorCordic_vfsm_stateNext = `execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_execute_XbbVectorCordic_vfsm_stateCompute;
         end
@@ -3400,7 +3391,7 @@ module VexRiscv (
           execute_XbbVectorCordic_vfsm_stateCompute_xval = ($signed(execute_XbbVectorCordic_vfsm_x) + $signed(execute_XbbVectorCordic_vfsm_ytmp));
           execute_XbbVectorCordic_vfsm_stateCompute_yval = ($signed(execute_XbbVectorCordic_vfsm_y) - $signed(execute_XbbVectorCordic_vfsm_xtmp));
         end
-        if(_zz_372)begin
+        if(_zz_374)begin
           execute_XbbVectorCordic_vfsm_stateNext = `execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_execute_XbbVectorCordic_vfsm_stateSaturate;
         end
       end
@@ -3423,12 +3414,12 @@ module VexRiscv (
     endcase
   end
 
-  assign execute_CSR_READ_OPCODE = _zz_275;
-  assign execute_CSR_WRITE_OPCODE = _zz_262;
-  assign memory_REGFILE_WRITE_DATA = _zz_226;
+  assign execute_CSR_READ_OPCODE = _zz_242;
+  assign execute_CSR_WRITE_OPCODE = _zz_226;
+  assign memory_REGFILE_WRITE_DATA = _zz_263;
   assign execute_SRC1 = _zz_48;
-  assign execute_IS_CSR = _zz_253;
-  assign decode_IS_CSR = _zz_61;
+  assign execute_IS_CSR = _zz_243;
+  assign decode_IS_CSR = _zz_72;
   assign memory_ENV_CTRL = _zz_84;
   assign prefetch_PC_CALC_WITHOUT_JUMP = _zz_98;
   always @ (*) begin
@@ -3450,16 +3441,16 @@ module VexRiscv (
     end
   end
 
-  assign writeBack_MEMORY_ENABLE = _zz_285;
-  assign writeBack_MEMORY_ADDRESS_LOW = _zz_252;
-  assign writeBack_MEMORY_READ_DATA = _zz_248;
-  assign memory_INSTRUCTION = _zz_259;
-  assign memory_MEMORY_ENABLE = _zz_284;
-  assign execute_RS2 = _zz_242;
+  assign writeBack_MEMORY_ENABLE = _zz_231;
+  assign writeBack_MEMORY_ADDRESS_LOW = _zz_271;
+  assign writeBack_MEMORY_READ_DATA = _zz_267;
+  assign memory_INSTRUCTION = _zz_250;
+  assign memory_MEMORY_ENABLE = _zz_230;
+  assign execute_RS2 = _zz_244;
   assign execute_SRC_ADD = _zz_41;
-  assign execute_INSTRUCTION = _zz_258;
+  assign execute_INSTRUCTION = _zz_249;
   assign execute_ALIGNEMENT_FAULT = _zz_88;
-  assign execute_MEMORY_ENABLE = _zz_283;
+  assign execute_MEMORY_ENABLE = _zz_229;
   assign _zz_90 = fetch_INSTRUCTION;
   assign _zz_93 = prefetch_PC;
   always @ (*) begin
@@ -3477,10 +3468,10 @@ module VexRiscv (
   end
 
   assign prefetch_PC = _zz_97;
-  assign writeBack_PC = _zz_272;
-  assign writeBack_INSTRUCTION = _zz_260;
-  assign decode_PC = _zz_269;
-  assign decode_INSTRUCTION = _zz_257;
+  assign writeBack_PC = _zz_257;
+  assign writeBack_INSTRUCTION = _zz_251;
+  assign decode_PC = _zz_254;
+  assign decode_INSTRUCTION = _zz_248;
   always @ (*) begin
     prefetch_arbitration_haltItself = 1'b0;
     if(((! iBus_cmd_ready) || (prefetch_IBusSimplePlugin_pendingCmd && (! iBus_rsp_ready))))begin
@@ -3494,7 +3485,7 @@ module VexRiscv (
     if(CsrPlugin_pipelineLiberator_enable)begin
       prefetch_arbitration_haltByOther = 1'b1;
     end
-    if(_zz_369)begin
+    if(_zz_368)begin
       prefetch_arbitration_haltByOther = 1'b1;
       decode_arbitration_flushAll = 1'b1;
     end
@@ -3530,7 +3521,7 @@ module VexRiscv (
   always @ (*) begin
     fetch_arbitration_flushAll = 1'b0;
     CsrPlugin_exceptionPortCtrl_exceptionValids_2 = CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_2;
-    if(_zz_378)begin
+    if(_zz_372)begin
       fetch_arbitration_flushAll = 1'b1;
       CsrPlugin_exceptionPortCtrl_exceptionValids_2 = 1'b1;
     end
@@ -3551,10 +3542,13 @@ module VexRiscv (
     if((decode_arbitration_isValid && (_zz_197 || _zz_198)))begin
       decode_arbitration_haltItself = 1'b1;
     end
+    if((((decode_arbitration_isValid && decode_Xbaseband_scalarLoad) && execute_arbitration_isValid) && execute_IS_XBASEBAND))begin
+      decode_arbitration_haltItself = 1'b1;
+    end
     DebugPlugin_insertDecodeInstruction = 1'b0;
     _zz_299 = 1'b1;
     if(debug_bus_cmd_valid)begin
-      case(_zz_374)
+      case(_zz_369)
         1'b0 : begin
         end
         default : begin
@@ -3573,7 +3567,7 @@ module VexRiscv (
   assign decode_arbitration_haltByOther = 1'b0;
   always @ (*) begin
     decode_arbitration_removeIt = 1'b0;
-    if(_zz_378)begin
+    if(_zz_372)begin
       decode_arbitration_removeIt = 1'b1;
     end
     if(decode_arbitration_isFlushed)begin
@@ -3592,10 +3586,10 @@ module VexRiscv (
 
   always @ (*) begin
     execute_arbitration_flushAll = 1'b0;
-    if(_zz_373)begin
+    if(_zz_375)begin
       execute_arbitration_flushAll = 1'b1;
     end
-    if(_zz_368)begin
+    if(_zz_373)begin
       if(memory_arbitration_isFiring)begin
         execute_arbitration_flushAll = 1'b1;
       end
@@ -3609,7 +3603,7 @@ module VexRiscv (
   assign memory_arbitration_haltByOther = 1'b0;
   always @ (*) begin
     memory_arbitration_removeIt = 1'b0;
-    if(_zz_373)begin
+    if(_zz_375)begin
       memory_arbitration_removeIt = 1'b1;
     end
     if(memory_arbitration_isFlushed)begin
@@ -3820,7 +3814,7 @@ module VexRiscv (
 
   always @ (*) begin
     CsrPlugin_exceptionPortCtrl_exceptionValids_4 = CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_4;
-    if(_zz_373)begin
+    if(_zz_375)begin
       CsrPlugin_exceptionPortCtrl_exceptionValids_4 = 1'b1;
     end
     if(memory_arbitration_isFlushed)begin
@@ -4699,41 +4693,41 @@ module VexRiscv (
   assign dengine_func0MaxThreshold = DEngineCsrPlugin_func0MaxThresholdReg;
   assign dengine_func1MinThreshold = DEngineCsrPlugin_func1MinThresholdReg;
   assign dengine_func1MaxThreshold = DEngineCsrPlugin_func1MaxThresholdReg;
-  assign _zz_164 = ((decode_INSTRUCTION & (32'b00000000000000000001000000000000)) == (32'b00000000000000000000000000000000));
-  assign _zz_165 = ((decode_INSTRUCTION & (32'b00000000000000000000000000000100)) == (32'b00000000000000000000000000000100));
+  assign _zz_164 = ((decode_INSTRUCTION & (32'b00000000000000000000000000010100)) == (32'b00000000000000000000000000000100));
+  assign _zz_165 = ((decode_INSTRUCTION & (32'b00000000000000000110000000000100)) == (32'b00000000000000000010000000000000));
   assign _zz_166 = ((decode_INSTRUCTION & (32'b00000000000000000000000001010000)) == (32'b00000000000000000000000001010000));
-  assign _zz_167 = ((decode_INSTRUCTION & (32'b00000000000000000000000001000000)) == (32'b00000000000000000000000001000000));
-  assign _zz_168 = ((decode_INSTRUCTION & (32'b00000000000000000110000000000100)) == (32'b00000000000000000010000000000000));
-  assign _zz_169 = ((decode_INSTRUCTION & (32'b00000000000000000000000000010100)) == (32'b00000000000000000000000000000100));
-  assign _zz_170 = ((decode_INSTRUCTION & (32'b00000000000000000000000000101000)) == (32'b00000000000000000000000000001000));
-  assign _zz_163 = {(((decode_INSTRUCTION & _zz_538) == (32'b00000000000000000000000000000000)) != (1'b0)),{(_zz_170 != (1'b0)),{({_zz_539,_zz_540} != (2'b00)),{(_zz_541 != _zz_542),{_zz_543,{_zz_544,_zz_545}}}}}};
-  assign _zz_80 = ({((decode_INSTRUCTION & (32'b00000000000000000000000001011111)) == (32'b00000000000000000000000000010111)),{((decode_INSTRUCTION & (32'b00000000000000000000000001011111)) == (32'b00000000000000000000000000001011)),{((decode_INSTRUCTION & (32'b00000000000000000000000001111111)) == (32'b00000000000000000000000001101111)),{((decode_INSTRUCTION & _zz_676) == (32'b00000000000000000000000000000011)),{(_zz_677 == _zz_678),{_zz_679,{_zz_680,_zz_681}}}}}}} != (19'b0000000000000000000));
+  assign _zz_167 = ((decode_INSTRUCTION & (32'b00000000000000000000000000000100)) == (32'b00000000000000000000000000000100));
+  assign _zz_168 = ((decode_INSTRUCTION & (32'b00000000000000000000000000101000)) == (32'b00000000000000000000000000001000));
+  assign _zz_169 = ((decode_INSTRUCTION & (32'b00000000000000000001000000000000)) == (32'b00000000000000000000000000000000));
+  assign _zz_170 = ((decode_INSTRUCTION & (32'b00000000000000000000000001000000)) == (32'b00000000000000000000000001000000));
+  assign _zz_163 = {(_zz_169 != (1'b0)),{({_zz_170,{_zz_538,_zz_539}} != (6'b000000)),{({_zz_540,_zz_541} != (7'b0000000)),{(_zz_542 != _zz_543),{_zz_544,{_zz_545,_zz_546}}}}}};
+  assign _zz_80 = ({((decode_INSTRUCTION & (32'b00000000000000000000000001011111)) == (32'b00000000000000000000000000010111)),{((decode_INSTRUCTION & (32'b00000000000000000000000001011111)) == (32'b00000000000000000000000000001011)),{((decode_INSTRUCTION & (32'b00000000000000000000000001111111)) == (32'b00000000000000000000000001101111)),{((decode_INSTRUCTION & _zz_671) == (32'b00000000000000000000000000000011)),{(_zz_672 == _zz_673),{_zz_674,{_zz_675,_zz_676}}}}}}} != (19'b0000000000000000000));
   assign _zz_79 = _zz_392[0];
-  assign _zz_171 = _zz_163[2 : 1];
-  assign _zz_78 = _zz_171;
-  assign _zz_77 = _zz_393[0];
-  assign _zz_76 = _zz_394[0];
-  assign _zz_172 = _zz_163[6 : 5];
-  assign _zz_75 = _zz_172;
-  assign _zz_173 = _zz_163[8 : 7];
-  assign _zz_74 = _zz_173;
-  assign _zz_73 = _zz_395[0];
-  assign _zz_72 = _zz_396[0];
-  assign _zz_71 = _zz_397[0];
-  assign _zz_70 = _zz_398[0];
-  assign _zz_174 = _zz_163[14 : 13];
-  assign _zz_69 = _zz_174;
-  assign _zz_175 = _zz_163[16 : 15];
-  assign _zz_68 = _zz_175;
-  assign _zz_67 = _zz_399[0];
+  assign _zz_78 = _zz_393[0];
+  assign _zz_171 = _zz_163[3 : 2];
+  assign _zz_77 = _zz_171;
+  assign _zz_172 = _zz_163[5 : 4];
+  assign _zz_76 = _zz_172;
+  assign _zz_173 = _zz_163[7 : 6];
+  assign _zz_75 = _zz_173;
+  assign _zz_74 = _zz_394[0];
+  assign _zz_174 = _zz_163[10 : 9];
+  assign _zz_73 = _zz_174;
+  assign _zz_72 = _zz_395[0];
+  assign _zz_71 = _zz_396[0];
+  assign _zz_70 = _zz_397[0];
+  assign _zz_69 = _zz_398[0];
+  assign _zz_68 = _zz_399[0];
+  assign _zz_175 = _zz_163[17 : 16];
+  assign _zz_67 = _zz_175;
   assign _zz_66 = _zz_400[0];
-  assign _zz_176 = _zz_163[20 : 19];
-  assign _zz_65 = _zz_176;
-  assign _zz_177 = _zz_163[22 : 21];
-  assign _zz_64 = _zz_177;
-  assign _zz_63 = _zz_401[0];
-  assign _zz_62 = _zz_402[0];
-  assign _zz_61 = _zz_403[0];
+  assign _zz_65 = _zz_401[0];
+  assign _zz_176 = _zz_163[21 : 20];
+  assign _zz_64 = _zz_176;
+  assign _zz_63 = _zz_402[0];
+  assign _zz_62 = _zz_403[0];
+  assign _zz_177 = _zz_163[25 : 24];
+  assign _zz_61 = _zz_177;
   assign _zz_60 = _zz_404[0];
   assign _zz_59 = _zz_405[0];
   assign _zz_58 = _zz_406[0];
@@ -4909,7 +4903,7 @@ module VexRiscv (
   assign writeBack_MulPlugin_result = ($signed(_zz_428) + $signed(_zz_429));
   always @ (*) begin
     memory_DivPlugin_div_counter_willClear = 1'b0;
-    if(_zz_376)begin
+    if(_zz_370)begin
       memory_DivPlugin_div_counter_willClear = 1'b1;
     end
   end
@@ -5059,6 +5053,7 @@ module VexRiscv (
   assign _zz_206 = (memory_INSTRUCTION[11 : 7] == decode_INSTRUCTION[24 : 20]);
   assign _zz_207 = (execute_INSTRUCTION[11 : 7] == decode_INSTRUCTION[19 : 15]);
   assign _zz_208 = (execute_INSTRUCTION[11 : 7] == decode_INSTRUCTION[24 : 20]);
+  assign decode_Xbaseband_scalarLoad = (decode_INSTRUCTION[6 : 0] == (7'b0000011));
   assign xbaseband_cmd_payload_instruction = writeBack_INSTRUCTION;
   assign xbaseband_cmd_payload_rs1 = writeBack_RS1;
   assign xbaseband_cmd_valid = (writeBack_IS_XBASEBAND && writeBack_arbitration_isValid);
@@ -5146,7 +5141,7 @@ module VexRiscv (
     _zz_214[0] = _zz_213;
   end
 
-  assign _zz_108 = (decode_PC + ((decode_BRANCH_CTRL == `BranchCtrlEnum_binary_sequancial_JAL) ? {{_zz_212,{{{_zz_693,_zz_694},_zz_695},decode_INSTRUCTION[30 : 21]}},1'b0} : {{_zz_214,{{{_zz_696,_zz_697},decode_INSTRUCTION[30 : 25]},decode_INSTRUCTION[11 : 8]}},1'b0}));
+  assign _zz_108 = (decode_PC + ((decode_BRANCH_CTRL == `BranchCtrlEnum_binary_sequancial_JAL) ? {{_zz_212,{{{_zz_688,_zz_689},_zz_690},decode_INSTRUCTION[30 : 21]}},1'b0} : {{_zz_214,{{{_zz_691,_zz_692},decode_INSTRUCTION[30 : 25]},decode_INSTRUCTION[11 : 8]}},1'b0}));
   assign _zz_109 = (((decode_INSTRUCTION_READY && decode_PREDICTION_HAD_BRANCHED2) && decode_arbitration_isValid) && (_zz_108[1 : 0] != (2'b00)));
   assign execute_BranchPlugin_eq = (execute_SRC1 == execute_SRC2);
   assign _zz_215 = execute_INSTRUCTION[14 : 12];
@@ -5257,31 +5252,31 @@ module VexRiscv (
   end
 
   assign debug_resetOut = _zz_224;
-  assign _zz_25 = decode_ENV_CTRL;
-  assign _zz_22 = execute_ENV_CTRL;
-  assign _zz_23 = _zz_64;
-  assign _zz_20 = _zz_238;
-  assign _zz_84 = _zz_239;
-  assign _zz_19 = decode_BRANCH_CTRL;
-  assign _zz_29 = _zz_65;
-  assign _zz_28 = _zz_243;
-  assign _zz_17 = decode_SRC1_CTRL;
-  assign _zz_15 = _zz_68;
-  assign _zz_47 = _zz_247;
-  assign _zz_14 = decode_ALU_BITWISE_CTRL;
-  assign _zz_12 = _zz_75;
-  assign _zz_51 = _zz_250;
-  assign _zz_11 = decode_SHIFT_CTRL;
-  assign _zz_8 = execute_SHIFT_CTRL;
-  assign _zz_9 = _zz_78;
-  assign _zz_33 = _zz_255;
-  assign _zz_31 = _zz_256;
-  assign _zz_6 = decode_SRC2_CTRL;
-  assign _zz_4 = _zz_74;
-  assign _zz_44 = _zz_266;
+  assign _zz_25 = decode_ALU_BITWISE_CTRL;
+  assign _zz_23 = _zz_61;
+  assign _zz_51 = _zz_234;
+  assign _zz_22 = decode_SHIFT_CTRL;
+  assign _zz_19 = execute_SHIFT_CTRL;
+  assign _zz_20 = _zz_67;
+  assign _zz_33 = _zz_235;
+  assign _zz_31 = _zz_236;
+  assign _zz_17 = decode_ENV_CTRL;
+  assign _zz_14 = execute_ENV_CTRL;
+  assign _zz_15 = _zz_64;
+  assign _zz_12 = _zz_265;
+  assign _zz_84 = _zz_266;
+  assign _zz_11 = decode_BRANCH_CTRL;
+  assign _zz_29 = _zz_77;
+  assign _zz_28 = _zz_277;
+  assign _zz_9 = decode_SRC2_CTRL;
+  assign _zz_7 = _zz_73;
+  assign _zz_44 = _zz_278;
+  assign _zz_6 = decode_SRC1_CTRL;
+  assign _zz_4 = _zz_76;
+  assign _zz_47 = _zz_283;
   assign _zz_3 = decode_ALU_CTRL;
-  assign _zz_1 = _zz_69;
-  assign _zz_49 = _zz_287;
+  assign _zz_1 = _zz_75;
+  assign _zz_49 = _zz_293;
   assign prefetch_arbitration_isFlushed = (((((prefetch_arbitration_flushAll || fetch_arbitration_flushAll) || decode_arbitration_flushAll) || execute_arbitration_flushAll) || memory_arbitration_flushAll) || writeBack_arbitration_flushAll);
   assign fetch_arbitration_isFlushed = ((((fetch_arbitration_flushAll || decode_arbitration_flushAll) || execute_arbitration_flushAll) || memory_arbitration_flushAll) || writeBack_arbitration_flushAll);
   assign decode_arbitration_isFlushed = (((decode_arbitration_flushAll || execute_arbitration_flushAll) || memory_arbitration_flushAll) || writeBack_arbitration_flushAll);
@@ -5370,8 +5365,8 @@ module VexRiscv (
       execute_XbbVectorCordic_vfsm_z <= (17'b00000000000000000);
       execute_XbbVectorCordic_vfsm_viter <= (4'b0000);
       execute_XbbVectorCordic_vfsm_sign <= (2'b00);
-      _zz_227 <= (32'b00000000000000000000000000000000);
-      _zz_260 <= (32'b00000000000000000000000000000000);
+      _zz_264 <= (32'b00000000000000000000000000000000);
+      _zz_251 <= (32'b00000000000000000000000000000000);
       execute_XbbVectorCordic_vfsm_stateReg <= `execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_boot;
     end else begin
       prefetch_arbitration_isValid <= 1'b1;
@@ -5415,12 +5410,12 @@ module VexRiscv (
       end else begin
         CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_5 <= CsrPlugin_exceptionPortCtrl_exceptionValids_5;
       end
-      if(_zz_375)begin
+      if(_zz_371)begin
         CsrPlugin_mstatus_MIE <= 1'b0;
         CsrPlugin_mstatus_MPIE <= CsrPlugin_mstatus_MIE;
         CsrPlugin_mstatus_MPP <= _zz_101;
       end
-      if(_zz_368)begin
+      if(_zz_373)begin
         if(memory_arbitration_isFiring)begin
           CsrPlugin_mstatus_MIE <= CsrPlugin_mstatus_MPIE;
           _zz_101 <= CsrPlugin_mstatus_MPP;
@@ -5441,7 +5436,7 @@ module VexRiscv (
       _zz_199 <= (_zz_53 && writeBack_arbitration_isFiring);
       execute_XbbVectorCordic_vfsm_viter <= (execute_XbbVectorCordic_vfsm_viter + (4'b0001));
       if(debug_bus_cmd_valid)begin
-        case(_zz_374)
+        case(_zz_369)
           1'b0 : begin
           end
           default : begin
@@ -5454,10 +5449,10 @@ module VexRiscv (
         endcase
       end
       if((! writeBack_arbitration_isStuck))begin
-        _zz_227 <= _zz_34;
+        _zz_251 <= memory_INSTRUCTION;
       end
       if((! writeBack_arbitration_isStuck))begin
-        _zz_260 <= memory_INSTRUCTION;
+        _zz_264 <= _zz_34;
       end
       if(((! fetch_arbitration_isStuck) || fetch_arbitration_removeIt))begin
         fetch_arbitration_isValid <= 1'b0;
@@ -5831,7 +5826,7 @@ module VexRiscv (
       execute_XbbVectorCordic_vfsm_stateReg <= execute_XbbVectorCordic_vfsm_stateNext;
       case(execute_XbbVectorCordic_vfsm_stateReg)
         `execute_XbbVectorCordic_vfsm_enumDefinition_binary_sequancial_execute_XbbVectorCordic_vfsm_stateInit : begin
-          if(_zz_377)begin
+          if(_zz_378)begin
             if(execute_XbbVectorCordic_rs1[15])begin
               execute_XbbVectorCordic_vfsm_x <= {(2'b00),(~ execute_XbbVectorCordic_rs1[15 : 0])};
               execute_XbbVectorCordic_vfsm_xtmp <= {(2'b00),(~ execute_XbbVectorCordic_rs1[15 : 0])};
@@ -5997,7 +5992,7 @@ module VexRiscv (
             default : begin
             end
           endcase
-          if(_zz_372)begin
+          if(_zz_374)begin
             execute_XbbVectorCordic_vfsm_z <= execute_XbbVectorCordic_vfsm_z;
             execute_XbbVectorCordic_vfsm_x <= execute_XbbVectorCordic_vfsm_x;
             execute_XbbVectorCordic_vfsm_y <= execute_XbbVectorCordic_vfsm_y;
@@ -6043,15 +6038,15 @@ module VexRiscv (
     if(writeBack_arbitration_isFiring)begin
       CsrPlugin_minstret <= (CsrPlugin_minstret + (64'b0000000000000000000000000000000000000000000000000000000000000001));
     end
-    if(_zz_378)begin
+    if(_zz_372)begin
       CsrPlugin_exceptionPortCtrl_exceptionContext_code <= _zz_301;
       CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr <= _zz_302;
     end
-    if(_zz_373)begin
+    if(_zz_375)begin
       CsrPlugin_exceptionPortCtrl_exceptionContext_code <= (5'b00000);
       CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr <= _zz_106;
     end
-    if(_zz_375)begin
+    if(_zz_371)begin
       CsrPlugin_mepc <= _zz_125;
       CsrPlugin_mcause_interrupt <= CsrPlugin_interrupt;
       CsrPlugin_mcause_exceptionCode <= ((CsrPlugin_mip_MEIP[5] && CsrPlugin_mie_MEIE[5]) ? (5'b11111) : ((CsrPlugin_mip_MEIP[4] && CsrPlugin_mie_MEIE[4]) ? (5'b11011) : ((CsrPlugin_mip_MEIP[3] && CsrPlugin_mie_MEIE[3]) ? (5'b10111) : ((CsrPlugin_mip_MEIP[2] && CsrPlugin_mie_MEIE[2]) ? (5'b10011) : _zz_387))));
@@ -6087,8 +6082,8 @@ module VexRiscv (
       SatDetectCsrPlugin_satCountReg <= (16'b0000000000000000);
       SatDetectCsrPlugin_satTimeReg <= (16'b0000000000000000);
     end
-    if(_zz_370)begin
-      if(_zz_371)begin
+    if(_zz_376)begin
+      if(_zz_377)begin
         memory_DivPlugin_rs1[31 : 0] <= _zz_435[31:0];
         memory_DivPlugin_accumulator[31 : 0] <= ((! _zz_190[32]) ? _zz_436 : _zz_437);
         if((memory_DivPlugin_div_counter_value == (6'b100000)))begin
@@ -6096,7 +6091,7 @@ module VexRiscv (
         end
       end
     end
-    if(_zz_376)begin
+    if(_zz_370)begin
       memory_DivPlugin_accumulator <= (65'b00000000000000000000000000000000000000000000000000000000000000000);
       memory_DivPlugin_rs1 <= ((_zz_193 ? (~ _zz_194) : _zz_194) + _zz_444);
       memory_DivPlugin_rs2 <= ((_zz_192 ? (~ execute_RS2) : execute_RS2) + _zz_446);
@@ -6106,142 +6101,142 @@ module VexRiscv (
     _zz_201 <= _zz_85;
     execute_XbbVectorCordic_iters <= execute_XbbVectorCordic_rs2[3 : 0];
     if((! execute_arbitration_isStuck))begin
-      _zz_225 <= decode_IS_EBREAK;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_226 <= _zz_81;
+      _zz_225 <= decode_SRC_LESS_UNSIGNED;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_228 <= decode_RS1;
+      _zz_226 <= decode_CSR_WRITE_OPCODE;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_227 <= decode_INSTRUCTION_READY;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_229 <= _zz_46;
+      _zz_228 <= execute_INSTRUCTION_READY;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_229 <= decode_MEMORY_ENABLE;
+    end
+    if((! memory_arbitration_isStuck))begin
+      _zz_230 <= execute_MEMORY_ENABLE;
     end
     if((! writeBack_arbitration_isStuck))begin
-      _zz_230 <= memory_RS1;
+      _zz_231 <= memory_MEMORY_ENABLE;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_231 <= decode_BYPASSABLE_MEMORY_STAGE;
+      _zz_232 <= decode_IS_RS1_SIGNED;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_232 <= execute_BYPASSABLE_MEMORY_STAGE;
+      _zz_233 <= execute_BRANCH_CALC;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_234 <= _zz_24;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_235 <= _zz_21;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_233 <= execute_MUL_HH;
+      _zz_236 <= _zz_18;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_237 <= decode_IS_RS2_SIGNED;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_238 <= decode_IS_XBASEBAND;
+    end
+    if((! memory_arbitration_isStuck))begin
+      _zz_239 <= execute_IS_XBASEBAND;
     end
     if((! writeBack_arbitration_isStuck))begin
-      _zz_234 <= memory_MUL_HH;
+      _zz_240 <= memory_IS_XBASEBAND;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_235 <= decode_PREDICTION_HAD_BRANCHED2;
+      _zz_241 <= decode_PREDICTION_HAD_BRANCHED2;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_236 <= decode_INSTRUCTION_READY;
+      _zz_242 <= decode_CSR_READ_OPCODE;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_243 <= decode_IS_CSR;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_244 <= decode_RS2;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_237 <= execute_INSTRUCTION_READY;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_238 <= _zz_24;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_239 <= _zz_21;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_240 <= decode_IS_VCORDIC;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_241 <= decode_SRC_LESS_UNSIGNED;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_242 <= decode_RS2;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_243 <= _zz_18;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_244 <= decode_IS_XBASEBAND;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_245 <= execute_IS_XBASEBAND;
+      _zz_245 <= execute_MUL_HH;
     end
     if((! writeBack_arbitration_isStuck))begin
-      _zz_246 <= memory_IS_XBASEBAND;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_247 <= _zz_16;
-    end
-    if((! writeBack_arbitration_isStuck))begin
-      _zz_248 <= memory_MEMORY_READ_DATA;
-    end
-    if((! writeBack_arbitration_isStuck))begin
-      _zz_249 <= memory_MUL_LOW;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_250 <= _zz_13;
+      _zz_246 <= memory_MUL_HH;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_251 <= execute_MEMORY_ADDRESS_LOW;
-    end
-    if((! writeBack_arbitration_isStuck))begin
-      _zz_252 <= memory_MEMORY_ADDRESS_LOW;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_253 <= decode_IS_CSR;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_254 <= decode_IS_RS1_SIGNED;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_255 <= _zz_10;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_256 <= _zz_7;
+      _zz_247 <= execute_MUL_LL;
     end
     if((! decode_arbitration_isStuck))begin
-      _zz_257 <= _zz_90;
+      _zz_248 <= _zz_90;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_258 <= decode_INSTRUCTION;
+      _zz_249 <= decode_INSTRUCTION;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_259 <= execute_INSTRUCTION;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_261 <= execute_BRANCH_DO;
+      _zz_250 <= execute_INSTRUCTION;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_262 <= decode_CSR_WRITE_OPCODE;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_263 <= decode_IS_MUL;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_264 <= execute_IS_MUL;
-    end
-    if((! writeBack_arbitration_isStuck))begin
-      _zz_265 <= memory_IS_MUL;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_266 <= _zz_5;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_267 <= decode_SRC_USE_SUB_LESS;
+      _zz_252 <= decode_IS_EBREAK;
     end
     if((! fetch_arbitration_isStuck))begin
-      _zz_268 <= _zz_93;
+      _zz_253 <= _zz_93;
     end
     if((! decode_arbitration_isStuck))begin
-      _zz_269 <= fetch_PC;
+      _zz_254 <= fetch_PC;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_270 <= decode_PC;
+      _zz_255 <= decode_PC;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_271 <= _zz_43;
+      _zz_256 <= _zz_43;
     end
     if((! writeBack_arbitration_isStuck))begin
-      _zz_272 <= memory_PC;
+      _zz_257 <= memory_PC;
+    end
+    if((! fetch_arbitration_isStuck))begin
+      _zz_258 <= prefetch_FORMAL_PC_NEXT;
+    end
+    if((! decode_arbitration_isStuck))begin
+      _zz_259 <= fetch_FORMAL_PC_NEXT;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_260 <= _zz_94;
+    end
+    if((! memory_arbitration_isStuck))begin
+      _zz_261 <= _zz_95;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_262 <= decode_IS_VCORDIC;
+    end
+    if((! memory_arbitration_isStuck))begin
+      _zz_263 <= _zz_81;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_265 <= _zz_16;
+    end
+    if((! memory_arbitration_isStuck))begin
+      _zz_266 <= _zz_13;
+    end
+    if((! writeBack_arbitration_isStuck))begin
+      _zz_267 <= memory_MEMORY_READ_DATA;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_268 <= decode_BYPASSABLE_EXECUTE_STAGE;
+    end
+    if((! memory_arbitration_isStuck))begin
+      _zz_269 <= execute_BRANCH_DO;
+    end
+    if((! memory_arbitration_isStuck))begin
+      _zz_270 <= execute_MEMORY_ADDRESS_LOW;
+    end
+    if((! writeBack_arbitration_isStuck))begin
+      _zz_271 <= memory_MEMORY_ADDRESS_LOW;
+    end
+    if((! memory_arbitration_isStuck))begin
+      _zz_272 <= execute_MUL_LH;
     end
     if((! execute_arbitration_isStuck))begin
       _zz_273 <= decode_IS_DIV;
@@ -6249,62 +6244,62 @@ module VexRiscv (
     if((! memory_arbitration_isStuck))begin
       _zz_274 <= execute_IS_DIV;
     end
-    if((! execute_arbitration_isStuck))begin
-      _zz_275 <= decode_CSR_READ_OPCODE;
+    if((! memory_arbitration_isStuck))begin
+      _zz_275 <= execute_MUL_HL;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_276 <= execute_MUL_HL;
+      _zz_276 <= execute_SHIFT_RIGHT;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_277 <= decode_IS_RS2_SIGNED;
-    end
-    if((! fetch_arbitration_isStuck))begin
-      _zz_278 <= prefetch_FORMAL_PC_NEXT;
-    end
-    if((! decode_arbitration_isStuck))begin
-      _zz_279 <= fetch_FORMAL_PC_NEXT;
+      _zz_277 <= _zz_10;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_280 <= _zz_94;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_281 <= _zz_95;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_282 <= decode_BYPASSABLE_EXECUTE_STAGE;
-    end
-    if((! execute_arbitration_isStuck))begin
-      _zz_283 <= decode_MEMORY_ENABLE;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_284 <= execute_MEMORY_ENABLE;
+      _zz_278 <= _zz_8;
     end
     if((! writeBack_arbitration_isStuck))begin
-      _zz_285 <= memory_MEMORY_ENABLE;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_286 <= execute_MUL_LH;
+      _zz_279 <= memory_MUL_LOW;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_287 <= _zz_2;
-    end
-    if((! memory_arbitration_isStuck))begin
-      _zz_288 <= execute_BRANCH_CALC;
+      _zz_280 <= decode_SRC_USE_SUB_LESS;
     end
     if((! execute_arbitration_isStuck))begin
-      _zz_289 <= decode_REGFILE_WRITE_VALID;
+      _zz_281 <= decode_BYPASSABLE_MEMORY_STAGE;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_290 <= execute_REGFILE_WRITE_VALID;
+      _zz_282 <= execute_BYPASSABLE_MEMORY_STAGE;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_283 <= _zz_5;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_284 <= decode_IS_MUL;
+    end
+    if((! memory_arbitration_isStuck))begin
+      _zz_285 <= execute_IS_MUL;
     end
     if((! writeBack_arbitration_isStuck))begin
-      _zz_291 <= memory_REGFILE_WRITE_VALID;
+      _zz_286 <= memory_IS_MUL;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_287 <= decode_RS1;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_292 <= execute_MUL_LL;
+      _zz_288 <= _zz_46;
+    end
+    if((! writeBack_arbitration_isStuck))begin
+      _zz_289 <= memory_RS1;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_290 <= decode_REGFILE_WRITE_VALID;
     end
     if((! memory_arbitration_isStuck))begin
-      _zz_293 <= execute_SHIFT_RIGHT;
+      _zz_291 <= execute_REGFILE_WRITE_VALID;
+    end
+    if((! writeBack_arbitration_isStuck))begin
+      _zz_292 <= memory_REGFILE_WRITE_VALID;
+    end
+    if((! execute_arbitration_isStuck))begin
+      _zz_293 <= _zz_2;
     end
     case(execute_CsrPlugin_csrAddress)
       12'b110000100011 : begin
@@ -6732,7 +6727,7 @@ module VexRiscv (
       end
     endcase
     if(DebugPlugin_insertDecodeInstruction)begin
-      _zz_257 <= debug_bus_cmd_payload_data;
+      _zz_248 <= debug_bus_cmd_payload_data;
     end
   end
 
@@ -6759,7 +6754,7 @@ module VexRiscv (
       DebugPlugin_haltedByBreak <= 1'b0;
     end else begin
       if(debug_bus_cmd_valid)begin
-        case(_zz_374)
+        case(_zz_369)
           1'b0 : begin
             if(debug_bus_cmd_payload_wr)begin
               DebugPlugin_stepIt <= debug_bus_cmd_payload_data[4];
@@ -6784,7 +6779,7 @@ module VexRiscv (
           end
         endcase
       end
-      if(_zz_369)begin
+      if(_zz_368)begin
         DebugPlugin_haltIt <= 1'b1;
         DebugPlugin_haltedByBreak <= 1'b1;
       end
@@ -6831,7 +6826,7 @@ module JtagBridge (
   reg  system_rsp_payload_error;
   reg [31:0] system_rsp_payload_data;
   wire `JtagState_binary_sequancial_type jtag_tap_fsm_stateNext;
-  reg `JtagState_binary_sequancial_type jtag_tap_fsm_state = `JtagState_binary_sequancial_IR_CAPTURE;
+  reg `JtagState_binary_sequancial_type jtag_tap_fsm_state = `JtagState_binary_sequancial_DR_SELECT;
   reg `JtagState_binary_sequancial_type _zz_1;
   reg [3:0] jtag_tap_instruction;
   reg [3:0] jtag_tap_instructionShift;

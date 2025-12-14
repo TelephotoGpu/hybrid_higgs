@@ -103,6 +103,11 @@ int main(int argc, char** argv, char** env) {
     }
   }
 
+  // fft_1024_run_to() leaves its TIMER_VALUE cycle count in pass_fail_1; this is
+  // the last transform run by the test
+  const uint32_t transform_cycles = t->readPassFail1("cs20");
+  cout << "FFT1024 transform cycles (last run, firmware timer): " << transform_cycles << endl;
+
   t->tick(500*4); // flush
 
   // eth_node_t * eth_node = top->tb_higgs_top->eth_top->q_engine_inst->piston_inst->unode28;

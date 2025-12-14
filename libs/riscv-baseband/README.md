@@ -2,6 +2,12 @@
 baseband DSP operations.
 Used inside [Q-engine](https://github.com/siglabsoss/q-engine)
 
+A scalar load directly behind an Xbaseband instruction is held in decode until
+the Xbaseband instruction leaves execute. Without this, the load's bus response
+can arrive while the Xbaseband instruction stalls the pipeline at writeback;
+DBusSimple cannot hold that response, so the core reports "memory stage stall
+when read happend" and hangs. Covered by `sim/verilator/test_xbb_load_interlock`.
+
 ## Resources
 
 # Get Started

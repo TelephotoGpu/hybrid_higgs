@@ -57,6 +57,15 @@ class Xbaseband extends Plugin[VexRiscv] {
     import pipeline.config._
 
     xbaseband = master(XbasebandBus()).setName("xbaseband")
+
+    // DBusSimple issues in execute and cannot hold a returned load while
+    // memory is stalled. Keep a younger load out of execute for the cycle
+    // before the vector command reaches writeback and can apply backpressure.
+    decode plug new Area {
+      val scalarLoad = decode.input(INSTRUCTION)(6 downto 0) === B"0000011"
+      decode.arbitration.haltItself.setWhen(decode.arbitration.isValid && scalarLoad &&
+        execute.arbitration.isValid && execute.input(IS_XBASEBAND))
+    }
     writeBack plug new Area {
       import writeBack._
       xbaseband.cmd.instruction := writeBack.input(INSTRUCTION)
