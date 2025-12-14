@@ -183,6 +183,8 @@ test_mover_lib \
 test_mapper_lib \
 test_cs11_pushback \
 test_hw_mul \
+test_atan_2 \
+test_vectoring_instr \
 test_memory_manager \
 test_feedback_bus_7 \
 test_feedback_bus_8 \

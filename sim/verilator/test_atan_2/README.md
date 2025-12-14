@@ -1,12 +1,11 @@
 # Purpose
 
-Gives some correlation between ATAN found in `xvcordic.h` input and output.  see `ringbus_out.hex` for:
-input
-output
-intput
-output
-...
+Runs `ATAN(output, input, 15)` on CS20's normal q-engine, with 180 deterministic random packed complex samples.
 
+Checks the input sequence, report count, magnitude, and wrapping phase
+against Cartesian reference calculations. Tolerances account for
+fixed-point rounding and the uncorrected CORDIC magnitude gain.
 
-# FPGAS
-* `cs30`.  See this code for example of usage
+`ringbus_out.hex` contains alternating input/output words.
+
+Run `make test COMPILE_JOBS=2` in this directory.

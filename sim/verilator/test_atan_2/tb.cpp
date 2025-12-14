@@ -32,6 +32,8 @@
 
 
 #include "higgs_helper.hpp"
+#include "atan_check.hpp"
+#include "random.h"
 
 
 
@@ -81,8 +83,6 @@ int main(int argc, char** argv, char** env) {
   int us = 500; 
 
 
-  bool report_flag = true;
-
   for(unsigned int i = 0; i < us; i++) {
 
     if( i == 3 ) {
@@ -106,6 +106,25 @@ int main(int argc, char** argv, char** env) {
 
     t->allStreamDump();
 
+  const auto& results = t->outs["ringbusout"]->data;
+  bool passed = results.size() == 360;
+  if (!passed) {
+    cerr << "Expected 180 ATAN input/output pairs, received "
+         << results.size() << " words" << endl;
+  } else {
+    simple_random_seed(0xfeadbeef);
+    for (size_t i = 0; i < results.size(); i += 2) {
+      const uint32_t expected_input = simple_random();
+      if (results[i] != expected_input) {
+        cerr << "ATAN input sequence mismatch at sample " << i / 2 << endl;
+        passed = false;
+      }
+      passed = check_atan(results[i], results[i + 1], 15) && passed;
+    }
+  }
+  if (passed) {
+    cout << "PASS: 180 random ATAN samples on CS20 q-engine" << endl;
+  }
 
   // Final model cleanup
   top->final();
@@ -118,5 +137,5 @@ int main(int argc, char** argv, char** env) {
   delete top; top = NULL;
   //print_vector(output_vector);
   // Fin
-  exit(0);
+  return passed ? EXIT_SUCCESS : EXIT_FAILURE;
 }

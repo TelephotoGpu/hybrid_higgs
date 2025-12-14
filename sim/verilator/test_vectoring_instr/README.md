@@ -1,12 +1,12 @@
-# Test
-This is a stress test for vmalloc.
+# Purpose
 
-# Flow
-* A good example of running multiple subtests, building a single flag to send back via ring, and then catching from tb and failing with a flag.
+Runs the custom RISC-V `ATAN` instruction on CS20's normal q-engine.
+Checks magnitude and wrapping phase against Cartesian
+reference calculations for iterations 4, 8, 10, 12, 14, and 15, then eight
+axis/quadrant inputs including signed 16-bit extrema.
 
-# Files
-Individual tests are described in:
-  override/fpgas/cs/cs30/c/src/main.c
+The test fails on missing reports, incorrect results, or an iteration
+operand that has no effect. Tolerances account for finite CORDIC iterations,
+fixed-point rounding, and the uncorrected CORDIC magnitude gain.
 
-# FPGA
-* CS30 only
+Run `make test COMPILE_JOBS=2` in this directory.

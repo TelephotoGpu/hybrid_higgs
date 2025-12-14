@@ -20,7 +20,7 @@ HIGGS_ROOT=../../..
 # OVERRIDE_CS11_C=1
 # OVERRIDE_CS21_C=1
 # OVERRIDE_CS31_C=1
-OVERRIDE_CS30_C=1
+OVERRIDE_CS20_C=1
 # OVERRIDE_ETH_C=1
 
 # set as many of these as you want, setting to 0 does not disable, you must comment
@@ -31,7 +31,7 @@ OVERRIDE_CS30_C=1
 # TB_USE_CS11=1
 # TB_USE_CS21=1
 # TB_USE_CS31=1
-TB_USE_CS30=1
+TB_USE_CS20=1
 # TB_USE_DAC=1
 # TB_USE_ADC=1
 

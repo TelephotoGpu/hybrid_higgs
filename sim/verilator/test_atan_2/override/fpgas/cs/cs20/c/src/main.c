@@ -23,4 +23,5 @@ int main(void)
         ring_block_send_eth(output);
 
     }
+    return 0;
 }
