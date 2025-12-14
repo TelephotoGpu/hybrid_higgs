@@ -5,6 +5,29 @@ const range = require('lodash.range');
 const forkCtrl = reqack.ctrl.fork;
 const deconcat = reqack.macros.deconcat;
 const argmaxTaps = [];
+let bsCtrlCount = 0;
+
+// Simulation-only random stall of the K8 half, K9 half and K1 output,
+// enabled with +ARGMAX_STALL_SEED=<n>. Without the plusarg every go is 1.
+const stallGen = () => `
+`+'`ifdef VERILATE'+`
+reg amx_stall_en = 1'b0;
+reg [31:0] amx_lfsr = 32'h1;
+integer amx_seed;
+initial if ($value$plusargs("ARGMAX_STALL_SEED=%d", amx_seed)) begin
+    amx_stall_en = 1'b1;
+    amx_lfsr = amx_seed | 1;
+end
+always @(posedge clk) amx_lfsr <= {amx_lfsr[30:0], amx_lfsr[31] ^ amx_lfsr[21] ^ amx_lfsr[1] ^ amx_lfsr[0]};
+wire amx_go_k8 = ~amx_stall_en | (amx_lfsr[3:2] != 2'd0);
+wire amx_go_k9 = ~amx_stall_en | (amx_lfsr[9:8] != 2'd0);
+wire amx_go_k1 = ~amx_stall_en | (amx_lfsr[15:14] != 2'd0);
+`+'`else'+`
+wire amx_go_k8 = 1'b1;
+wire amx_go_k9 = 1'b1;
+wire amx_go_k1 = 1'b1;
+`+'`endif'+`
+`;
 
 module.exports = {
     funnel: {
@@ -24,11 +47,15 @@ module.exports = {
     // The bs input (36-bit |x|^2 in magsq mode) is also tapped, passively, for
     // the argmax node; taps are collected in creation order.
     bs: {
-        ctrl: p => `// node:${p.id} bs
-assign req${p.i[0]} = req${p.t[0]};
-assign ack${p.t[0]} = ack${p.i[0]};
+        ctrl: p => {
+            const n = bsCtrlCount++;
+            const go = (n % 2 === 0) ? 'amx_go_k8' : 'amx_go_k9';
+            return `${n === 0 ? stallGen() : ''}// node:${p.id} bs
+assign req${p.i[0]} = req${p.t[0]} & ${go};
+assign ack${p.t[0]} = ack${p.i[0]} & ${go};
 assign ack${p.t[1]} = 1'b1;
-assign amx_bsv${p.id} = req${p.t[0]} & ack${p.t[0]};`,
+assign amx_bsv${p.id} = req${p.t[0]} & ack${p.t[0]};`;
+        },
         ctrl2data: p => [['amx_bsv', 'amx_bsv' + p.id, 1]],
         data: p => {
             argmaxTaps.push({wire: p.t[0].wire, vld: 'amx_bsv' + p.id});
@@ -44,8 +71,8 @@ ${ports.map(pair => `    .${pair[0]}(${pair[1]})`).join(',\n')}
     // Pass-through of the K1 row; replaced by (max, index) when flushed.
     argmux: {
         ctrl: p => `// node:${p.id} argmux
-assign req${p.i[0]} = req${p.t[0]};
-assign ack${p.t[0]} = ack${p.i[0]};
+assign req${p.i[0]} = req${p.t[0]} & amx_go_k1;
+assign ack${p.t[0]} = ack${p.i[0]} & amx_go_k1;
 assign ack${p.t[1]} = 1'b1;
 assign amx_xfer${p.id} = req${p.t[0]} & ack${p.t[0]};`,
         ctrl2data: p => [['xfer', 'amx_xfer' + p.id, 1]],

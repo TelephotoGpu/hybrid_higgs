@@ -14355,14 +14355,32 @@ assign ack303_0 = ack286 & req291_0 & req292_0 & req297_0 & req298_0 & req304_0 
 assign ack304_0 = ack286 & req291_0 & req292_0 & req297_0 & req298_0 & req303_0 & req309_0 & req310_0;
 assign ack309_0 = ack286 & req291_0 & req292_0 & req297_0 & req298_0 & req303_0 & req304_0 & req310_0;
 assign ack310_0 = ack286 & req291_0 & req292_0 & req297_0 & req298_0 & req303_0 & req304_0 & req309_0;
+
+`ifdef VERILATE
+reg amx_stall_en = 1'b0;
+reg [31:0] amx_lfsr = 32'h1;
+integer amx_seed;
+initial if ($value$plusargs("ARGMAX_STALL_SEED=%d", amx_seed)) begin
+    amx_stall_en = 1'b1;
+    amx_lfsr = amx_seed | 1;
+end
+always @(posedge clk) amx_lfsr <= {amx_lfsr[30:0], amx_lfsr[31] ^ amx_lfsr[21] ^ amx_lfsr[1] ^ amx_lfsr[0]};
+wire amx_go_k8 = ~amx_stall_en | (amx_lfsr[3:2] != 2'd0);
+wire amx_go_k9 = ~amx_stall_en | (amx_lfsr[9:8] != 2'd0);
+wire amx_go_k1 = ~amx_stall_en | (amx_lfsr[15:14] != 2'd0);
+`else
+wire amx_go_k8 = 1'b1;
+wire amx_go_k9 = 1'b1;
+wire amx_go_k1 = 1'b1;
+`endif
 // node:190 bs
-assign req289 = req240_0;
-assign ack240_0 = ack289;
+assign req289 = req240_0 & amx_go_k8;
+assign ack240_0 = ack289 & amx_go_k8;
 assign ack287_0 = 1'b1;
 assign amx_bsv190 = req240_0 & ack240_0;
 // node:191 bs
-assign req290 = req241_0;
-assign ack241_0 = ack290;
+assign req290 = req241_0 & amx_go_k9;
+assign ack241_0 = ack290 & amx_go_k9;
 assign ack288_0 = 1'b1;
 assign amx_bsv191 = req241_0 & ack241_0;
 // node:192 join round_sat
@@ -14372,13 +14390,13 @@ assign ack289_0 = ack291;
 assign req292 = req290_0;
 assign ack290_0 = ack292;
 // node:194 bs
-assign req295 = req244_0;
-assign ack244_0 = ack295;
+assign req295 = req244_0 & amx_go_k8;
+assign ack244_0 = ack295 & amx_go_k8;
 assign ack293_0 = 1'b1;
 assign amx_bsv194 = req244_0 & ack244_0;
 // node:195 bs
-assign req296 = req245_0;
-assign ack245_0 = ack296;
+assign req296 = req245_0 & amx_go_k9;
+assign ack245_0 = ack296 & amx_go_k9;
 assign ack294_0 = 1'b1;
 assign amx_bsv195 = req245_0 & ack245_0;
 // node:196 join round_sat
@@ -14388,13 +14406,13 @@ assign ack295_0 = ack297;
 assign req298 = req296_0;
 assign ack296_0 = ack298;
 // node:198 bs
-assign req301 = req248_0;
-assign ack248_0 = ack301;
+assign req301 = req248_0 & amx_go_k8;
+assign ack248_0 = ack301 & amx_go_k8;
 assign ack299_0 = 1'b1;
 assign amx_bsv198 = req248_0 & ack248_0;
 // node:199 bs
-assign req302 = req249_0;
-assign ack249_0 = ack302;
+assign req302 = req249_0 & amx_go_k9;
+assign ack249_0 = ack302 & amx_go_k9;
 assign ack300_0 = 1'b1;
 assign amx_bsv199 = req249_0 & ack249_0;
 // node:200 join round_sat
@@ -14404,13 +14422,13 @@ assign ack301_0 = ack303;
 assign req304 = req302_0;
 assign ack302_0 = ack304;
 // node:202 bs
-assign req307 = req252_0;
-assign ack252_0 = ack307;
+assign req307 = req252_0 & amx_go_k8;
+assign ack252_0 = ack307 & amx_go_k8;
 assign ack305_0 = 1'b1;
 assign amx_bsv202 = req252_0 & ack252_0;
 // node:203 bs
-assign req308 = req253_0;
-assign ack253_0 = ack308;
+assign req308 = req253_0 & amx_go_k9;
+assign ack253_0 = ack308 & amx_go_k9;
 assign ack306_0 = 1'b1;
 assign amx_bsv203 = req253_0 & ack253_0;
 // node:204 join round_sat
@@ -14430,13 +14448,13 @@ assign ack329_0 = ack311 & req316_0 & req317_0 & req322_0 & req323_0 & req328_0 
 assign ack334_0 = ack311 & req316_0 & req317_0 & req322_0 & req323_0 & req328_0 & req329_0 & req335_0;
 assign ack335_0 = ack311 & req316_0 & req317_0 & req322_0 & req323_0 & req328_0 & req329_0 & req334_0;
 // node:207 bs
-assign req314 = req272_0;
-assign ack272_0 = ack314;
+assign req314 = req272_0 & amx_go_k8;
+assign ack272_0 = ack314 & amx_go_k8;
 assign ack312_0 = 1'b1;
 assign amx_bsv207 = req272_0 & ack272_0;
 // node:208 bs
-assign req315 = req273_0;
-assign ack273_0 = ack315;
+assign req315 = req273_0 & amx_go_k9;
+assign ack273_0 = ack315 & amx_go_k9;
 assign ack313_0 = 1'b1;
 assign amx_bsv208 = req273_0 & ack273_0;
 // node:209 join round_sat
@@ -14446,13 +14464,13 @@ assign ack314_0 = ack316;
 assign req317 = req315_0;
 assign ack315_0 = ack317;
 // node:211 bs
-assign req320 = req276_0;
-assign ack276_0 = ack320;
+assign req320 = req276_0 & amx_go_k8;
+assign ack276_0 = ack320 & amx_go_k8;
 assign ack318_0 = 1'b1;
 assign amx_bsv211 = req276_0 & ack276_0;
 // node:212 bs
-assign req321 = req277_0;
-assign ack277_0 = ack321;
+assign req321 = req277_0 & amx_go_k9;
+assign ack277_0 = ack321 & amx_go_k9;
 assign ack319_0 = 1'b1;
 assign amx_bsv212 = req277_0 & ack277_0;
 // node:213 join round_sat
@@ -14462,13 +14480,13 @@ assign ack320_0 = ack322;
 assign req323 = req321_0;
 assign ack321_0 = ack323;
 // node:215 bs
-assign req326 = req280_0;
-assign ack280_0 = ack326;
+assign req326 = req280_0 & amx_go_k8;
+assign ack280_0 = ack326 & amx_go_k8;
 assign ack324_0 = 1'b1;
 assign amx_bsv215 = req280_0 & ack280_0;
 // node:216 bs
-assign req327 = req281_0;
-assign ack281_0 = ack327;
+assign req327 = req281_0 & amx_go_k9;
+assign ack281_0 = ack327 & amx_go_k9;
 assign ack325_0 = 1'b1;
 assign amx_bsv216 = req281_0 & ack281_0;
 // node:217 join round_sat
@@ -14478,13 +14496,13 @@ assign ack326_0 = ack328;
 assign req329 = req327_0;
 assign ack327_0 = ack329;
 // node:219 bs
-assign req332 = req284_0;
-assign ack284_0 = ack332;
+assign req332 = req284_0 & amx_go_k8;
+assign ack284_0 = ack332 & amx_go_k8;
 assign ack330_0 = 1'b1;
 assign amx_bsv219 = req284_0 & ack284_0;
 // node:220 bs
-assign req333 = req285_0;
-assign ack285_0 = ack333;
+assign req333 = req285_0 & amx_go_k9;
+assign ack285_0 = ack333 & amx_go_k9;
 assign ack331_0 = 1'b1;
 assign amx_bsv220 = req285_0 & ack285_0;
 // node:221 join round_sat
@@ -14494,8 +14512,8 @@ assign ack332_0 = ack334;
 assign req335 = req333_0;
 assign ack333_0 = ack335;
 // node:223 argmux
-assign req341 = req339_0;
-assign ack339_0 = ack341;
+assign req341 = req339_0 & amx_go_k1;
+assign ack339_0 = ack341 & amx_go_k1;
 assign ack340_0 = 1'b1;
 assign amx_xfer223 = req339_0 & ack339_0;
 // node:20 initiator
