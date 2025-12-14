@@ -28,6 +28,7 @@ $(RISCV_BASEBAND_REPO)/hdl/generated/XbbRiscv.v \
 $(Q_ENGINE_REPO)/piston/hdl/k15_op.v \
 $(Q_ENGINE_REPO)/piston/hdl/round_sat_dat_1_1.v \
 $(Q_ENGINE_REPO)/piston/hdl/bs_dat_2_1.v \
+$(Q_ENGINE_REPO)/piston/hdl/argmux_dat_2_1.v \
 $(Q_ENGINE_REPO)/piston/hdl/cfg_ctrl.v \
 $(Q_ENGINE_REPO)/piston/hdl/cfg_dat.v \
 $(Q_ENGINE_REPO)/piston/hdl/defunnel_ctrl_3_1.v \

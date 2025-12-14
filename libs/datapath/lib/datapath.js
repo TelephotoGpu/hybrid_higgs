@@ -18,6 +18,7 @@ const s18 = {width: 18};
 // const s4 = {width: 4};
 const rs8 = {width: 8, capacity: 1};
 const rs8_0 = {width: 8, capacity: 0};
+const rs16_0 = {width: 16, capacity: 0};
 const rs20 = {width: 20, capacity: 1.5};
 // const kw = {width: 32 * 32};
 // const rs72 = {width: 72, capacity: 1};
@@ -49,7 +50,6 @@ module.exports = function (g, params) {
 
         k8(iport8);
         k9(iport9);
-        const k1 = oport1(rkw);
 
         const radix4gen = radix4genGen(g, {width: 36, capacity: 1}, cfg);
 
@@ -96,6 +96,14 @@ module.exports = function (g, params) {
         cfg(rs8_0)(iport8, 'cfg');
         cfg(rs8_0)(iport9, 'cfg');
         cfg(rs8_0)(oport1, 'cfg');
+
+        // Must come after the 16 bs nodes (tap order) and the other cfg
+        // consumers: its 16-bit cfg slice sits on top of the cfg word and the
+        // argmax control byte is cfg[15:8] of it, i.e. cfg bit 320 (byte 40).
+        const argmux = g('argmux');
+        oport1({width: 512, capacity: 0})(argmux);
+        cfg(rs16_0)(argmux, 'cfg');
+        const k1 = argmux(rkw);
 
         return {
             k1: k1

@@ -55,6 +55,7 @@ prj_src add $abs_path/piston/hdl/oumux_dat_2_5.v
 prj_src add $abs_path/piston/hdl/funnel_dat_2_2.v
 prj_src add $abs_path/piston/hdl/defunnel_dat_3_1.v
 prj_src add $abs_path/piston/hdl/bs_dat_2_1.v
+prj_src add $abs_path/piston/hdl/argmux_dat_2_1.v
 prj_src add $abs_path/piston/hdl/vector_ctrl_17_2.v
 prj_src add $abs_path/piston/hdl/inmux_ctrl_4_1.v
 prj_src add $abs_path/piston/hdl/oumux_ctrl_2_5.v

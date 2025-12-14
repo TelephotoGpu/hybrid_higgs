@@ -115,6 +115,7 @@ Q_ENGINE_REG_INIT_SOURCES=\
 	$(Q_ENGINE_REPO)/hdl/scalar_memory.v \
 	$(Q_ENGINE_REPO)/hdl/slicer.v \
 	$(Q_ENGINE_REPO)/piston/hdl/bs_dat_2_1.v \
+	$(Q_ENGINE_REPO)/piston/hdl/argmux_dat_2_1.v \
 	$(Q_ENGINE_REPO)/piston/hdl/cfg_ctrl.v \
 	$(Q_ENGINE_REPO)/piston/hdl/cfg_dat.v \
 	$(Q_ENGINE_REPO)/piston/hdl/defunnel_ctrl_3_1.v \

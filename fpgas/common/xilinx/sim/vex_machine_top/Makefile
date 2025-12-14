@@ -32,6 +32,7 @@ SOURCES := \
 	$(Q_ENGINE)/piston/hdl/k15_op.v \
 	$(Q_ENGINE)/piston/hdl/round_sat_dat_1_1.v \
 	$(Q_ENGINE)/piston/hdl/bs_dat_2_1.v \
+	$(Q_ENGINE)/piston/hdl/argmux_dat_2_1.v \
 	$(Q_ENGINE)/piston/hdl/cfg_ctrl.v \
 	$(Q_ENGINE)/piston/hdl/cfg_dat.v \
 	$(Q_ENGINE)/piston/hdl/defunnel_ctrl_3_1.v \

@@ -153,6 +153,63 @@ The K-path operation is not a side effect that happens after the vector
 operation. It is part of the same issued instruction and uses `s1` as it
 existed when the instruction was accepted.
 
+## Datapath configuration word (K14)
+
+`LK14` loads a 512-bit row. The datapath consumes 328 of those bits, packed
+LSB first (the generator's `deconcat` node in `piston.v` is authoritative):
+
+| Bits | Field |
+| --- | --- |
+| 0-127 | 8 complex-multiply units, 16 bits each (function select) |
+| 128-159 | 16 radix-4 bypass selectors, 2 bits each (`0x5555` = radix-4 on, 0 = bypass) |
+| 160-287 | 16 barrel-shift bytes |
+| 288, 296 | K8 and K9 funnel mode |
+| 304 | K1 defunnel mode |
+| 312-319 | unused |
+| 320-327 | argmax control byte |
+
+`libs/q-engine/piston/lib/constants.js` (`datapath`) describes these fields and
+the supported functions; `platform.h` exposes them as `PLATFORM_HAS_DP_<FN>`,
+`DP_UNIT_<FN>` and `DP_CONFIG_INIT(fn, rx4, bs)`. Using a function the
+datapath lacks, for example `DP_CONFIG_INIT(FOO, OFF, 0)`, fails to compile.
+
+### Argmax (loudest sample or FFT bin)
+
+When `PLATFORM_HAS_DP_ARGMAX` is defined, the datapath tracks the largest
+36-bit value it sees in front of the barrel shifters. With the `MAGSQ` function
+that value is `re^2 + im^2` of every K8 and K9 sample, so no scalar loop is
+needed to find the loudest sample.
+
+Control byte (`DP_ARGMAX_ENABLE`, `DP_ARGMAX_FLUSH`, byte `DP_ARGMAX_CFG_BYTE`):
+
+- `ENABLE` set: every K8/K9 beat is searched. Clearing it resets the search.
+- `ENABLE | FLUSH`: beats are no longer searched and the next K1 row is
+  replaced by the result. Build tables with `DP_CONFIG_INIT_ARGMAX(fn, rx4, bs, ctl)`.
+
+Sequence: load the enable config, stream the rows through LK8/LK9/SK1, wait
+until the last data store has been issued, load the flush config, stream one
+dummy row of zeros and store K1 to the result row. Result row words (32 bit):
+
+| Word | Content |
+| --- | --- |
+| 0 | max value, low 32 bits |
+| 1 | sign extension of max bits 35:32 |
+| 2 | stream index of the maximum |
+| 3-15 | 0 |
+
+Stream index is `beat * 16 + src * 8 + lane`: every row is two beats of eight
+samples (`beat = 2 * row + (j >> 3)`), `src` is 0 for K8 and 1 for K9, and
+`lane = j & 7`. Ties resolve to the lowest index. The index is a position in
+the datapath input stream, not an FFT bin; map it through the layout the
+stage used.
+
+`argmax.h` wraps the whole sequence: `xbb_argmax_buffer(first_row, total_rows, &r)`
+searches a contiguous buffer (first half on K8, second half on K9) and returns
+the row-major sample number; `xbb_argmax_rows` and
+`xbb_argmax_stream_to_sample` are the lower-level pieces. It fails to compile
+when `PLATFORM_HAS_DP_ARGMAX` is absent. `sim/verilator/test_argmax` is a worked
+example.
+
 ## Address descriptors and VMEM
 
 The current 16-slice Piston implementation treats each vector-register lane as

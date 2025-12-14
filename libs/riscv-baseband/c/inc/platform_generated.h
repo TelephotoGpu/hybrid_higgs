@@ -26,4 +26,36 @@
 #define PLATFORM_MEM_MAP_START (0x800000)
 #define PLATFORM_MEM_MAP_BUMP (0x400)
 
+// ---- datapath (K14 configuration word) ----
+#define PLATFORM_DP_CFG_BITS (512)
+#define PLATFORM_DP_CFG_SHORTS (32)
+#define PLATFORM_DP_CFG_WORDS (16)
+#define PLATFORM_HAS_DP_CMUL (1) /* (a+jb)(c+jd) */
+#define DP_UNIT_CMUL (0x4451)
+#define PLATFORM_HAS_DP_CONJ (1) /* (a+jb)(c-jd) */
+#define DP_UNIT_CONJ (0x1451)
+#define PLATFORM_HAS_DP_MAGSQ (1) /* (a*a+b*b) + j(c*c+d*d) */
+#define DP_UNIT_MAGSQ (0x5000)
+#define PLATFORM_HAS_DP_ADD (1) /* a+c, b+d */
+#define DP_UNIT_ADD (0x5A66)
+#define PLATFORM_HAS_DP_SUB (1) /* a-c, b-d */
+#define DP_UNIT_SUB (0x0A66)
+#define DP_RX4_OFF (0x0000)
+#define DP_RX4_ON (0x5555)
+#define PLATFORM_HAS_DP_ARGMAX (1)
+#define DP_ARGMAX_CFG_BYTE (40)
+#define DP_ARGMAX_ENABLE (0x01)
+#define DP_ARGMAX_FLUSH (0x02)
+// Same as DP_CONFIG_INIT with the argmax control byte set to ctl
+// (DP_ARGMAX_ENABLE | DP_ARGMAX_FLUSH).
+#define DP_CONFIG_INIT_ARGMAX(fn, rx4, bs, ctl) { _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_RX4(rx4), _DP_RX4(rx4), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), 0x0202, 0x0002, (((unsigned)(ctl)) & 0xFF), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+// The value of an undefined function name is an undeclared identifier, so C
+// that needs a function this datapath lacks fails to compile.
+#define _DP_UNIT(fn) (DP_UNIT_##fn)
+#define _DP_RX4(rx4) (DP_RX4_##rx4)
+#define _DP_BS(bs) ((((unsigned)(bs)) & 0xFF) | ((((unsigned)(bs)) & 0xFF) << 8))
+// Initializer for an unsigned short[PLATFORM_DP_CFG_SHORTS] config table.
+// Example: unsigned short t[PLATFORM_DP_CFG_SHORTS] = DP_CONFIG_INIT(CMUL, ON, 0x0f);
+#define DP_CONFIG_INIT(fn, rx4, bs) { _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_UNIT(fn), _DP_RX4(rx4), _DP_RX4(rx4), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), _DP_BS(bs), 0x0202, 0x0002, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+
 #endif

@@ -49,6 +49,38 @@ const trapVector = 0x20;
 const memMapStart = 0x800000;
 const memMapBump = 0x400;
 
-module.exports = {div, divlog2, slices, log2slices, rowBits, permBits, vregBits,
+// ---- datapath (K14 configuration word) description ----
+// The K14 word is bit-packed and 32*32/div bits wide, little-endian from bit 0.
+// Existing firmware tables (config_word_*.h) are arrays of 16-bit units; this
+// registry is the single source of truth for what each function means so C code
+// can request functions by name instead of by magic numbers.
+// A function with present:false is reserved (its config location is allocated)
+// but has no hardware, so platform.h does not define it and C that needs it fails to build.
+const dpCfgBits = 32 * 32 / div;
+const datapath = {
+  cfgBits: dpCfgBits,
+  // field layout, offsets in bits. count = number of repeated fields.
+  layout: {
+    unit:   {offset: 0,   bits: 16, count: 8},  // one cmul/muladdsub unit per section
+    rx4:    {offset: 128, bits: 16, count: 2},  // radix-4 butterfly bypass selects
+    bs:     {offset: 160, bits: 8,  count: 16}, // barrel shift per output lane
+    funnel: {offset: 288, bits: 8,  count: 3},  // k8, k9 funnels, k1 defunnel
+    argmax: {offset: 320, bits: 8,  count: 1}   // first byte after the legacy 39
+  },
+  // unit values selected by the complex-multiplier stage
+  functions: {
+    cmul:  {present: true, unit: 0x4451, doc: '(a+jb)(c+jd)'},
+    conj:  {present: true, unit: 0x1451, doc: '(a+jb)(c-jd)'},
+    magsq: {present: true, unit: 0x5000, doc: '(a*a+b*b) + j(c*c+d*d)'},
+    add:   {present: true, unit: 0x5a66, doc: 'a+c, b+d'},
+    sub:   {present: true, unit: 0x0a66, doc: 'a-c, b-d'}
+  },
+  rx4: {OFF: 0x0000, ON: 0x5555},
+  funnel: [0x02, 0x02, 0x02],
+  // streaming max-|x|^2 tracker (control byte at layout.argmax)
+  argmax: {present: true, ENABLE: 0x01, FLUSH: 0x02}
+};
+
+module.exports = {datapath, div, divlog2, slices, log2slices, rowBits, permBits, vregBits,
   permShift, vmemDepth, vmemAddrBits, dmaAddrBits, vmemBase,
   resetVector, trapVector, imemBytes, dmemBytes, bootBytes, passFailBytes, memMapStart, memMapBump};

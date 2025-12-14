@@ -20,6 +20,7 @@ PISTON_SOURCES := \
 	$(QENGINE)/piston/hdl/k15_op.v \
 	$(QENGINE)/piston/hdl/round_sat_dat_1_1.v \
 	$(QENGINE)/piston/hdl/bs_dat_2_1.v \
+	$(QENGINE)/piston/hdl/argmux_dat_2_1.v \
 	$(QENGINE)/piston/hdl/cfg_ctrl.v \
 	$(QENGINE)/piston/hdl/cfg_dat.v \
 	$(QENGINE)/piston/hdl/defunnel_ctrl_3_1.v \

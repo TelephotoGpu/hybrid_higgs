@@ -174,6 +174,7 @@ test_ifft_lib_512 \
 test_ifft_lib_64 \
 test_fft_lib_64 \
 test_fft_lib_256 \
+test_argmax \
 test_fft_lib_512 \
 test_fft_model_equivalence \
 test_fill_lib \

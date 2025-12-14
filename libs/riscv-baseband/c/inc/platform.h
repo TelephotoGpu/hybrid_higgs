@@ -62,6 +62,16 @@
 
 #endif // __ASSEMBLER__
 
+// ---- datapath functions (K14 config word) ----
+// Everything comes from platform_generated.h (piston/lib/constants.js `datapath`):
+//   PLATFORM_HAS_DP_<FN>   defined only if the datapath implements <FN>
+//   DP_CONFIG_INIT(fn, rx4, bs)   initializer for an unsigned short[PLATFORM_DP_CFG_SHORTS] table
+// C that needs a function should not hardcode config values. Guard with
+//   #ifndef PLATFORM_HAS_DP_ARGMAX
+//   #error "this platform's datapath has no argmax"
+//   #endif
+// or just use DP_CONFIG_INIT(<FN>,...): an absent <FN> is an undeclared identifier.
+
 // ---- software address map ----
 #define PLATFORM_MEM_MAP_START_ADDR PLATFORM_MEM_MAP_START
 

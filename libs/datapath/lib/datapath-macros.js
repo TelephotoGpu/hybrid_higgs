@@ -4,6 +4,7 @@ const reqack = require('reqack');
 const range = require('lodash.range');
 const forkCtrl = reqack.ctrl.fork;
 const deconcat = reqack.macros.deconcat;
+const argmaxTaps = [];
 
 module.exports = {
     funnel: {
@@ -20,11 +21,55 @@ module.exports = {
             ['mode', 'mode' + p.id, -8]
         ]
     },
+    // The bs input (36-bit |x|^2 in magsq mode) is also tapped, passively, for
+    // the argmax node; taps are collected in creation order.
     bs: {
         ctrl: p => `// node:${p.id} bs
 assign req${p.i[0]} = req${p.t[0]};
 assign ack${p.t[0]} = ack${p.i[0]};
-assign ack${p.t[1]} = 1'b1;`
+assign ack${p.t[1]} = 1'b1;
+assign amx_bsv${p.id} = req${p.t[0]} & ack${p.t[0]};`,
+        ctrl2data: p => [['amx_bsv', 'amx_bsv' + p.id, 1]],
+        data: p => {
+            argmaxTaps.push({wire: p.t[0].wire, vld: 'amx_bsv' + p.id});
+            const ports = p.t.map(b => [b.port, b.wire])
+                .concat(p.i.map(b => [b.port, b.wire]))
+                .concat([['clk', 'clk'], ['reset_n', 'reset_n']]);
+            return `wire amx_bsv${p.id};
+bs_dat_${p.t.length}_${p.i.length} unode${p.id} (
+${ports.map(pair => `    .${pair[0]}(${pair[1]})`).join(',\n')}
+);`;
+        }
+    },
+    // Pass-through of the K1 row; replaced by (max, index) when flushed.
+    argmux: {
+        ctrl: p => `// node:${p.id} argmux
+assign req${p.i[0]} = req${p.t[0]};
+assign ack${p.t[0]} = ack${p.i[0]};
+assign ack${p.t[1]} = 1'b1;
+assign amx_xfer${p.id} = req${p.t[0]} & ack${p.t[0]};`,
+        ctrl2data: p => [['xfer', 'amx_xfer' + p.id, 1]],
+        data: p => {
+            if (argmaxTaps.length !== 16) {
+                throw new Error('argmux expects 16 bs taps, got ' + argmaxTaps.length);
+            }
+            // lane order: K8 (re) 0..7 then K9 (im) 0..7
+            const order = [0, 2, 4, 6, 8, 10, 12, 14, 1, 3, 5, 7, 9, 11, 13, 15]
+                .map(i => argmaxTaps[i].wire);
+            const vld = order.map((_, i) => [0, 2, 4, 6, 8, 10, 12, 14, 1, 3, 5, 7, 9, 11, 13, 15][i])
+                .map(i => argmaxTaps[i].vld);
+            return `wire amx_xfer${p.id};
+argmux_dat_${p.t.length}_${p.i.length} unode${p.id} (
+    .t_0_dat(${p.t[0].wire}),
+    .t_cfg_dat(${p.t[1].wire}),
+    .i_0_dat(${p.i[0].wire}),
+    .tap_dat({${order.slice().reverse().join(', ')}}),
+    .tap_vld({${vld.slice().reverse().join(', ')}}),
+    .xfer(amx_xfer${p.id}),
+    .clk(clk),
+    .reset_n(reset_n)
+);`;
+        }
     },
     round_sat: {
     },

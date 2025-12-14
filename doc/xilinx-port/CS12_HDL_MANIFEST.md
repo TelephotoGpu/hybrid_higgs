@@ -69,6 +69,7 @@ libs/q-engine/piston/hdl/oumux_dat_2_5.v
 libs/q-engine/piston/hdl/funnel_dat_2_2.v
 libs/q-engine/piston/hdl/defunnel_dat_3_1.v
 libs/q-engine/piston/hdl/bs_dat_2_1.v
+libs/q-engine/piston/hdl/argmux_dat_2_1.v
 libs/q-engine/piston/hdl/vector_ctrl_17_2.v
 libs/q-engine/piston/hdl/inmux_ctrl_4_1.v
 libs/q-engine/piston/hdl/oumux_ctrl_2_5.v
